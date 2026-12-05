@@ -22,5 +22,6 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | rules/YouTube.list | YouTube：主站、短链、视频分发、Kids / Gaming / 教育版（50 条 DOMAIN-SUFFIX） | v1.0 |
 | rules/StreamingServices.list | 流媒体：Netflix、Spotify、Twitch、HBO / Max、Amazon Prime Video、TikTok（117 条，DOMAIN-SUFFIX 84 + DOMAIN 33） | v1.0 |
 | rules/SocialMedia.list | 社交媒体：X / Twitter、Facebook / Meta、Threads、Instagram、WhatsApp、Discord、Reddit、LINE、Pinterest、Wikipedia（110 条，DOMAIN-SUFFIX 109 + DOMAIN 1） | v1.0 |
+| rules/Telegram.list | Telegram：核心域名、网页版、桌面客户端、Telegraph、Telescope、Fragment 等（18 条 DOMAIN-SUFFIX） | v1.0 |
 
 其余分类（谷歌、流媒体、社交、游戏等）随学习进度逐个补上，本表会同步更新。
