@@ -1,5 +1,10 @@
 # 去广告 / 隐私拦截
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-05）
+# v1.1 查漏：Google DoH 重核全部 285 个域名，剔除 12 条 NXDOMAIN（trackingio.com、
+#   ad.xiaomi.com、a.market.xiaomi.com、ads.heytapmobi.com、ads.oppomobile.com、
+#   g-adnet.hiaiabc.com、m-adnet.hiaiabc.com、union.360.cn、atm.youku.com、
+#   v.admaster.com.cn、mc.51.la、wc.51.la，均经 Google + Cloudflare + doh.pub 三方复核确认）；
+#   余下 273 条全部 Status 0。被删主机本身已无法解析，移除无拦截损失。
 # 用途：替代 aeiaou7 引用的三条 REJECT 远程规则——blackmatrix7 广告拦截Lite、
 #   ConnersHua 隐私拦截（Tracking.list）、AWAvenue 秋风广告规则；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=REJECT，置于规则最前（先于国内直连与分流规则）。
@@ -7,11 +12,11 @@
 # 整理方式：
 # - 以厂商级 DOMAIN-SUFFIX 为主：一个后缀覆盖该厂商的全部广告/统计子域（例如 gdt.qq.com 覆盖
 #   c2/v2/v3/mi/q.i/xc/win.gdt.qq.com；umeng.com 覆盖 aaid/alog/cnlogs/ulogs 等），
-#   因此能以 285 条覆盖 AWAvenue 近千条逐子域条目的大部份；共享父域下的广告子域（如 pos.baidu.com、
+#   因此能以 273 条覆盖 AWAvenue 近千条逐子域条目的大部份；共享父域下的广告子域（如 pos.baidu.com、
 #   adservice.google.com）用精确 DOMAIN，避免误伤主站。
 # - 与 blackmatrix7 AdvertisingLite 的区别：本文件只用域名规则，不用 DOMAIN-KEYWORD（关键词易误伤，
 #   如 "ad" 会命中 admin/download）与 IP-CIDR（IP 段不属于域名清单，另行处理）。
-# - 全部 285 个域名已做 DNS 解析验证（2026-12-05 实测可解析）；厂商身份以公开的广告技术生态为准，
+# - 全部 273 个域名已做 Google DoH 验证（2026-12-05，Status 0 保留）；厂商身份以公开的广告技术生态为准，
 #   并与三条第三方列表做过覆盖面核对（仅查漏，未整表复制）。
 # 有意排除（不在本文件内，原因见下）：
 # - 安全服务：safebrowsing.googleapis.com、safebrowsing.urlsec.qq.com、token.safebrowsing.apple
@@ -190,7 +195,6 @@ DOMAIN-SUFFIX,socdm.com
 DOMAIN-SUFFIX,mobileapptracking.com
 DOMAIN-SUFFIX,tapfiliate.com
 DOMAIN-SUFFIX,tapinfluence.com
-DOMAIN-SUFFIX,trackingio.com
 DOMAIN,bat.bing.com
 DOMAIN-SUFFIX,clarity.ms
 DOMAIN,c.bing.com
@@ -225,18 +229,14 @@ DOMAIN,adashx.ut.taobao.com
 DOMAIN,adashbc.ut.taobao.com
 DOMAIN,umengacs.m.taobao.com
 DOMAIN,umengjmacs.m.taobao.com
-DOMAIN-SUFFIX,ad.xiaomi.com
 DOMAIN-SUFFIX,ad.mi.com
-DOMAIN,a.market.xiaomi.com
 DOMAIN,adv.sec.miui.com
 DOMAIN,adv.sec.intl.miui.com
 DOMAIN-SUFFIX,tracking.miui.com
 DOMAIN,tracking.intl.miui.com
 DOMAIN,data.mistat.xiaomi.com
 DOMAIN,a0.app.xiaomi.com
-DOMAIN-SUFFIX,ads.heytapmobi.com
 DOMAIN,adsfs.heytapimage.com
-DOMAIN-SUFFIX,ads.oppomobile.com
 DOMAIN,adlog.vivo.com.cn
 DOMAIN,adreq.vivo.com.cn
 DOMAIN,adsdk.vivo.com.cn
@@ -245,9 +245,6 @@ DOMAIN,tracking-adnet.vivo.com.cn
 DOMAIN,data.hicloud.com
 DOMAIN,logservice.hicloud.com
 DOMAIN-SUFFIX,ads.huawei.com
-DOMAIN-SUFFIX,g-adnet.hiaiabc.com
-DOMAIN-SUFFIX,m-adnet.hiaiabc.com
-DOMAIN,union.360.cn
 DOMAIN,commercial.shouji.360.cn
 DOMAIN,ad.iot.360.cn
 DOMAIN,union.sogou.com
@@ -273,7 +270,6 @@ DOMAIN,ad4.sina.com.cn
 DOMAIN,adimg.uve.weibo.com
 DOMAIN,ad.iqiyi.com
 DOMAIN-SUFFIX,aqyad.com
-DOMAIN-SUFFIX,atm.youku.com
 DOMAIN,ad.ximalaya.com
 DOMAIN,cm.bilibili.com
 DOMAIN,ad.bilibili.com
@@ -297,11 +293,8 @@ DOMAIN-SUFFIX,growingio.com
 DOMAIN,zgsdk.zhugeio.com
 DOMAIN-SUFFIX,cnzz.com
 DOMAIN-SUFFIX,miaozhen.com
-DOMAIN,v.admaster.com.cn
-DOMAIN,mc.51.la
 DOMAIN,sdk.51.la
 DOMAIN,js.users.51.la
-DOMAIN,wc.51.la
 DOMAIN-SUFFIX,bugly.qq.com
 DOMAIN,aegis.qq.com
 DOMAIN,beacon.qq.com
