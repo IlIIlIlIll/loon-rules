@@ -1,8 +1,11 @@
 # 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里）
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-05）
+# v1.1 查漏：Google DoH 重核全部 87 个域名，剔除 2 条失效域名（baiduimg.com NXDOMAIN；
+#   alipaycdn.com 三家解析器均 SERVFAIL，权威 DNS 已坏，待恢复解析后可重新收录）；
+#   baiduimg.com 的实际图片域名 bdimg.com 本已在清单内，无覆盖损失。现 85 条。
 # 用途：替代 aeiaou7 引用的 blackmatrix7 WeChat / Tencent / Weibo / Baidu / Alibaba 五条远程规则
 # 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）
-# 整理方式：以各服务官方域名为核心，全部域名已做 DNS 解析验证（2026-12-05 实测可解析）；
+# 整理方式：以各服务官方域名为核心，全部域名已做 Google DoH 验证（2026-12-05，Status 0 保留）；
 #   核心域名有官方文档/证书 SAN 佐证，长尾域名以名称语义 + 多份独立第三方列表交叉核对为准，
 #   未整表复制任何第三方规则集。
 # 说明：
@@ -58,7 +61,6 @@ DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,baidu.cn
 DOMAIN-SUFFIX,baiducontent.com
 DOMAIN-SUFFIX,baidupcs.com
-DOMAIN-SUFFIX,baiduimg.com
 DOMAIN-SUFFIX,bdstatic.com
 DOMAIN-SUFFIX,baidustatic.com
 DOMAIN-SUFFIX,bdimg.com
@@ -82,7 +84,6 @@ DOMAIN-SUFFIX,alicdn.com
 DOMAIN-SUFFIX,alikunlun.com
 DOMAIN-SUFFIX,alipay.com
 DOMAIN-SUFFIX,alipayobjects.com
-DOMAIN-SUFFIX,alipaycdn.com
 DOMAIN-SUFFIX,aliyun.com
 DOMAIN-SUFFIX,aliyuncs.com
 DOMAIN-SUFFIX,aliyundrive.com
