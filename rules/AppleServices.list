@@ -1,0 +1,123 @@
+# Apple 服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 Apple 远程规则
+#   （rule/Loon/Apple/Apple.list，aeiaou7.conf 第 170 行）；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=苹果服务（与 aeiaou7 现状一致，
+#   苹果服务组默认 DIRECT：select,DIRECT,节点选择,自动选择）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX / DOMAIN，不带 policy
+#   （policy 由主配置引用时指定）。
+# 整理方式：
+# - 骨架后缀覆盖声明：Apple 官方企业网络文档（support.apple.com/en-us/101555，
+#   2026-12-05 全文读完）明确写道，允许 *.apple.com 即可覆盖绝大多数 Apple 服务，
+#   因此一个 DOMAIN-SUFFIX,apple.com 就覆盖激活、推送、App Store、iCloud 账号、
+#   Siri、Apple Intelligence、软件更新、开发者下载等全部 apple.com 下主机；
+#   不再像 bm7 那样逐条罗列上千个 apple.com 子域。
+# - 其余 Apple 自有域名各立后缀：iCloud 系、内容分发、音乐/新闻、历史域名、
+#   开发者资源六段；共享父域下的个别主机用精确 DOMAIN（如 Private Cloud
+#   Compute 中继在 cloudflare.com / fastly-edge.com 下、证书验证主机在
+#   digicert.com / digicert.cn 下、.apple 顶级域主机）。
+# - 不用 DOMAIN-KEYWORD（易误伤）与 IP-CIDR / IP-ASN（不属域名清单；见下）。
+# - 全部域名已做 DNS 验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
+#   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
+#   无法作为验证依据——见第 7 课学习笔记）。另用 SOA 记录核对归属：
+#   aaplimg.com、musickit.net、icloud-isupport.com、beddit.tv、ecgapp.net、
+#   ecgapp.com.cn、aapl.tw、apple-dns.com、icloud-content.com.cn、appsto.re
+#   的 SOA 均为 Apple 域名服务器（ns-ext-prod.jackfruit.apple.com /
+#   ns-ext-prod.jackfruit.edge.apple.com）；siri.com、applemusic.com、me.com、
+#   mac.com、swift.org、webkit.org 解析到 Apple 自有地址段 17.0.0.0/8。
+# 来源：
+# - Apple 官方《Use Apple products on enterprise networks》
+#   （support.apple.com/en-us/101555，含设备激活、推送、管理、软件更新、商店
+#   内容、Apple Account、iCloud、Apple Intelligence / Siri、Associated Domains
+#   等全部章节，2026-08-07 发布版）。
+# - 其余域名逐个实测归属后收录：appstore.com 实测 301 跳转到 apps.apple.com；
+#   shazam.com 为 Apple 旗下 Shazam 服务；apple.news / apple.co 为 Apple
+#   News 与官网短链；swift.org / webkit.org 为 Apple 主导的开源项目站。
+# - bm7 列表只用来核对覆盖面，未整表复制（见下「重要发现」）。
+# 排序要求（替换进 aeiaou7 时注意）：
+# - 本文件的 DOMAIN-SUFFIX,apple.com 会覆盖 AdBlock.list 已收的 5 个精确主机
+#   （api-adservices / securemetrics / books-notes-weather-analytics-events），
+#   以及 AIServices.list 已收的 DOMAIN,humb.apple.com（OpenAI App Attest 依赖）。
+#   因此替换时必须保持顺序 AdBlock → AIServices → AppleServices（与 aeiaou7
+#   现状一致：AdBlock 约第 118–122 行、AI 约第 128–134 行、Apple 第 170 行），
+#   这样遥测仍被 REJECT、App Attest 仍走 AI 服务组。
+# - aeiaou7 本地 [Rule] 另有两条 iOS 更新屏蔽（DOMAIN-SUFFIX,mesu.apple.com /
+#   appldnld.apple.com,REJECT）；本地规则优先于远程规则，替换后屏蔽仍然生效，
+#   即 AppleServices 里的 apple.com 后缀抢不走这两条。
+# 重要说明（不收入本文件的部分）：
+# - IP-CIDR / IP-ASN：bm7 Apple.list 含 Apple 自有地址段 17.0.0.0/8 等 10 条
+#   IP-CIDR 与 3 条 IP-CIDR6，Apple 官方文档同样以 IP 段形式给出；按既定原则
+#   不收入域名清单，替换时由漏网之鱼 / GEOIP 覆盖，需在 diff 里单独说明。
+# - USER-AGENT：bm7 Apple.list 含 23 条（如 *FindMyiPhone*、*com.apple.Maps*），
+#   Loon 的 USER-AGENT 规则只对 HTTP 请求头生效、HTTPS 需 MITM 解密才可见，
+#   且 aeiaou7 的 MITM 明确排除了 testflight.apple.com 等主机；按既定原则不收录。
+# - CDN 的 CNAME 目标：Apple 官方文档明确说明不需要为 CNAME 记录（如
+#   apple.com.akadns.net、apple.com.edgekey.net、*.akamaized.net）单独放行，
+#   因此不收录 akadns.net / edgekey.net / akamaized.net / akamaiedge.net。
+# - dispatcher.is.autonavi.com（高德分发，Apple Maps 中国区数据）：已由
+#   DomesticDirect.list 的 DOMAIN-SUFFIX,autonavi.com 覆盖，本文件不再重复收录。
+# 有意排除（核对后未收录）：
+# - cdn-apple-mapkit.com、homepod.cn：经 Google DoH 均为 NXDOMAIN（2026-12-05）。
+# - apple-dns.cn：SOA 为亚马逊 AWS DNS（awsdns-cn），非 Apple 域名服务器，
+#   归属无法确认；官方文档只列 *.apple-dns.net，暂不收录。
+# - itun.es：SOA 为品牌保护注册商 Com Laude、apex 无 A/AAAA 记录，归属证据不足，
+#   暂不收录（appsto.re 同为短链域名，但 SOA 是 Apple 域名服务器，已收录）。
+# - vertexsmb.com、appleschoolcontent.com、axm-usercontent-apple.com：仅用于
+#   Apple School / Apple Business 企业管理，个人用户用不到，不收录。
+# - bm7 Apple_Domain.list 里的大量仿冒/防御性注册域名（如 cheapheadphonesland.com、
+#   iphone5casescovers.com、icloudpay.net、icloudads.net 等）与已停用产品域名
+#   （hopstop.tv、texture.com 等），以及第三方统计/分发主机（*.omtrdc.net、
+#   *.akamaized.net、crashlytics.com），一律不收录。
+# 一、Apple 核心域名
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,apple.com.cn
+# 二、iCloud 与云服务
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,icloud-content.com.cn
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,apple-dns.net
+DOMAIN-SUFFIX,apple-dns.com
+DOMAIN-SUFFIX,cdn-apple.com
+# 三、App Store 与内容分发
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,appstore.com
+DOMAIN-SUFFIX,appsto.re
+DOMAIN-SUFFIX,apple-mapkit.com
+# 四、音乐 / 新闻 / 语音助手
+DOMAIN-SUFFIX,shazam.com
+DOMAIN-SUFFIX,musickit.net
+DOMAIN-SUFFIX,apple.news
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,siri.com
+DOMAIN-SUFFIX,apple.co
+# 五、账号、历史与已收购产品域名
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,mac.com
+DOMAIN-SUFFIX,aapl.tw
+DOMAIN-SUFFIX,icloud-isupport.com
+DOMAIN-SUFFIX,ecgapp.net
+DOMAIN-SUFFIX,ecgapp.com.cn
+DOMAIN-SUFFIX,beddit.tv
+# 六、开发者资源
+DOMAIN-SUFFIX,swift.org
+DOMAIN-SUFFIX,webkit.org
+# 七、精确主机（共享父域 / .apple 顶级域）
+# Private Cloud Compute 中继（Apple Intelligence 云端计算，官方文档点名）
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+# 证书验证（DigiCert OCSP / CRL，官方文档点名；不收整个 digicert.com 后缀）
+DOMAIN,crl3.digicert.com
+DOMAIN,crl4.digicert.com
+DOMAIN,ocsp.digicert.com
+DOMAIN,ocsp.digicert.cn
+# .apple 顶级域主机（Associated Domains 与 Safari 安全浏览）
+DOMAIN,app-site-association.networking.apple
+DOMAIN,token.safebrowsing.apple
+DOMAIN,edge.apple
