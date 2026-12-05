@@ -23,5 +23,6 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | rules/StreamingServices.list | 流媒体：Netflix、Spotify、Twitch、HBO / Max、Amazon Prime Video、TikTok（117 条，DOMAIN-SUFFIX 84 + DOMAIN 33） | v1.0 |
 | rules/SocialMedia.list | 社交媒体：X / Twitter、Facebook / Meta、Threads、Instagram、WhatsApp、Discord、Reddit、LINE、Pinterest、Wikipedia（110 条，DOMAIN-SUFFIX 109 + DOMAIN 1） | v1.0 |
 | rules/Telegram.list | Telegram：核心域名、网页版、桌面客户端、Telegraph、Telescope、Fragment 等（18 条 DOMAIN-SUFFIX） | v1.0 |
+| rules/AppleServices.list | 苹果服务：Apple 核心、iCloud、App Store / 内容分发、音乐 / 新闻 / Siri、历史域名、开发者资源、Private Cloud Compute 与证书验证精确主机（43 条，DOMAIN-SUFFIX 33 + DOMAIN 10） | v1.0 |
 
-其余分类（谷歌、流媒体、社交、游戏等）随学习进度逐个补上，本表会同步更新。
+其余分类（微软、游戏、国外兜底等）随学习进度逐个补上，本表会同步更新。
