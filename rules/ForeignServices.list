@@ -1,0 +1,204 @@
+# 国外兜底服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 五条国外服务远程规则
+#   （rule/Loon/GitHub/GitHub.list，aeiaou7.conf 第 108 行；
+#    Notion 第 110 行；Dropbox 第 111 行；LinkedIn 第 112 行；
+#    PayPal 第 113 行），五条在 aeiaou7 里均为 policy=漏网之鱼；
+#   同时收录第 3 课 deferred 的 AliExpress（跨境电商）与第 7 课
+#   deferred 的 Amazon 购物（amazon.com 本身），两者同样走漏网之鱼。
+#   在主配置的 [Remote Rule] 里引用时指定 policy=漏网之鱼
+#   （替换时在原第 108、110–113 行位置一对一替换即可）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX / DOMAIN，不带 policy
+#   （policy 由主配置引用时指定）。
+# 整理方式：
+# - 厂商自有域名用 DOMAIN-SUFFIX；第三方验证/内容服务商旗下与该服务
+#   直接相关的个别主机用精确 DOMAIN（Dropbox 的 Evidon 同意管理、
+#   Arkose Labs 反机器人验证、Paper 附件 S3 主机）。
+# - 不用 DOMAIN-KEYWORD（易误伤）与 IP-CIDR / IP-ASN（不属域名清单；
+#   GitHub /meta API 返回的地址段、Dropbox 官方不提供固定 IP，均不收）。
+# - 全部域名已做 DNS 验证（2026-12-05 经 Google DoH 复核，104 个候选
+#   域名全部 Status 0；归属不明的域名另查重定向与 SOA，见下）。
+# 重要说明（替换时请一并告知用户）：
+# - ProxyLite（国外分流，aeiaou7 第 117 行，1004 条）与 Global
+#   （国外分流 Global，第 118 行，212 条，已禁用）没有自研对等文件：
+#   ProxyLite 是各服务精确主机与杂项国外站点的拼盘，其中多数主机已被
+#   各服务类别文件覆盖，其余未命中任何规则的流量本来就由主配置的
+#   FINAL,漏网之鱼（aeiaou7 第 197 行）兜底；Global 本体几乎全是
+#   DOMAIN-KEYWORD（如 amazon / dropbox / jav），按既定原则不收，
+#   且它当前是 enabled=false、本来就不生效。两条规则的兜底职能由
+#   GEOIP,CN,DIRECT（第 196 行）+ FINAL,漏网之鱼（第 197 行）承接，
+#   替换后国外流量路由不变。
+# - Amazon 购物面注意：bm7 Amazon.list（aeiaou7 第 96 行，policy=
+#   流媒体）本身包含 amazon.com 及各国站点；本文件把购物面移到
+#   漏网之鱼（第 7 课既定决定），Prime Video 仍在 StreamingServices.list
+#   走流媒体。替换后亚马逊购物从流媒体组改走漏网之鱼，需在 diff 里说明。
+# - 排序要求：本文件须排在 AdBlock.list、AIServices.list、
+#   StreamingServices.list 之后（aeiaou7 现状第 108–113 行已满足）。
+#   否则以下后缀会吞掉前面的精确规则：DOMAIN-SUFFIX,githubusercontent.com
+#   会吞掉 AIServices 的 copilot-proxy / origin-tracker /
+#   copilot-telemetry 三个精确主机；DOMAIN-SUFFIX,linkedin.com 会吞掉
+#   AdBlock 的 DOMAIN,px.ads.linkedin.com；DOMAIN-SUFFIX,amazon.com
+#   会吞掉 StreamingServices 的 atv-ps / atv-ext 系列精确主机。
+#   三处冲突已核对：按 aeiaou7 现有顺序，前面的精确规则先匹配，不受影响。
+# 归属核查（2026-12-05）：
+# - GitHub：官方 /meta API（api.github.com/meta）当日实测返回的
+#   domains.website / actions / packages / copilot 为准；githubstatus.com、
+#   github.blog、github.community（301 到 github.com/orgs/community）、
+#   dependabot.com（301 到 github.com/security）、repo.new（跳到
+#   github.com/new）、myoctocat.com、opensource.guide、githubnext.com、
+#   githubuniverse.com、githubhackathon.com（301 到 github.com/github/
+#   hackathons）、git.io（短链，2022 年起停止新建、旧链接仍可跳转）
+#   均实测打开；npmjs.com / npmjs.org 为 GitHub 子公司 npm 的注册表与官网。
+#   githubpreview.dev 为 Codespaces 端口转发预览域名（无 apex Web 服务，
+#   DoH Status 0）。githubcopilot.com 已在 AIServices.list，本文件不重复。
+#   Codespaces / Actions 的共享基础设施（*.azureedge.net、*.msecnd.net、
+#   *.windows.net、*.visualstudio.com、productionresultssa*.blob.core.
+#   windows.net 约 200 个编号主机）不收：或为微软共享域名，或为
+#   Azure 通用存储；未命中时仍走 FINAL → 漏网之鱼（同一策略组）。
+# - Notion：官方帮助《Network control》（notion.com 及其子域）与 API
+#   文档（api.notion.com）为准；notion.new 实测跳到 app.notion.com/new，
+#   makenotion.com 跳到 www.notion.com，notion-status.com 为状态页。
+#   notionusercontent.com / notion-static.com 归属证据只有名称语义与
+#   第三方列表交叉（无官方点名出处、SOA 为通用 Cloudflare DNS），
+#   列为观察项：收录仅为显式记录，即便不收也会经 FINAL 走同一策略组。
+# - Dropbox：官方帮助《What official domains does Dropbox use?》
+#   （help.dropbox.com/security/official-domains，全文读完）为准，
+#   Verified domains 清单全数收录；learn / links / cfl / consent /
+#   ungated 等子域已被 dropbox.com / dropboxstatic.com 后缀覆盖，不单列；
+#   Google reCAPTCHA 三条路径已在 GoogleServices.list，不收。
+#   dropbox-dns.com 为 Dropbox 自有 DNS 探测域名（无 Web 服务）；
+#   hellosign.com 实测 301 到 sign.dropbox.com（Dropbox Sign）；
+#   dash.ai 为 Dropbox Dash 产品（官方清单点名）。
+# - LinkedIn：linkedin.com / licdn.com / lnkd.in 为主域、媒体 CDN 与短链；
+#   linkedin.cn 实测打开（www.linkedin.cn）；licdn.cn 的 SOA 主机为
+#   hostmaster.linkedin.com；linkedin.at 的 SOA 为微软 Azure DNS；
+#   lynda.com 为 LinkedIn Learning 旧域名（现跳到 linkedin.com/learning）。
+# - PayPal：官方开发者文档《REST API URLs》（api-m.paypal.com /
+#   api.paypal.com）与 JS SDK CSP 指引（*.paypal.com /
+#   *.paypalobjects.com / *.venmo.com）为准；paypal.me 实测跳到
+#   paypal.com/paypalme；getbraintree.com 的 SOA 为 ppdns.paypal.com；
+#   beibao.com / beibao.cn / devtools-paypal.com 的 SOA 为品牌保护注册商
+#   MarkMonitor（与 PayPal 官方域名同一注册商）；cardinalcommerce.com
+#   为 PayPal 结账 3D Secure 验证服务商（2021 年起属 Visa，实测跳到
+#   visa.com Visa Protect 页面）。
+# - Amazon / AliExpress：amazon.com 各国站点后缀与 aliexpress.com /
+#   aliexpress.us（实测打开）；amzn.to 已在 StreamingServices.list，
+#   本文件不重复（该文件在前，短链仍走流媒体组）。
+# 有意排除：
+# - atom.io（Atom 编辑器 2022 年停用，实测跳到停用公告）、git.io 以外的
+#   已停用产品：linkedin-ei.com（LinkedIn Elevate 已停用）、billmelater.*
+#   （Bill Me Later 已停用）、card.io（已关闭）、slideshare.net
+#   （2020 年已售予 Scribd，不再属 LinkedIn）。
+# - 防御性注册 / 钓鱼形似域名：account-paypal.*、accountpaypal.*、
+#   anfutong.*、buyfast-paysmart.net、filipino-music.net、cashify.* 等
+#   （bm7 PayPal.list 256 行里的大头，均非服务域名）。
+# - 第三方基础设施：github-avatars.oss-cn-hongkong.aliyuncs.com、
+#   github-cloud.s3.amazonaws.com、paper-attachments 以外的 S3 主机、
+#   reddituploads 之类共享 CDN 前缀主机。
+# - 归属无法确认：bizographics.com（无 HTTP 响应、SOA 无指向）、
+#   npm.community（npm 论坛可能已迁移，SOA 为通用 NSONE）。
+# ---------- 一、GitHub ----------
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,github.blog
+DOMAIN-SUFFIX,githubstatus.com
+DOMAIN-SUFFIX,github.community
+DOMAIN-SUFFIX,githubpreview.dev
+DOMAIN-SUFFIX,githubnext.com
+DOMAIN-SUFFIX,githubuniverse.com
+DOMAIN-SUFFIX,githubhackathon.com
+DOMAIN-SUFFIX,myoctocat.com
+DOMAIN-SUFFIX,opensource.guide
+DOMAIN-SUFFIX,dependabot.com
+DOMAIN-SUFFIX,npmjs.com
+DOMAIN-SUFFIX,npmjs.org
+DOMAIN-SUFFIX,repo.new
+DOMAIN-SUFFIX,git.io
+# ---------- 二、Notion ----------
+DOMAIN-SUFFIX,notion.com
+DOMAIN-SUFFIX,notion.so
+DOMAIN-SUFFIX,notion.site
+DOMAIN-SUFFIX,notionusercontent.com
+DOMAIN-SUFFIX,notion-static.com
+DOMAIN-SUFFIX,makenotion.com
+DOMAIN-SUFFIX,notion.new
+DOMAIN-SUFFIX,notion-status.com
+# ---------- 三、Dropbox ----------
+DOMAIN-SUFFIX,dropbox.com
+DOMAIN-SUFFIX,dropboxapi.com
+DOMAIN-SUFFIX,dropboxusercontent.com
+DOMAIN-SUFFIX,dropboxstatic.com
+DOMAIN-SUFFIX,db.tt
+DOMAIN-SUFFIX,getdropbox.com
+DOMAIN-SUFFIX,dropboxbusiness.com
+DOMAIN-SUFFIX,dropboxcaptcha.com
+DOMAIN-SUFFIX,dropboxexperiment.com
+DOMAIN-SUFFIX,dropboxforums.com
+DOMAIN-SUFFIX,dropboxforum.com
+DOMAIN-SUFFIX,dropboxinsiders.com
+DOMAIN-SUFFIX,dropboxlegal.com
+DOMAIN-SUFFIX,dropboxmail.com
+DOMAIN-SUFFIX,dropboxpartners.com
+DOMAIN-SUFFIX,dropboxteam.com
+DOMAIN-SUFFIX,dropbox.tech
+DOMAIN-SUFFIX,dropbox.zendesk.com
+DOMAIN-SUFFIX,addtodropbox.com
+DOMAIN-SUFFIX,docsend.com
+DOMAIN-SUFFIX,hellofax.com
+DOMAIN-SUFFIX,hellosign.com
+DOMAIN-SUFFIX,dash.ai
+DOMAIN-SUFFIX,dropbox-dns.com
+DOMAIN,c.evidon.com
+DOMAIN,l.evidon.com
+DOMAIN,cdn.arkoselabs.com
+DOMAIN,dropbox-api.arkoselabs.com
+DOMAIN,paper-attachments.s3.amazonaws.com
+# ---------- 四、LinkedIn ----------
+DOMAIN-SUFFIX,linkedin.com
+DOMAIN-SUFFIX,licdn.com
+DOMAIN-SUFFIX,lnkd.in
+DOMAIN-SUFFIX,linkedin.cn
+DOMAIN-SUFFIX,licdn.cn
+DOMAIN-SUFFIX,lynda.com
+DOMAIN-SUFFIX,linkedin.at
+# ---------- 五、PayPal ----------
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypalobjects.com
+DOMAIN-SUFFIX,venmo.com
+DOMAIN-SUFFIX,paypal.me
+DOMAIN-SUFFIX,paypal.cn
+DOMAIN-SUFFIX,beibao.com
+DOMAIN-SUFFIX,beibao.cn
+DOMAIN-SUFFIX,braintreegateway.com
+DOMAIN-SUFFIX,braintreepayments.com
+DOMAIN-SUFFIX,cardinalcommerce.com
+DOMAIN-SUFFIX,devtools-paypal.com
+DOMAIN-SUFFIX,getbraintree.com
+# ---------- 六、其他常用国外服务（AliExpress / Amazon 购物） ----------
+DOMAIN-SUFFIX,aliexpress.com
+DOMAIN-SUFFIX,aliexpress.us
+DOMAIN-SUFFIX,amazon.com
+DOMAIN-SUFFIX,amazon.co.uk
+DOMAIN-SUFFIX,amazon.co.jp
+DOMAIN-SUFFIX,amazon.de
+DOMAIN-SUFFIX,amazon.fr
+DOMAIN-SUFFIX,amazon.it
+DOMAIN-SUFFIX,amazon.es
+DOMAIN-SUFFIX,amazon.ca
+DOMAIN-SUFFIX,amazon.com.au
+DOMAIN-SUFFIX,amazon.com.br
+DOMAIN-SUFFIX,amazon.com.mx
+DOMAIN-SUFFIX,amazon.in
+DOMAIN-SUFFIX,amazon.nl
+DOMAIN-SUFFIX,amazon.se
+DOMAIN-SUFFIX,amazon.pl
+DOMAIN-SUFFIX,amazon.com.tr
+DOMAIN-SUFFIX,amazon.ae
+DOMAIN-SUFFIX,amazon.cn
+DOMAIN-SUFFIX,amazon.sa
+DOMAIN-SUFFIX,amazon.sg
