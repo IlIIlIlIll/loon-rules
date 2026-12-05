@@ -1,0 +1,111 @@
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里）
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 WeChat / Tencent / Weibo / Baidu / Alibaba 五条远程规则
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）
+# 整理方式：以各服务官方域名为核心，全部域名已做 DNS 解析验证（2026-12-05 实测可解析）；
+#   核心域名有官方文档/证书 SAN 佐证，长尾域名以名称语义 + 多份独立第三方列表交叉核对为准，
+#   未整表复制任何第三方规则集。
+# 说明：
+# - DOMAIN-SUFFIX,qq.com 已覆盖 weixin.qq.com、mp.weixin.qq.com、api.weixin.qq.com、wx.qq.com、
+#   mail.qq.com、music.qq.com、weread.qq.com 等全部微信/QQ 子域，不再单列。
+# - 微信/QQ 的 USER-AGENT 兜底（MicroMessenger 等）暂不收入：USER-AGENT 属 HTTP 规则，需 MITM 才生效，
+#   待 ChinaMax 替代方案确定后再议。
+# - 有意排除：优酷 / 爱奇艺（归流媒体类，后续单独立文件）、AliExpress（跨境电商，归国外兜底）、
+#   sina.com（新浪国际门户，非国内微博体系）。
+
+# ---------- 一、微信 ----------
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,url.cn
+DOMAIN-SUFFIX,mmbizurl.cn
+DOMAIN-SUFFIX,wxaurl.cn
+DOMAIN-SUFFIX,wxmpurl.cn
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,wechatpay.com
+DOMAIN-SUFFIX,wechatpay.cn
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,wxlivecdn.com
+DOMAIN-SUFFIX,wxcloudrun.com
+DOMAIN-SUFFIX,wechatos.net
+
+# ---------- 二、腾讯（QQ / 腾讯云等） ----------
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,qq.com.cn
+DOMAIN-SUFFIX,imqq.com
+DOMAIN-SUFFIX,tencent.com
+DOMAIN-SUFFIX,tencentcloud.com
+DOMAIN-SUFFIX,tencent-cloud.net
+DOMAIN-SUFFIX,qzone.com
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,idqqimg.com
+DOMAIN-SUFFIX,weiyun.com
+
+# ---------- 三、微博 ----------
+DOMAIN-SUFFIX,weibo.com
+DOMAIN-SUFFIX,weibo.cn
+DOMAIN-SUFFIX,sina.com.cn
+DOMAIN-SUFFIX,sina.cn
+DOMAIN-SUFFIX,sinaimg.cn
+DOMAIN-SUFFIX,sinajs.cn
+DOMAIN-SUFFIX,weibocdn.com
+
+# ---------- 四、百度 ----------
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,baidu.cn
+DOMAIN-SUFFIX,baiducontent.com
+DOMAIN-SUFFIX,baidupcs.com
+DOMAIN-SUFFIX,baiduimg.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,baidustatic.com
+DOMAIN-SUFFIX,bdimg.com
+DOMAIN-SUFFIX,baidubce.com
+DOMAIN-SUFFIX,bcebos.com
+DOMAIN-SUFFIX,hao123.com
+DOMAIN-SUFFIX,tieba.com
+DOMAIN-SUFFIX,baifubao.com
+DOMAIN-SUFFIX,dwz.cn
+DOMAIN-SUFFIX,smartapps.cn
+DOMAIN-SUFFIX,mipcdn.com
+DOMAIN-SUFFIX,91.com
+
+# ---------- 五、阿里巴巴（电商 / 云 / 支付 / 地图 / 办公） ----------
+DOMAIN-SUFFIX,alibaba.com
+DOMAIN-SUFFIX,alibabacloud.com
+DOMAIN-SUFFIX,alibabagroup.com
+DOMAIN-SUFFIX,alibaba-inc.com
+DOMAIN-SUFFIX,alibabausercontent.com
+DOMAIN-SUFFIX,alicdn.com
+DOMAIN-SUFFIX,alikunlun.com
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipayobjects.com
+DOMAIN-SUFFIX,alipaycdn.com
+DOMAIN-SUFFIX,aliyun.com
+DOMAIN-SUFFIX,aliyuncs.com
+DOMAIN-SUFFIX,aliyundrive.com
+DOMAIN-SUFFIX,aliyundrive.net
+DOMAIN-SUFFIX,taobao.com
+DOMAIN-SUFFIX,tmall.com
+DOMAIN-SUFFIX,tmall.hk
+DOMAIN-SUFFIX,tb.cn
+DOMAIN-SUFFIX,taobaocdn.com
+DOMAIN-SUFFIX,aliimg.com
+DOMAIN-SUFFIX,alimama.com
+DOMAIN-SUFFIX,alidayu.com
+DOMAIN-SUFFIX,alifanyi.com
+DOMAIN-SUFFIX,aliapp.org
+DOMAIN-SUFFIX,aliyun-inc.com
+DOMAIN-SUFFIX,amap.com
+DOMAIN-SUFFIX,autonavi.com
+DOMAIN-SUFFIX,amapauto.com
+DOMAIN-SUFFIX,dingtalk.com
+DOMAIN-SUFFIX,1688.com
+DOMAIN-SUFFIX,cainiao.com
+DOMAIN-SUFFIX,fliggy.com
+DOMAIN-SUFFIX,damai.cn
+DOMAIN-SUFFIX,etao.com
+DOMAIN-SUFFIX,alios.cn
+DOMAIN-SUFFIX,mxhichina.com
