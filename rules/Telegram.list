@@ -1,0 +1,71 @@
+# Telegram 服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 Telegram 远程规则
+#   （rule/Loon/Telegram/Telegram.list，aeiaou7.conf 第 98 行）；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=社交媒体（与 aeiaou7 现状一致，
+#   Telegram 与 Twitter/X、Facebook 等同走社交媒体组）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 整理方式：
+# - 全部 18 条均为 DOMAIN-SUFFIX。厂商自有域名一个后缀覆盖全部子域：
+#   telegram.org 一个后缀覆盖官网、web.telegram.org 网页版、api.telegram.org Bot API、
+#   core.telegram.org、my.telegram.org、desktop.telegram.org、translations.telegram.org、
+#   bugs.telegram.org、cdn.telegram.org（媒体 CDN）等。
+# - 不用 DOMAIN-KEYWORD（易误伤）与 IP-CIDR / IP-ASN（不属域名清单；见下）。
+# - 全部域名已做 DNS 解析验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
+#   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
+#   无法作为验证依据——见第 7 课学习笔记）。
+# 来源：
+# - 核心域名以 Telegram 官方漏洞赏金页（core.telegram.org/bug-bounty）点名的自有域名为准：
+#   telegram.org、t.me、tg.dev、telegram.me、*.telesco.pe、*.stel.com、contest.com、
+#   quiz.directory、telegra.ph。另以 Telegram Mini Apps 官方文档确认 telegram.dog
+#   为 Telegram 主机名（t.me / telegram.me / telegram.dog 三者并列）。
+# - 其余域名逐个实测归属后收录：tx.me 实测返回 Telegram 网页版页面（og:image 指向
+#   telegram.org）；telegram.space 实测标题为 Telescope（Telegram 视频平台，与
+#   telesco.pe 同一服务）；tdesktop.com 301 跳转到 desktop.telegram.org（Telegram
+#   Desktop）；comments.app 实测标题为 DiscussBot（Telegram 官方频道评论挂件）；
+#   legra.ph 跳转到 te.legra.ph、graph.org 标题均为 Telegraph（api.graph.org 为
+#   Telegraph API）；cdn-telegram.org 为 Telegram 文件 CDN（多份独立列表交叉一致）；
+#   fragment.com 为 Telegram 的 Fragment 平台（收藏用户名/号码交易）。
+# 排序要求（替换进 aeiaou7 时注意）：
+# - 本文件与现有 8 个 .list 精确值零重叠、后缀-子域零冲突（逐值比对通过），AdBlock.list
+#   排在前或后均不影响本文件；替换时只需在原第 98 行位置一对一换掉 bm7 Telegram 规则即可。
+# 重要说明（MTProto 直连流量）：
+# - Telegram 客户端主流量走 MTProto 协议直连数据中心 IP（不经过 DNS），域名规则覆盖的是
+#   网页版、Bot API、下载与内容平台等域名面。bm7 列表里的 IP-CIDR / IP-ASN（91.108.0.0/16、
+#   149.154.160.0/20、91.105.192.0/23、185.76.151.0/24、5.28.192.0/18 等 Telegram 数据
+#   中心地址段）按既定原则不收入域名清单；替换时这些 IP 段改由漏网之鱼的 GEOIP/默认代理
+#   覆盖，需在 diff 里单独说明、试用时验证客户端直连是否正常。
+# 有意排除（核对后未收录）：
+# - telegram-cdn.org：apex 及 cdn/cdn1/www/x 子域经 Google DoH 均为 NXDOMAIN（2026-12-05），
+#   疑似已停用；媒体 CDN 现走 cdn.telegram.org，已被 telegram.org 后缀覆盖。
+# - telegram.com：归属未能确认（返回 402 Access Restricted，证书被沙箱代理重签无法核验），
+#   且其跳转目标 telegram.org 已被覆盖，暂不收录。
+# - telega.one、Nicegram（nicegram.app，DoH NXDOMAIN）、Swiftgram、iMe：第三方 Telegram
+#   客户端，非 Telegram 官方服务；DOMAIN-KEYWORD,nicegram 一并排除。
+# - telegramdownload.com：第三方下载镜像站（页面标题仅为域名本身，无 Telegram 品牌标识）。
+# - mbrx.app、usercontent.dev：归属无法确认（前者 Cloudflare IP、返回 401 且无公开资料；
+#   后者 apex 不通、www 返回空 403），暂不收录。
+# - ton.org：TON 区块链现由 TON 基金会独立运营，不再是 Telegram 服务。
+# 核心域名
+DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,t.me
+DOMAIN-SUFFIX,telegram.me
+DOMAIN-SUFFIX,telegram.dog
+DOMAIN-SUFFIX,tx.me
+DOMAIN-SUFFIX,tg.dev
+# 桌面客户端与下载
+DOMAIN-SUFFIX,tdesktop.com
+# 内容与出版平台
+DOMAIN-SUFFIX,telegra.ph
+DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,graph.org
+DOMAIN-SUFFIX,telesco.pe
+DOMAIN-SUFFIX,telegram.space
+DOMAIN-SUFFIX,comments.app
+# 平台服务
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,fragment.com
+DOMAIN-SUFFIX,stel.com
+# 文件 CDN
+DOMAIN-SUFFIX,cdn-telegram.org
