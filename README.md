@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | rules/SocialMedia.list | 社交媒体：X / Twitter、Facebook / Meta、Threads、Instagram、WhatsApp、Discord、Reddit、LINE、Pinterest、Wikipedia（111 条，DOMAIN-SUFFIX 110 + DOMAIN 1） | v1.1 |
 | rules/Telegram.list | Telegram：核心域名、网页版、桌面客户端、Telegraph、Telescope、Fragment 等（18 条 DOMAIN-SUFFIX） | v1.0 |
 | rules/AppleServices.list | 苹果服务：Apple 核心、iCloud、App Store / 内容分发、音乐 / 新闻 / Siri、历史域名、开发者资源、Private Cloud Compute 与证书验证精确主机（43 条，DOMAIN-SUFFIX 33 + DOMAIN 10） | v1.0 |
-| rules/MicrosoftServices.list | 微软服务：M365 统一域名、Microsoft 账号、Office 365、Exchange / Outlook、SharePoint / OneDrive、Teams / Skype、Windows、Azure、Bing / MSN、开发者工具、Viva Engage（101 条，DOMAIN-SUFFIX 100 + DOMAIN 1） | v1.0 |
+| rules/MicrosoftServices.list | 微软服务：M365 统一域名、Microsoft 账号、Office 365、Exchange / Outlook、SharePoint / OneDrive、Teams / Skype、Windows、Azure、Bing / MSN、开发者工具、Viva Engage（104 条，DOMAIN-SUFFIX 100 + DOMAIN 4） | v1.1 |
 | rules/GamingServices.list | 游戏服务：Steam / Valve、Xbox、Epic Games、PlayStation、Nintendo、Battle.net / Blizzard、Riot、EA、Ubisoft、Rockstar（91 条，DOMAIN-SUFFIX 77 + DOMAIN 14） | v1.0 |
 | rules/ForeignServices.list | 国外兜底：GitHub、Notion、Dropbox、LinkedIn、PayPal、AliExpress、Amazon 购物（99 条，DOMAIN-SUFFIX 94 + DOMAIN 5） | v1.0 |
 
