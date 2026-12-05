@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | rules/DomesticDirect.list | 国内直连：微信 / 腾讯 / 微博 / 百度 / 阿里巴巴 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德（123 条 DOMAIN-SUFFIX） | v1.2 |
 | rules/AdBlock.list | 去广告 / 隐私拦截：国际广告平台、统计归因、国内广告平台与埋点、Apple 遥测（287 条，DOMAIN-SUFFIX 179 + DOMAIN 108） | v1.2 |
 | rules/AIServices.list | AI 服务：OpenAI / ChatGPT、Claude、Google Gemini / AI Studio、Microsoft Copilot / GitHub Copilot、xAI / Grok（80 条，DOMAIN-SUFFIX 50 + DOMAIN 30） | v1.2 |
-| rules/GoogleServices.list | 谷歌服务：搜索、Gmail、Drive / Docs、Meet、地图、Play / Android、开发者与云（108 条，DOMAIN-SUFFIX 107 + DOMAIN 1） | v1.1 |
+| rules/GoogleServices.list | 谷歌服务：搜索、Gmail、Drive / Docs、Meet、地图、Play / Android、开发者与云（109 条，DOMAIN-SUFFIX 108 + DOMAIN 1） | v1.2 |
 | rules/YouTube.list | YouTube：主站、短链、视频分发、Kids / Gaming / 教育版（50 条 DOMAIN-SUFFIX） | v1.0 |
 | rules/StreamingServices.list | 流媒体：Netflix、Spotify、Twitch、HBO / Max、Amazon Prime Video、TikTok（117 条，DOMAIN-SUFFIX 84 + DOMAIN 33） | v1.0 |
 | rules/SocialMedia.list | 社交媒体：X / Twitter、Facebook / Meta、Threads、Instagram、WhatsApp、Discord、Reddit、LINE、Pinterest、Wikipedia（111 条，DOMAIN-SUFFIX 110 + DOMAIN 1） | v1.1 |
