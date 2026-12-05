@@ -1,0 +1,165 @@
+# AI 服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的四条 blackmatrix7 远程规则——OpenAI、Claude、Gemini、Copilot；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=AI服务（或节点选择等 AI 策略组）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 整理方式：
+# - 以各服务官方网络放行文档为准，自己组织成文；blackmatrix7 四条列表只用来核对覆盖面（仅查漏，
+#   未整表复制）。厂商自有域名用 DOMAIN-SUFFIX（一个后缀覆盖其全部子域，例如 openai.com 覆盖
+#   api.openai.com / chat.openai.com / auth.openai.com / platform.openai.com）；第三方服务商的域名
+#   只收与该 AI 服务直接相关的精确主机（DOMAIN），避免把共享服务整个划给 AI 组。
+# - 不用 DOMAIN-KEYWORD（关键词易误伤）与 IP-CIDR / IP-ASN（IP 段不属于域名清单，另行处理）。
+# - 全部 80 个域名已做 DNS 解析验证（2026-12-05 实测可解析）。
+# 来源：
+# - OpenAI：OpenAI 帮助中心《Network recommendations for ChatGPT errors on web and apps》
+#   （域名放行清单；经 code-velocity 全文转载与 kilobat 独立核对交叉印证）。
+# - Claude：Anthropic 官方文档 code.claude.com《Enterprise network configuration》
+#   （Network access requirements 表）与 support.claude.com 的 M365 插件放行表。
+# - Gemini：Google Workspace 官方《Set up a Google Workspace host name allowlist》
+#   （Generative AI 一节）与 Google AI Studio / Gemini Code Assist / Antigravity 官方文档。
+# - Copilot：Microsoft Learn《Add Microsoft Copilot endpoints to your allow list》与
+#   GitHub Docs《Copilot allowlist reference》。
+# 有意排除（不在本文件内，原因见下）：
+# - Statsig / Sentry / Segment：OpenAI 官方清单列出的 *.statsig.com、statsigapi.net、
+#   o207216/o33249.ingest.sentry.io、segment.io 已在自研 AdBlock.list 里以 REJECT 收录
+#   （属第三方统计/遥测）；AdBlock 在主配置里排在 AI 规则之前，即使这里收了也会被先拦截而
+#   失效。功能影响有限：特性开关取不到时回退默认配置，遥测丢了不影响对话本身。
+# - Datadog 遥测（rum.browser-intake-datadoghq.com 等）：OpenAI 官方清单有，但纯属运行遥测，
+#   可关闭，不收入；可作为 AdBlock v1.1 的候选补充。
+# - 各家登录/通用后端：login.microsoftonline.com、graph.microsoft.com、accounts.google.com、
+#   oauth2.googleapis.com、github.com、api.github.com 等是微软 / 谷歌 / GitHub 的共享身份与
+#   通用 API 主机，不归某个 AI 服务所有，留待微软、谷歌、GitHub 类别再收；Copilot 登录走这些
+#   主机时按其所属类别分流即可，登录本身不受影响。
+# - Copilot 一节不重复收 OpenAI 后端域名（chatgpt.com / openai.com 等）：微软 Copilot 底层调用
+#   OpenAI 域名已在第一节收录，本文件内不重复。
+# - blackmatrix7 列表里的宽泛第三方后缀（algolia.net、auth0.com、stripe.com、sentry.io、
+#   segment.io、apis.google.com、launchdarkly.com 等）不收：这些是多家服务共用的基础设施，
+#   整段划给 AI 组会误伤其他服务；只收 OpenAI 官方清单点名的精确主机（如 js.stripe.com）。
+# - blackmatrix7 Copilot 列表里的 www.bing.com、api.msn.com、assets.msn.com 等通用 Bing/MSN
+#   主机不收（属搜索/资讯，不归 Copilot）；只收 Bing Copilot 后端 sydney.bing.com 与
+#   edgeservices.bing.com。
+# 注意：AdBlock.list 里有一条 DOMAIN,gemini.yahoo.com，那是雅虎广告平台的域名，与 Google
+#   Gemini 无关，不要与本文件的 gemini.google.com 混淆。
+
+# ---------- 一、OpenAI / ChatGPT ----------
+# 核心：openai.com 覆盖 api / chat / auth / platform / auth0 等全部子域；
+# chatgpt.com 覆盖网页端与 wss://ws.chatgpt.com 会话推送；oaistatic.com 为静态资源，
+# oaiusercontent.com 为文件上传与生成文件；ai.com 与 sora.com 为 OpenAI 自有域名。
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,sora.com
+# 特性开关与客服：featuregates.org / featureassets.org 为 OpenAI 特性开关服务；
+# intercom.io / intercomcdn.com 为应用内客服对话。
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+# 邮件与支付：ct.sendgrid.net 为 OpenAI 邮件点击跟踪；js.stripe.com 为 Plus 订阅支付页。
+DOMAIN-SUFFIX,ct.sendgrid.net
+DOMAIN,js.stripe.com
+# 语音：chatgpt.livekit.cloud 为高级语音模式；host/turn.livekit.cloud 为 LiveKit 中继。
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,turn.livekit.cloud
+# 登录与验证（精确主机）：WorkOS 为登录托管方；challenges.cloudflare.com 为人机验证；
+# arkoselabs 为反机器人验证；humb.apple.com 为 iOS App Attest；openaimerge / prodregistryv2
+# 为 OpenAI 官方清单点名的客户端分发与注册主机；openaicom.imgix.net 为图片 CDN。
+DOMAIN,challenges.cloudflare.com
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,setup.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,workos.imgix.net
+DOMAIN,cdn.openaimerge.com
+DOMAIN,featureassets.org
+DOMAIN,prodregistryv2.org
+DOMAIN,humb.apple.com
+DOMAIN,openai-api.arkoselabs.com
+DOMAIN,client-api.arkoselabs.com
+DOMAIN-SUFFIX,openaicom.imgix.net
+
+# ---------- 二、Claude / Anthropic ----------
+# 核心：anthropic.com 覆盖 api.anthropic.com（含 WebFetch 安全检查、特性开关、遥测）、
+# mcp-proxy.anthropic.com（MCP 连接器）与 assets-proxy.anthropic.com；
+# claude.ai 覆盖网页端、pivot.claude.ai（M365 插件）与 downloads.claude.ai（插件/更新）；
+# claude.com 覆盖 platform.claude.com（控制台登录与 OAuth）、sso.claude.com（企业 SSO）、
+# code.claude.com（Claude Code 文档）；claudeusercontent.com 覆盖 bridge（Claude in Chrome
+# WebSocket 桥）与 *.frame.claudeusercontent.com（Artifact 内容）；claudemcpcontent.com
+# 为 MCP 应用小部件；hcaptcha.com 为登录时的人机验证。
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,hcaptcha.com
+
+# ---------- 三、Google Gemini / AI Studio ----------
+# 核心：gemini.google.com 为 Gemini 网页端（bard.google.com 为旧域名，仍跳转）；
+# gemini.google 覆盖 business.gemini.google 等子域；aistudio.google.com 为 AI Studio，
+# ai.google.dev 为其文档站；generativelanguage.googleapis.com 为 Generative Language API，
+# 其余 *-pa.googleapis.com 为各 AI 前端对应的 RPC 后端；makersuite.google.com 与
+# generativeai.google 为 AI Studio 旧品牌域名；deepmind.com / deepmind.google 为 DeepMind 官网。
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+# NotebookLM：notebooklm.google.com / notebooklm.google 与 notebook.google.com / notebook.google。
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebook.google.com
+DOMAIN-SUFFIX,notebook.google
+# 编程助手：Antigravity / Gemini Code Assist（cloudcode-pa 为其 API 后端，
+# cloudaicompanion 为伴生服务）；Jules 为 Google 的 AI 编程代理；colab.research.google.com
+# 为带 Gemini 功能的 Colab 笔记本；aiplatform.googleapis.com 为 Gemini 企业版 / Vertex AI 端点。
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,aiplatform.googleapis.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,jules.google.com
+DOMAIN-SUFFIX,colab.research.google.com
+DOMAIN,ai.google.dev
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,waa-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN,api.deepmind.com
+DOMAIN,developerprofiles-pa.googleapis.com
+DOMAIN,subscriptionsfirstparty-pa.googleapis.com
+
+# ---------- 四、Microsoft Copilot / GitHub Copilot ----------
+# Microsoft Copilot：copilot.microsoft.com 为网页端与 API（api.copilot.microsoft.com 为其子域）；
+# copilot.cloud.microsoft 为新版主入口；config.edge.skype.com 为实验与配置服务；
+# msedge.api.cdp.microsoft.com 为更新检查；dl.delivery.mp.microsoft.com 为客户端下载；
+# do.dsp.mp.microsoft.com 为下载传输优化；sydney.bing.com 与 edgeservices.bing.com 为
+# Edge 内 Bing Copilot 的后端（其余 Bing 通用主机不收，见文件头说明）。
+DOMAIN-SUFFIX,copilot.microsoft.com
+DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com
+DOMAIN-SUFFIX,do.dsp.mp.microsoft.com
+DOMAIN,copilot.cloud.microsoft
+DOMAIN,config.edge.skype.com
+DOMAIN,msedge.api.cdp.microsoft.com
+DOMAIN,sydney.bing.com
+DOMAIN,edgeservices.bing.com
+# GitHub Copilot：githubcopilot.com 覆盖 api.githubcopilot.com 与各订阅计划子域
+# （individual / business / enterprise）；copilot-proxy.githubusercontent.com 与
+# origin-tracker.githubusercontent.com 为补全建议 API；copilot-telemetry 为客户端遥测；
+# default.exp-tas.com 为客户端实验配置。
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,origin-tracker.githubusercontent.com
+DOMAIN,copilot-telemetry.githubusercontent.com
+DOMAIN,default.exp-tas.com
