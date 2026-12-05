@@ -1,0 +1,324 @@
+# 去广告 / 隐私拦截
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的三条 REJECT 远程规则——blackmatrix7 广告拦截Lite、
+#   ConnersHua 隐私拦截（Tracking.list）、AWAvenue 秋风广告规则；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=REJECT，置于规则最前（先于国内直连与分流规则）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 整理方式：
+# - 以厂商级 DOMAIN-SUFFIX 为主：一个后缀覆盖该厂商的全部广告/统计子域（例如 gdt.qq.com 覆盖
+#   c2/v2/v3/mi/q.i/xc/win.gdt.qq.com；umeng.com 覆盖 aaid/alog/cnlogs/ulogs 等），
+#   因此能以 285 条覆盖 AWAvenue 近千条逐子域条目的大部份；共享父域下的广告子域（如 pos.baidu.com、
+#   adservice.google.com）用精确 DOMAIN，避免误伤主站。
+# - 与 blackmatrix7 AdvertisingLite 的区别：本文件只用域名规则，不用 DOMAIN-KEYWORD（关键词易误伤，
+#   如 "ad" 会命中 admin/download）与 IP-CIDR（IP 段不属于域名清单，另行处理）。
+# - 全部 285 个域名已做 DNS 解析验证（2026-12-05 实测可解析）；厂商身份以公开的广告技术生态为准，
+#   并与三条第三方列表做过覆盖面核对（仅查漏，未整表复制）。
+# 有意排除（不在本文件内，原因见下）：
+# - 安全服务：safebrowsing.googleapis.com、safebrowsing.urlsec.qq.com、token.safebrowsing.apple
+#   （ConnersHua 列表里有，但拦截 Safe Browsing 会削弱防钓鱼保护，故意不收）。
+# - 推送服务：jpush、个推（getui）等（属功能性通道，拦截会丢推送）。
+# - PCDN / 视频 CDN：yximgs.com、douyucdn.cn、gitv.tv 等（属带宽共享/内容分发，不是广告投放）。
+# - 应用主域：snssdk.com、toutiaoapi.com、baidu.com、qq.com、alicdn.com、google.com、
+#   facebook.com、twitter.com 等（广告与正常业务共用同一父域，无法用后缀区分，只能收其广告子域）。
+# - 广告平台管理后台：ads.google.com、e.qq.com、ads.tiktok.com、ads.pinterest.com、
+#   ads.snapchat.com（广告主操作台，不是广告投放端点）。
+# - Apple 广告：Apple Ads 走 apple.com 主域，无法用域名规则区分，跳过；只收可区分的遥测端点（第五段）。
+# - 各 App 的开屏/信息流广告子域长尾（如小红书 ads-img-*.xhscdn.com、智能电视 hpplay.cn /
+#   hismarttv.com、天气/日历类小众 App 广告）：由 Loon 去广告插件处理，不逐条收入域名清单。
+# 注意：DOMAIN-SUFFIX,segment.com / amplitude.com / mixpanel.com 等会同时屏蔽这些厂商的官网
+#   （其官网与统计服务共用同一域名），与 ConnersHua 列表的做法一致；如需访问其官网可临时放行。
+
+# ---------- 一、国际广告投放平台 ----------
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,googleadservices.com
+DOMAIN-SUFFIX,googleadservices-cn.com
+DOMAIN-SUFFIX,doubleclick-cn.net
+DOMAIN-SUFFIX,googlesyndication-cn.com
+DOMAIN-SUFFIX,googleadsserving.cn
+DOMAIN-SUFFIX,googletagservices.com
+DOMAIN-SUFFIX,googletagservices-cn.com
+DOMAIN-SUFFIX,googletagmanager.com
+DOMAIN,adservice.google.com
+DOMAIN,ads.google.cn
+DOMAIN-SUFFIX,amazon-adsystem.com
+DOMAIN-SUFFIX,connect.facebook.net
+DOMAIN,an.facebook.com
+DOMAIN-SUFFIX,ads.yahoo.com
+DOMAIN-SUFFIX,advertising.com
+DOMAIN,gemini.yahoo.com
+DOMAIN-SUFFIX,criteo.com
+DOMAIN-SUFFIX,criteo.net
+DOMAIN-SUFFIX,taboola.com
+DOMAIN-SUFFIX,outbrain.com
+DOMAIN-SUFFIX,adsrvr.org
+DOMAIN-SUFFIX,adnxs.com
+DOMAIN-SUFFIX,pubmatic.com
+DOMAIN-SUFFIX,openx.net
+DOMAIN-SUFFIX,rubiconproject.com
+DOMAIN-SUFFIX,moatads.com
+DOMAIN-SUFFIX,scorecardresearch.com
+DOMAIN-SUFFIX,quantserve.com
+DOMAIN-SUFFIX,quantcount.com
+DOMAIN-SUFFIX,imrworldwide.com
+DOMAIN-SUFFIX,cr-nielsen.com
+DOMAIN-SUFFIX,omtrdc.net
+DOMAIN-SUFFIX,demdex.net
+DOMAIN-SUFFIX,2o7.net
+DOMAIN-SUFFIX,everesttech.net
+DOMAIN-SUFFIX,doubleverify.com
+DOMAIN-SUFFIX,integralads.com
+DOMAIN-SUFFIX,adsafeprotected.com
+DOMAIN-SUFFIX,smartadserver.com
+DOMAIN-SUFFIX,adform.net
+DOMAIN-SUFFIX,bidswitch.net
+DOMAIN-SUFFIX,casalemedia.com
+DOMAIN-SUFFIX,contextweb.com
+DOMAIN-SUFFIX,lijit.com
+DOMAIN-SUFFIX,sovrn.com
+DOMAIN-SUFFIX,mathtag.com
+DOMAIN-SUFFIX,rfihub.com
+DOMAIN-SUFFIX,bluekai.com
+DOMAIN-SUFFIX,agkn.com
+DOMAIN-SUFFIX,addthis.com
+DOMAIN-SUFFIX,sharethis.com
+DOMAIN-SUFFIX,adroll.com
+DOMAIN-SUFFIX,media.net
+DOMAIN-SUFFIX,revcontent.com
+DOMAIN-SUFFIX,mgid.com
+DOMAIN-SUFFIX,teads.tv
+DOMAIN-SUFFIX,popads.net
+DOMAIN-SUFFIX,popcash.net
+DOMAIN-SUFFIX,adsterra.com
+DOMAIN-SUFFIX,propellerads.com
+DOMAIN-SUFFIX,applovin.com
+DOMAIN-SUFFIX,applvn.com
+DOMAIN-SUFFIX,unityads.unity3d.com
+DOMAIN-SUFFIX,vungle.com
+DOMAIN-SUFFIX,ironsrc.com
+DOMAIN-SUFFIX,supersonicads.com
+DOMAIN-SUFFIX,chartboost.com
+DOMAIN-SUFFIX,inmobi.com
+DOMAIN-SUFFIX,inmobicdn.net
+DOMAIN-SUFFIX,tapjoyads.com
+DOMAIN-SUFFIX,tapjoy.com
+DOMAIN-SUFFIX,fyber.com
+DOMAIN-SUFFIX,smaato.net
+DOMAIN-SUFFIX,adcolony.com
+DOMAIN-SUFFIX,liftoff.io
+DOMAIN-SUFFIX,chinaliftoff.io
+DOMAIN-SUFFIX,adsmoloco.com
+DOMAIN-SUFFIX,anythinktech.com
+DOMAIN-SUFFIX,tradplusad.com
+DOMAIN-SUFFIX,samsungads.com
+DOMAIN,an.yandex.ru
+DOMAIN,adfox.yandex.ru
+DOMAIN-SUFFIX,yandexadexchange.net
+DOMAIN,mc.yandex.ru
+DOMAIN,metrika.yandex.ru
+DOMAIN,ads-api.twitter.com
+DOMAIN,analytics.twitter.com
+DOMAIN,px.ads.linkedin.com
+DOMAIN,log.pinterest.com
+DOMAIN,events.reddit.com
+DOMAIN,events.redditmedia.com
+DOMAIN,analytics.tiktok.com
+DOMAIN-SUFFIX,statisticslinks.com
+DOMAIN-SUFFIX,rtbasia.com
+
+# ---------- 二、数据分析 / 统计 / 归因 ----------
+DOMAIN-SUFFIX,google-analytics.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,crashlytics.com
+DOMAIN,crashlyticsreports-pa.googleapis.com
+DOMAIN,firebaselogging-pa.googleapis.com
+DOMAIN,beacons.gvt2.com
+DOMAIN-SUFFIX,mixpanel.com
+DOMAIN-SUFFIX,amplitude.com
+DOMAIN-SUFFIX,hotjar.com
+DOMAIN-SUFFIX,hotjar.io
+DOMAIN-SUFFIX,fullstory.com
+DOMAIN-SUFFIX,logrocket.com
+DOMAIN-SUFFIX,smartlook.com
+DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,adjust.com
+DOMAIN-SUFFIX,adjust.cn
+DOMAIN-SUFFIX,branch.io
+DOMAIN-SUFFIX,kochava.com
+DOMAIN-SUFFIX,singular.net
+DOMAIN-SUFFIX,tenjin.com
+DOMAIN-SUFFIX,tenjin.io
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,bugsnag.com
+DOMAIN-SUFFIX,newrelic.com
+DOMAIN-SUFFIX,nr-data.net
+DOMAIN-SUFFIX,heap.io
+DOMAIN-SUFFIX,pendo.io
+DOMAIN-SUFFIX,segment.com
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,optimizely.com
+DOMAIN-SUFFIX,braze.com
+DOMAIN-SUFFIX,leanplum.com
+DOMAIN-SUFFIX,clevertap.com
+DOMAIN-SUFFIX,moengage.com
+DOMAIN-SUFFIX,webengage.com
+DOMAIN-SUFFIX,localytics.com
+DOMAIN-SUFFIX,flurry.com
+DOMAIN-SUFFIX,mparticle.com
+DOMAIN-SUFFIX,kissmetrics.com
+DOMAIN-SUFFIX,marketo.com
+DOMAIN-SUFFIX,pardot.com
+DOMAIN-SUFFIX,hs-analytics.net
+DOMAIN-SUFFIX,woopra.com
+DOMAIN-SUFFIX,wootric.com
+DOMAIN-SUFFIX,tapad.com
+DOMAIN-SUFFIX,tagcommander.com
+DOMAIN-SUFFIX,sessionm.com
+DOMAIN-SUFFIX,parrable.com
+DOMAIN-SUFFIX,liadm.com
+DOMAIN-SUFFIX,sentiance.com
+DOMAIN-SUFFIX,serverbid.com
+DOMAIN-SUFFIX,tailtarget.com
+DOMAIN-SUFFIX,tapstream.com
+DOMAIN-SUFFIX,seewhy.com
+DOMAIN-SUFFIX,cpatrk.net
+DOMAIN-SUFFIX,statsig.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,airpr.com
+DOMAIN-SUFFIX,socialbakers.com
+DOMAIN-SUFFIX,socdm.com
+DOMAIN-SUFFIX,mobileapptracking.com
+DOMAIN-SUFFIX,tapfiliate.com
+DOMAIN-SUFFIX,tapinfluence.com
+DOMAIN-SUFFIX,trackingio.com
+DOMAIN,bat.bing.com
+DOMAIN-SUFFIX,clarity.ms
+DOMAIN,c.bing.com
+DOMAIN,mobile.events.data.microsoft.com
+DOMAIN,watson.microsoft.com
+DOMAIN,watson.telemetry.microsoft.com
+DOMAIN,outlookads.live.com
+
+# ---------- 三、国内广告平台 ----------
+DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN-SUFFIX,gdtimg.com
+DOMAIN-SUFFIX,ugdtimg.com
+DOMAIN,ad.qq.com
+DOMAIN,sdk.e.qq.com
+DOMAIN,sdkreport.e.qq.com
+DOMAIN,tangram.e.qq.com
+DOMAIN,wxsnsad.tc.qq.com
+DOMAIN,ad.tencentmusic.com
+DOMAIN,pos.baidu.com
+DOMAIN,cpro.baidu.com
+DOMAIN,cpro.baidustatic.com
+DOMAIN,hm.baidu.com
+DOMAIN,hmma.baidu.com
+DOMAIN,mobads.baidu.com
+DOMAIN,union.baidu.com
+DOMAIN,adscdn.baidu.com
+DOMAIN,dup.baidustatic.com
+DOMAIN,mtj.baidu.com
+DOMAIN-SUFFIX,tanx.com
+DOMAIN-SUFFIX,mmstat.com
+DOMAIN,adashx.ut.taobao.com
+DOMAIN,adashbc.ut.taobao.com
+DOMAIN,umengacs.m.taobao.com
+DOMAIN,umengjmacs.m.taobao.com
+DOMAIN-SUFFIX,ad.xiaomi.com
+DOMAIN-SUFFIX,ad.mi.com
+DOMAIN,a.market.xiaomi.com
+DOMAIN,adv.sec.miui.com
+DOMAIN,adv.sec.intl.miui.com
+DOMAIN-SUFFIX,tracking.miui.com
+DOMAIN,tracking.intl.miui.com
+DOMAIN,data.mistat.xiaomi.com
+DOMAIN,a0.app.xiaomi.com
+DOMAIN-SUFFIX,ads.heytapmobi.com
+DOMAIN,adsfs.heytapimage.com
+DOMAIN-SUFFIX,ads.oppomobile.com
+DOMAIN,adlog.vivo.com.cn
+DOMAIN,adreq.vivo.com.cn
+DOMAIN,adsdk.vivo.com.cn
+DOMAIN,adxlog.vivo.com.cn
+DOMAIN,tracking-adnet.vivo.com.cn
+DOMAIN,data.hicloud.com
+DOMAIN,logservice.hicloud.com
+DOMAIN-SUFFIX,ads.huawei.com
+DOMAIN-SUFFIX,g-adnet.hiaiabc.com
+DOMAIN-SUFFIX,m-adnet.hiaiabc.com
+DOMAIN,union.360.cn
+DOMAIN,commercial.shouji.360.cn
+DOMAIN,ad.iot.360.cn
+DOMAIN,union.sogou.com
+DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,pangle.cn
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN,applog.zijieapi.com
+DOMAIN,log.zijieapi.com
+DOMAIN,ads3-normal.zijieapi.com
+DOMAIN,ads5-normal.zijieapi.com
+DOMAIN,ad.toutiao.com
+DOMAIN,api.e.kuaishou.com
+DOMAIN,open.e.kuaishou.com
+DOMAIN,ad.partner.gifshow.com
+DOMAIN,gdfp.gifshow.com
+DOMAIN-SUFFIX,adkwai.com
+DOMAIN,promotion-partner.kuaishou.com
+DOMAIN,ads.sina.com.cn
+DOMAIN,sax.sina.com.cn
+DOMAIN,ad4.sina.com.cn
+DOMAIN,adimg.uve.weibo.com
+DOMAIN,ad.iqiyi.com
+DOMAIN-SUFFIX,aqyad.com
+DOMAIN-SUFFIX,atm.youku.com
+DOMAIN,ad.ximalaya.com
+DOMAIN,cm.bilibili.com
+DOMAIN,ad.bilibili.com
+DOMAIN,ad.maoyan.com
+DOMAIN,ad.cctv.com
+DOMAIN,dsp-x.jd.com
+DOMAIN,t-dsp.pinduoduo.com
+DOMAIN,ad.12306.cn
+DOMAIN,ad.bn.netease.com
+DOMAIN,nex.163.com
+DOMAIN,ads.service.kugou.com
+DOMAIN,mobilead.kuwo.cn
+
+# ---------- 四、国内统计 / SDK 埋点 ----------
+DOMAIN-SUFFIX,umeng.com
+DOMAIN-SUFFIX,umengcloud.com
+DOMAIN-SUFFIX,talkingdata.com
+DOMAIN-SUFFIX,talkingdata.net
+DOMAIN-SUFFIX,sensorsdata.cn
+DOMAIN-SUFFIX,growingio.com
+DOMAIN,zgsdk.zhugeio.com
+DOMAIN-SUFFIX,cnzz.com
+DOMAIN-SUFFIX,miaozhen.com
+DOMAIN,v.admaster.com.cn
+DOMAIN,mc.51.la
+DOMAIN,sdk.51.la
+DOMAIN,js.users.51.la
+DOMAIN,wc.51.la
+DOMAIN-SUFFIX,bugly.qq.com
+DOMAIN,aegis.qq.com
+DOMAIN,beacon.qq.com
+DOMAIN,trace.qq.com
+DOMAIN,sngmta.qq.com
+DOMAIN,logs.amap.com
+DOMAIN,applog.uc.cn
+DOMAIN,track.58.com
+DOMAIN,tracklog.58.com
+DOMAIN,track.tiara.daum.net
+DOMAIN,track.tiara.kakao.com
+DOMAIN,miav-cse.avlyun.com
+DOMAIN,miui-fxcse.avlyun.com
+
+# ---------- 五、Apple 遥测（域名级可区分的部分） ----------
+DOMAIN,api-adservices.apple.com
+DOMAIN,securemetrics.apple.com
+DOMAIN,books-analytics-events.apple.com
+DOMAIN,notes-analytics-events.apple.com
+DOMAIN,weather-analytics-events.apple.com
