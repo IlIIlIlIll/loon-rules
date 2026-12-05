@@ -1,5 +1,8 @@
 # 谷歌服务
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-05）
+# v1.1 查漏：Google DoH 重核全部 108 个域名，google.com.ae 为 NXDOMAIN（经 Google +
+#   Cloudflare 复核确认，阿联酋的正确域名是 google.ae），已替换为 DOMAIN-SUFFIX,google.ae；
+#   余下 107 条全部 Status 0。条数不变，仍 108 条。
 # 用途：替代 aeiaou7 引用的 blackmatrix7 Google 远程规则（rule/Loon/Google/Google.list）；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=谷歌服务。
 #   YouTube 另见 YouTube.list（policy=流媒体，与 aeiaou7 现状一致）。
@@ -13,7 +16,7 @@
 #   www/mail/drive/docs/maps/photos/translate/news/scholar/play/meet/chat/keep 等全部
 #   *.google.com 子域）；第三方服务商域名不收入（谷歌服务基本没有第三方依赖）。
 # - 不用 DOMAIN-KEYWORD（关键词易误伤）与 IP-CIDR / IP-ASN / PROCESS-NAME（不属域名清单）。
-# - 全部域名已做 DNS 解析验证（2026-12-05 实测可解析）。
+# - 全部域名已做 Google DoH 验证（2026-12-05，Status 0 保留）。
 # 排序要求（替换进 aeiaou7 时注意）：
 # - 本文件须排在 AIServices.list 之后：DOMAIN-SUFFIX,googleapis.com 会覆盖
 #   AIServices 里 Gemini 的 *-pa.googleapis.com 精确后缀，AIServices 在前时 Gemini
@@ -106,7 +109,7 @@ DOMAIN-SUFFIX,google.com.co
 DOMAIN-SUFFIX,google.com.pe
 DOMAIN-SUFFIX,google.ru
 DOMAIN-SUFFIX,google.co.za
-DOMAIN-SUFFIX,google.com.ae
+DOMAIN-SUFFIX,google.ae
 DOMAIN-SUFFIX,google.co.il
 DOMAIN-SUFFIX,google.com.kw
 DOMAIN-SUFFIX,google.com.qa
