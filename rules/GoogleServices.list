@@ -1,5 +1,10 @@
 # 谷歌服务
-# 自研规则集 · v1.1（2026-12-05）
+# 自研规则集 · v1.2（2026-12-05）
+# v1.2 查漏：复查 Google Workspace 官方放行页（support.google.com/a/answer/9012184，
+#   “What's new” 最新仍为 2023-01-17，无新增），逐项核对发现第 6 课遗漏了官方点名的
+#   scf.usercontent.goog（“More authentication URLs”一节，与 *.googleusercontent.com
+#   并列）；usercontent.goog 经 Google DoH 验证 Status 0、SOA 为 ns1.google.com，
+#   确为谷歌自有域名，补入 DOMAIN-SUFFIX,usercontent.goog，108 条升至 109 条。
 # v1.1 查漏：Google DoH 重核全部 108 个域名，google.com.ae 为 NXDOMAIN（经 Google +
 #   Cloudflare 复核确认，阿联酋的正确域名是 google.ae），已替换为 DOMAIN-SUFFIX,google.ae；
 #   余下 107 条全部 Status 0。条数不变，仍 108 条。
@@ -51,9 +56,11 @@ DOMAIN-SUFFIX,google.com
 # Gmail/Drive/Calendar/People/Sheets 等各服务 API 与 OAuth2；见文件头排序要求。
 DOMAIN-SUFFIX,googleapis.com
 # gstatic.com 覆盖 fonts/ssl/www 等静态资源；googleusercontent.com 覆盖 Drive 文件预览
-# 与用户内容（*.googleusercontent.com）；1e100.net 为谷歌网络基础设施域名。
+# 与用户内容（*.googleusercontent.com）；usercontent.goog 为谷歌用户内容域名（官方放行页
+# 点名 scf.usercontent.goog，与 googleusercontent.com 并列）；1e100.net 为谷歌网络基础设施域名。
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,usercontent.goog
 DOMAIN-SUFFIX,1e100.net
 # pki.goog 为 Google Trust Services（CRL/OCSP：crl.pki.goog、ocsp.pki.goog）。
 DOMAIN-SUFFIX,pki.goog
