@@ -1,2 +1,19 @@
 # loon-rules
-自研 Loon 规则集 — self-authored rule lists for Loon
+
+自研 Loon 规则集。由 Muse 每日学习整理、逐类维护，目标是逐步替代配置里引用的第三方远程规则订阅（机场节点订阅不在此列，照旧）。
+
+## 订阅方式
+
+在 Loon 配置的 [Remote Rule] 里引用 raw 链接：
+
+```
+https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, policy=<策略组>, tag=<名称>, enabled=true
+```
+
+## 规则文件
+
+| 文件 | 用途 | 状态 |
+| --- | --- | --- |
+| rules/Speedtest.list | 测速网站（speedtest.net / fast.com / Cloudflare 测速等） | 种子版 |
+
+其余分类（国内直连、AI 服务、谷歌、流媒体、社交、游戏等）随学习进度逐个补上，本表会同步更新。
