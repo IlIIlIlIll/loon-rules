@@ -1,10 +1,15 @@
 # 去广告 / 隐私拦截
-# 自研规则集 · v1.1（2026-12-05）
+# 自研规则集 · v1.2（2026-12-05）
 # v1.1 查漏：Google DoH 重核全部 285 个域名，剔除 12 条 NXDOMAIN（trackingio.com、
 #   ad.xiaomi.com、a.market.xiaomi.com、ads.heytapmobi.com、ads.oppomobile.com、
 #   g-adnet.hiaiabc.com、m-adnet.hiaiabc.com、union.360.cn、atm.youku.com、
 #   v.admaster.com.cn、mc.51.la、wc.51.la，均经 Google + Cloudflare + doh.pub 三方复核确认）；
 #   余下 273 条全部 Status 0。被删主机本身已无法解析，移除无拦截损失。
+# v1.2 查漏（2026-12-05）：补入第 4–8 课积累的候选域名 14 条，全部经 Google DoH 验证
+#   Status 0——Datadog RUM / 日志采集 11 条（browser-intake-* 九站 + SDK 脚本主机
+#   datadoghq-browser-agent.com + 旧版采集端点 rum-http-intake.logs.datadoghq.com，
+#   来源：Datadog 官方 RUM 文档）、googleadapis.com（谷歌广告 API）、字节 APM / 遥测
+#   bytedapm.com、bytegecko-i18n.com。现 287 条。
 # 用途：替代 aeiaou7 引用的三条 REJECT 远程规则——blackmatrix7 广告拦截Lite、
 #   ConnersHua 隐私拦截（Tracking.list）、AWAvenue 秋风广告规则；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=REJECT，置于规则最前（先于国内直连与分流规则）。
@@ -16,7 +21,7 @@
 #   adservice.google.com）用精确 DOMAIN，避免误伤主站。
 # - 与 blackmatrix7 AdvertisingLite 的区别：本文件只用域名规则，不用 DOMAIN-KEYWORD（关键词易误伤，
 #   如 "ad" 会命中 admin/download）与 IP-CIDR（IP 段不属于域名清单，另行处理）。
-# - 全部 273 个域名已做 Google DoH 验证（2026-12-05，Status 0 保留）；厂商身份以公开的广告技术生态为准，
+# - 全部 287 个域名已做 Google DoH 验证（2026-12-05，Status 0 保留）；厂商身份以公开的广告技术生态为准，
 #   并与三条第三方列表做过覆盖面核对（仅查漏，未整表复制）。
 # 有意排除（不在本文件内，原因见下）：
 # - 安全服务：safebrowsing.googleapis.com、safebrowsing.urlsec.qq.com、token.safebrowsing.apple
@@ -43,6 +48,7 @@ DOMAIN-SUFFIX,googlesyndication-cn.com
 DOMAIN-SUFFIX,googleadsserving.cn
 DOMAIN-SUFFIX,googletagservices.com
 DOMAIN-SUFFIX,googletagservices-cn.com
+DOMAIN-SUFFIX,googleadapis.com
 DOMAIN-SUFFIX,googletagmanager.com
 DOMAIN,adservice.google.com
 DOMAIN,ads.google.cn
@@ -202,6 +208,24 @@ DOMAIN,mobile.events.data.microsoft.com
 DOMAIN,watson.microsoft.com
 DOMAIN,watson.telemetry.microsoft.com
 DOMAIN,outlookads.live.com
+# Datadog RUM / 日志采集（可观测性遥测；Datadog 官方 RUM 文档的 v5 intake 域名分站点表）：
+# browser-intake-* 各后缀覆盖该站点的 RUM / 日志 / session-replay / quota / sdk-configuration
+# 子域；datadoghq-browser-agent.com 为 SDK 脚本分发主机；rum-http-intake.logs.datadoghq.com
+# 为旧版 v3/v4 采集端点。控制台 app.datadoghq.com 不收（管理后台，非遥测端点）。
+DOMAIN-SUFFIX,browser-intake-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-us3-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-ap1-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-ap2-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-uk1-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.eu
+DOMAIN-SUFFIX,browser-intake-ddog-gov.com
+DOMAIN-SUFFIX,browser-intake-us2-ddog-gov.com
+DOMAIN-SUFFIX,datadoghq-browser-agent.com
+DOMAIN,rum-http-intake.logs.datadoghq.com
+# 字节跳动 APM / 性能遥测（抖音 / TikTok 系应用内遥测；TikTok 域名面仍在 StreamingServices.list）。
+DOMAIN-SUFFIX,bytedapm.com
+DOMAIN-SUFFIX,bytegecko-i18n.com
 
 # ---------- 三、国内广告平台 ----------
 DOMAIN-SUFFIX,gdt.qq.com
