@@ -1,0 +1,179 @@
+# 谷歌服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 Google 远程规则（rule/Loon/Google/Google.list）；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=谷歌服务。
+#   YouTube 另见 YouTube.list（policy=流媒体，与 aeiaou7 现状一致）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 整理方式：
+# - 以 Google Workspace 官方《Set up a Google Workspace host name allowlist》为主骨架
+#   （搜索 / Gmail / Drive / Docs / Meet / Calendar / Chat 等入口与 *.googleapis.com API 总入口），
+#   再按服务分段补齐 Maps、Play/Android、开发者/云等常用域名；blackmatrix7 Google 列表
+#   （Clash 版，684 条 DOMAIN-SUFFIX，2026-05-12 更新）只用来核对覆盖面，未整表复制。
+# - 厂商自有域名用 DOMAIN-SUFFIX（一个后缀覆盖全部子域，例如 google.com 覆盖
+#   www/mail/drive/docs/maps/photos/translate/news/scholar/play/meet/chat/keep 等全部
+#   *.google.com 子域）；第三方服务商域名不收入（谷歌服务基本没有第三方依赖）。
+# - 不用 DOMAIN-KEYWORD（关键词易误伤）与 IP-CIDR / IP-ASN / PROCESS-NAME（不属域名清单）。
+# - 全部域名已做 DNS 解析验证（2026-12-05 实测可解析）。
+# 排序要求（替换进 aeiaou7 时注意）：
+# - 本文件须排在 AIServices.list 之后：DOMAIN-SUFFIX,googleapis.com 会覆盖
+#   AIServices 里 Gemini 的 *-pa.googleapis.com 精确后缀，AIServices 在前时 Gemini
+#   流量先命中 AI 服务组；若顺序反了，Gemini RPC 会落到谷歌服务组（仍走代理，不断连，
+#   只是分组不准）。
+# - AdBlock.list 须排在本文件之前（aeiaou7 现状即如此）：AdBlock 已收的
+#   adservice.google.com、ads.google.cn、crashlyticsreports-pa.googleapis.com、
+#   firebaselogging-pa.googleapis.com、beacons.gvt2.com 才能先被 REJECT。
+# 来源：
+# - Google Workspace 官方 support.google.com/a/answer/9012184（2026-12-05 实测打开）。
+# 有意排除（不在本文件内，原因见下）：
+# - 广告与统计类：doubleclick、googlesyndication、googleadservices、admob、2mdn、
+#   google-analytics、googletagmanager、googletagservices、googleadapis 等——已在自研
+#   AdBlock.list 里以 REJECT 收录（AdBlock 排在本文件之前），广告流量不应进谷歌服务组。
+# - Gemini / AI 类：gemini.google.com、aistudio.google.com、notebooklm.google.com、
+#   generativelanguage.googleapis.com、各 *-pa.googleapis.com、aiplatform.googleapis.com、
+#   colab.research.google.com、ai.google.dev、deepmind.com 等——已在 AIServices.list，
+#   本文件不重复收。
+# - 已停服 / 边缘产品：googleplus.com、picasaweb.com、stadia.dev、googlefiber.com、
+#   waymo.com、abc.xyz、nest.com、fitbit.com、googledomains.com 等——不常用或不属谷歌服务。
+# - 中国镜像后缀：googleapis.cn、gstatic.cn、googleapis-cn.com、recaptcha-cn.net 等——
+#   国内合规镜像，走代理访问谷歌服务不需要它们。
+# - google.* / youtube.* / blogspot.* 的长尾国家域名：Loon 没有通配 TLD 的写法，
+#   本文件只收常用国家/地区域名（下附清单）；未收录的冷门后缀会落到主配置的漏网之鱼
+#   （仍走代理），不断连，只是分组不精确。
+# ---------- 一、核心：搜索、账号与基础设施 ----------
+# google.com 覆盖搜索、Gmail（mail）、Drive、Docs/Sheets/Slides、Calendar、Meet、
+# Chat、Keep、Classroom、Script、Sites、Photos、Translate、News、Scholar、Play、
+# 账号登录（accounts）、OAuth、mtalk 推送、dl 下载等全部 *.google.com 子域。
+DOMAIN-SUFFIX,google.com
+# googleapis.com 是 Google Workspace 官方给出的 API 总入口（*.googleapis.com），覆盖
+# Gmail/Drive/Calendar/People/Sheets 等各服务 API 与 OAuth2；见文件头排序要求。
+DOMAIN-SUFFIX,googleapis.com
+# gstatic.com 覆盖 fonts/ssl/www 等静态资源；googleusercontent.com 覆盖 Drive 文件预览
+# 与用户内容（*.googleusercontent.com）；1e100.net 为谷歌网络基础设施域名。
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,1e100.net
+# pki.goog 为 Google Trust Services（CRL/OCSP：crl.pki.goog、ocsp.pki.goog）。
+DOMAIN-SUFFIX,pki.goog
+# Gmail 入口域名；googlemail.com 为 Gmail 旧域名。
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,googlemail.com
+# google.cn 为谷歌中国搜索域名；google.net / google.org 为谷歌网络与公益站点。
+DOMAIN-SUFFIX,google.cn
+DOMAIN-SUFFIX,google.net
+DOMAIN-SUFFIX,google.org
+# reCAPTCHA 人机验证；g.co / goo.gl 为谷歌短链接域名。
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,goo.gl
+# gvt1.com / gvt2.com 为谷歌更新与 CDN 域名（Chrome 更新、Play、YouTube 视频分发等）；
+# 其中 beacons.gvt2.com 已在 AdBlock.list 里 REJECT（AdBlock 排在前，不受影响）。
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+# Google Voice 语音通话（精确主机）。
+DOMAIN,voice.telephony.goog
+# ---------- 二、搜索国家/地区域名（常用） ----------
+DOMAIN-SUFFIX,google.com.hk
+DOMAIN-SUFFIX,google.com.tw
+DOMAIN-SUFFIX,google.co.jp
+DOMAIN-SUFFIX,google.co.uk
+DOMAIN-SUFFIX,google.co.kr
+DOMAIN-SUFFIX,google.co.in
+DOMAIN-SUFFIX,google.com.sg
+DOMAIN-SUFFIX,google.com.au
+DOMAIN-SUFFIX,google.com.br
+DOMAIN-SUFFIX,google.ca
+DOMAIN-SUFFIX,google.de
+DOMAIN-SUFFIX,google.fr
+DOMAIN-SUFFIX,google.it
+DOMAIN-SUFFIX,google.es
+DOMAIN-SUFFIX,google.nl
+DOMAIN-SUFFIX,google.com.mx
+DOMAIN-SUFFIX,google.com.tr
+DOMAIN-SUFFIX,google.com.vn
+DOMAIN-SUFFIX,google.com.ph
+DOMAIN-SUFFIX,google.com.my
+DOMAIN-SUFFIX,google.co.id
+DOMAIN-SUFFIX,google.co.nz
+DOMAIN-SUFFIX,google.com.ar
+DOMAIN-SUFFIX,google.co.th
+DOMAIN-SUFFIX,google.com.sa
+DOMAIN-SUFFIX,google.com.eg
+DOMAIN-SUFFIX,google.com.ng
+DOMAIN-SUFFIX,google.com.pk
+DOMAIN-SUFFIX,google.com.ua
+DOMAIN-SUFFIX,google.com.pl
+DOMAIN-SUFFIX,google.com.co
+DOMAIN-SUFFIX,google.com.pe
+DOMAIN-SUFFIX,google.ru
+DOMAIN-SUFFIX,google.co.za
+DOMAIN-SUFFIX,google.com.ae
+DOMAIN-SUFFIX,google.co.il
+DOMAIN-SUFFIX,google.com.kw
+DOMAIN-SUFFIX,google.com.qa
+DOMAIN-SUFFIX,google.com.bh
+DOMAIN-SUFFIX,google.com.om
+DOMAIN-SUFFIX,google.com.bd
+DOMAIN-SUFFIX,google.com.np
+DOMAIN-SUFFIX,google.com.mm
+DOMAIN-SUFFIX,google.com.kh
+DOMAIN-SUFFIX,google.com.af
+DOMAIN-SUFFIX,google.com.lb
+# ---------- 三、地图 ----------
+# 地图网页端（maps.google.com）与 Earth 网页端（earth.google.com）已由 google.com 覆盖；
+# 以下为独立域名：Maps 官网、Earth 独立域名、Waze（谷歌旗下导航）。
+DOMAIN-SUFFIX,googlemaps.com
+DOMAIN-SUFFIX,googleearth.com
+DOMAIN-SUFFIX,googlearth.com
+DOMAIN-SUFFIX,waze.com
+# ---------- 四、Play 与 Android ----------
+# Play 商店网页端（play.google.com）与 Android 系统 API（android.googleapis.com 等）
+# 已由 google.com / googleapis.com 覆盖；以下为 Android 官网独立域名。
+DOMAIN-SUFFIX,android.com
+# ---------- 五、开发者与云 ----------
+# App Engine（appspot.com）、Firebase 托管与实时数据库（firebaseapp.com / firebaseio.com）、
+# Cloud Functions（cloudfunctions.net）、Cloud Run（run.app）、Firebase Hosting（web.app）、
+# Container Registry（gcr.io）、源码托管（googlesource.com）。
+DOMAIN-SUFFIX,appspot.com
+DOMAIN-SUFFIX,firebaseapp.com
+DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,cloudfunctions.net
+DOMAIN-SUFFIX,run.app
+DOMAIN-SUFFIX,web.app
+DOMAIN-SUFFIX,gcr.io
+DOMAIN-SUFFIX,googlesource.com
+# 开源与开发者站点：Chromium、Flutter、Dart、Go、TensorFlow、AMP、Web.dev、
+# Material Design、Kaggle（谷歌旗下数据科学平台）、Google 开发者顶级域。
+DOMAIN-SUFFIX,chromium.org
+DOMAIN-SUFFIX,flutter.dev
+DOMAIN-SUFFIX,dart.dev
+DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,golang.org
+DOMAIN-SUFFIX,tensorflow.org
+DOMAIN-SUFFIX,amp.dev
+DOMAIN-SUFFIX,web.dev
+DOMAIN-SUFFIX,material.io
+DOMAIN-SUFFIX,kaggle.com
+DOMAIN-SUFFIX,kaggle.io
+DOMAIN-SUFFIX,google.dev
+# ---------- 六、其他谷歌服务 ----------
+# Widevine DRM 授权（流媒体播放依赖）；Google 官方博客；Blogger 博客平台。
+DOMAIN-SUFFIX,widevine.com
+DOMAIN-SUFFIX,blog.google
+DOMAIN-SUFFIX,blogger.com
+DOMAIN-SUFFIX,blogspot.com
+DOMAIN-SUFFIX,blogspot.co.uk
+DOMAIN-SUFFIX,blogspot.com.br
+DOMAIN-SUFFIX,blogspot.jp
+DOMAIN-SUFFIX,blogspot.de
+DOMAIN-SUFFIX,blogspot.fr
+DOMAIN-SUFFIX,blogspot.it
+DOMAIN-SUFFIX,blogspot.es
+DOMAIN-SUFFIX,blogspot.in
+DOMAIN-SUFFIX,blogspot.ca
+DOMAIN-SUFFIX,blogspot.com.au
+DOMAIN-SUFFIX,blogspot.hk
+DOMAIN-SUFFIX,blogspot.tw
+DOMAIN-SUFFIX,blogspot.co.id
+DOMAIN-SUFFIX,blogspot.mx
+DOMAIN-SUFFIX,blogspot.nl
+DOMAIN-SUFFIX,blogspot.ru
