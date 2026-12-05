@@ -1,0 +1,196 @@
+# 微软服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 Microsoft 远程规则
+#   （rule/Loon/Microsoft/Microsoft.list，aeiaou7.conf 第 114 行）；
+#   在主配置的 [Remote Rule] 里引用时指定 policy=漏网之鱼（与 aeiaou7 现状一致：
+#   微软服务组已于 2026-12-04 删除，微软流量现走漏网之鱼，自动优选）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX / DOMAIN，不带 policy
+#   （policy 由主配置引用时指定）。
+# 整理方式：
+# - 主来源是微软官方的 Microsoft 365 端点 Web 服务（endpoints.office.com，
+#   Worldwide 实例，版本 2026113000，2026-12-05 拉取；62 个端点集、179 条 URL），
+#   与 Microsoft Learn《Microsoft 365 URLs and IP address ranges》对照；
+#   通配符 *.example.com 折成 DOMAIN-SUFFIX,example.com，精确主机能被已有
+#   后缀覆盖的不再单列。
+# - 微软正在把 M365 应用统一迁到 .microsoft 顶级域：*.cloud.microsoft（SaaS
+#   产品体验）、*.static.microsoft（静态内容 CDN）、*.usercontent.microsoft
+#   （用户内容隔离域），三条后缀单独立段；一个 DOMAIN-SUFFIX,microsoft.com
+#   覆盖 Graph、登录、Teams、Office 客户端、激活、证书吊销、Defender、安全
+#   中心等全部 microsoft.com 下主机，不再逐条罗列子域。
+# - 其余微软自有域名按服务各立后缀；共享父域下的个别主机用精确 DOMAIN
+#   （本文件仅一条：SharePoint 的 Akamai 分发主机）。
+# - 不用 DOMAIN-KEYWORD（易误伤；bm7 的 microsoft / 1drv / onedrive /
+#   skydrive 四条 KEYWORD 一律不收）与 IP-CIDR / IP-ASN（不属域名清单；见下）。
+# - 全部域名已做 DNS 验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
+#   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
+#   无法作为验证依据——见第 7 课学习笔记）。
+# 来源：
+# - 微软官方 Microsoft 365 端点 Web 服务 endpoints.office.com（版本
+#   2026113000，含 Exchange Online、SharePoint / OneDrive、Teams、M365 Common
+#   四大服务区全部端点集）与 Microsoft Learn 端点总表。
+# - bm7 列表只用来核对覆盖面，未整表复制（见下「重要发现」）。
+# 排序要求（替换进 aeiaou7 时注意）：
+# - 本文件的后缀会覆盖 AdBlock.list 已收的 6 个精确主机（watson.microsoft.com /
+#   watson.telemetry.microsoft.com / mobile.events.data.microsoft.com /
+#   bat.bing.com / c.bing.com / outlookads.live.com）与 AIServices.list 已收
+#   的 8 条 Copilot 相关规则（copilot.microsoft.com 后缀、dl/do.dsp.mp
+#   后缀、copilot.cloud.microsoft、msedge.api.cdp.microsoft.com、
+#   config.edge.skype.com、sydney.bing.com、edgeservices.bing.com）。
+#   因此替换时必须保持顺序 AdBlock → AIServices → MicrosoftServices。
+#   aeiaou7 现状已满足（AdBlock 第 75–77 行、AI 第 86–89 行、Microsoft
+#   第 114 行），一对一替换第 114 行即可，无需移位；这样遥测仍被 REJECT、
+#   Copilot 仍走 AI 服务组。
+# 重要说明（不收入本文件的部分）：
+# - IP-CIDR / IP-ASN：M365 端点含大量微软自有地址段，bm7 Microsoft.list
+#   也有 IP 段；按既定原则不收入域名清单，替换时由漏网之鱼 / GEOIP 覆盖，
+#   需在 diff 里单独说明。
+# - USER-AGENT：bm7 含 3 条（Microsoft* / OneDrive* / OneDriveiOSApp*），
+#   Loon 的 USER-AGENT 规则只对 HTTP 请求头生效、HTTPS 需 MITM 解密才可见，
+#   按既定原则不收录。
+# - 证书验证的第三方 CA 主机：M365 端点集 ID 125 列出 *.entrust.net /
+#   *.geotrust.com / *.verisign.com / *.digicert.com 等公共 CA 域名，
+#   均为全网共用的证书机构，不收整个后缀；其中 crl3 / crl4 / ocsp.digicert.com
+#   已在 AppleServices.list 以精确 DOMAIN 收录，不重复。
+# - Xbox / 游戏：xbox.com、xboxlive.com、minecraft.net、mojang.com、
+#   bethesda.net 等游戏域名归游戏类，待游戏课单独整理，本文件不收。
+# - LinkedIn：M365 端点集 ID 70 列出 platform.linkedin.com，但 LinkedIn
+#   在替换清单里是单独类别，本文件不收。
+# - GitHub：GitHub Copilot 相关域名已在 AIServices.list；github.com 本身
+#   是单独类别，本文件不收。
+# - Azure 客户托管域名：azurewebsites.net、cloudapp.net、trafficmanager.net
+#   等是第三方应用的托管后缀，不收；只收微软自营的 azure.com / azure.cn /
+#   azure.net / azure-apim.net。
+# - Teams 音视频媒体面：走 UDP 直连与 *.keydelivery / *.streaming.
+#   mediaservices.windows.net，已由 DOMAIN-SUFFIX,windows.net 覆盖；
+#   替换试用时需验证 Teams 通话是否正常。
+# 有意排除（核对后未收录）：
+# - vscode-webview.net：Google DoH 与 Cloudflare DNS 均返回 SERVFAIL
+#   （权威服务器不可达），2026-12-05 暂不收录，日后恢复解析再评估。
+# - 单标签后缀：bm7 的 microsoft、windows、bing、skype、office、hotmail
+#   不是合法公共后缀，不收录。
+# - 仿冒 / 防御性注册与已停用产品域名：bing123.com、bing135.com、bibg.com、
+#   binb.com、binf.com、bing4.com、bingj.com、bingpk.com、bings.com、
+#   bingit.net、ie8.co、ie9.com、ie10.com、ie11.com、internetexplorer.com、
+#   docs.com、mesh.com、gigjam.com、cortanaskills.com、joinms.com、
+#   microsoftnewsforkids.com 等一律不收录。
+# - 第三方分发 / 统计主机：akadns.net、akamaized.net、akamaiedge.net、
+#   akamaihd.net（spoprod-a 除外）、optimizely.com、localytics.com、
+#   helpshift.com、uservoice.com 等不收录。
+# - 21Vianet 中国区长尾变体（microsoftonline-p-i.cn、azcrmc.cn、
+#   azure-dns.cn 等）与微软活动 / 营销站点（microsoftready.com、
+#   msignitechina.com、imaginecup.pl 等）不收录。
+# 一、Microsoft 365 统一域名
+DOMAIN-SUFFIX,cloud.microsoft
+DOMAIN-SUFFIX,static.microsoft
+DOMAIN-SUFFIX,usercontent.microsoft
+# 二、Microsoft 主域名、账号与身份验证
+DOMAIN-SUFFIX,microsoft.com
+DOMAIN-SUFFIX,microsoft.com.cn
+DOMAIN-SUFFIX,microsoft.net
+DOMAIN-SUFFIX,microsoft365.com
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,microsoftonline.cn
+DOMAIN-SUFFIX,microsoftonline-p.com
+DOMAIN-SUFFIX,microsoftonline-p.net
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msauthimages.net
+DOMAIN-SUFFIX,msecnd.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN-SUFFIX,msftauthimages.net
+DOMAIN-SUFFIX,msftidentity.com
+DOMAIN-SUFFIX,phonefactor.net
+DOMAIN-SUFFIX,aadrm.com
+DOMAIN-SUFFIX,azurerms.com
+DOMAIN-SUFFIX,onmicrosoft.com
+DOMAIN-SUFFIX,microsoftusercontent.com
+DOMAIN-SUFFIX,msocdn.com
+DOMAIN-SUFFIX,gfx.ms
+DOMAIN-SUFFIX,aka.ms
+DOMAIN-SUFFIX,sfx.ms
+DOMAIN-SUFFIX,svc.ms
+DOMAIN-SUFFIX,o365weve.com
+# 三、Office / Office 365
+DOMAIN-SUFFIX,office.com
+DOMAIN-SUFFIX,office.net
+DOMAIN-SUFFIX,office365.com
+DOMAIN-SUFFIX,office365.cn
+DOMAIN-SUFFIX,onenote.com
+DOMAIN-SUFFIX,onenote.net
+DOMAIN-SUFFIX,sway.com
+DOMAIN-SUFFIX,sway-cdn.com
+DOMAIN-SUFFIX,sway-extensions.com
+# 四、Exchange / Outlook（含消费者邮箱）
+DOMAIN-SUFFIX,outlook.com
+DOMAIN-SUFFIX,outlook.cn
+DOMAIN-SUFFIX,outlookmobile.com
+DOMAIN-SUFFIX,acompli.net
+DOMAIN-SUFFIX,hotmail.com
+# 五、SharePoint / OneDrive
+DOMAIN-SUFFIX,sharepoint.com
+DOMAIN-SUFFIX,sharepointonline.com
+DOMAIN-SUFFIX,sharepoint.cn
+DOMAIN-SUFFIX,onedrive.com
+DOMAIN-SUFFIX,1drv.ms
+DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,live.com
+DOMAIN-SUFFIX,live.cn
+DOMAIN-SUFFIX,live.net
+DOMAIN-SUFFIX,livefilestore.com
+DOMAIN-SUFFIX,microsoftpersonalcontent.com
+# 六、Teams / Skype
+DOMAIN-SUFFIX,skype.com
+DOMAIN-SUFFIX,skypeassets.com
+DOMAIN-SUFFIX,skypeassets.net
+DOMAIN-SUFFIX,lync.com
+# 七、Windows / 系统服务
+DOMAIN-SUFFIX,windows.com
+DOMAIN-SUFFIX,windows.net
+DOMAIN-SUFFIX,windowsazure.com
+DOMAIN-SUFFIX,windowsazure.cn
+DOMAIN-SUFFIX,windowsupdate.com
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+# 八、Azure / 云与地图
+DOMAIN-SUFFIX,azure.com
+DOMAIN-SUFFIX,azure.cn
+DOMAIN-SUFFIX,azure.net
+DOMAIN-SUFFIX,azure-apim.net
+DOMAIN-SUFFIX,cloudappsecurity.com
+DOMAIN-SUFFIX,virtualearth.net
+# 九、Bing / MSN
+DOMAIN-SUFFIX,bing.com
+DOMAIN-SUFFIX,bing.com.cn
+DOMAIN-SUFFIX,bing.net
+DOMAIN-SUFFIX,msn.com
+DOMAIN-SUFFIX,msn.cn
+# 十、开发者工具
+DOMAIN-SUFFIX,visualstudio.com
+DOMAIN-SUFFIX,visualstudio.net
+DOMAIN-SUFFIX,vscode.dev
+DOMAIN-SUFFIX,vscode-cdn.net
+DOMAIN-SUFFIX,vscode-unpkg.net
+DOMAIN-SUFFIX,nuget.org
+DOMAIN-SUFFIX,dot.net
+DOMAIN-SUFFIX,asp.net
+DOMAIN-SUFFIX,aspnetcdn.com
+# 十一、其他微软服务
+DOMAIN-SUFFIX,cortana.ai
+DOMAIN-SUFFIX,powerapps.com
+DOMAIN-SUFFIX,powerapps.cn
+DOMAIN-SUFFIX,powerautomate.com
+DOMAIN-SUFFIX,powerautomate.cn
+DOMAIN-SUFFIX,powerbi.com
+DOMAIN-SUFFIX,powerbi.cn
+DOMAIN-SUFFIX,dynamics.com
+DOMAIN-SUFFIX,dynamics.cn
+DOMAIN-SUFFIX,microsoftstore.com
+DOMAIN-SUFFIX,microsoftedge.com
+DOMAIN-SUFFIX,microsofttranslator.com
+DOMAIN-SUFFIX,msedge.net
+# 十二、Viva Engage（原 Yammer）
+DOMAIN-SUFFIX,yammer.com
+DOMAIN-SUFFIX,yammerusercontent.com
+DOMAIN-SUFFIX,assets-yammer.com
+# 十三、精确主机（共享父域）
+# SharePoint 内容分发（M365 端点集 ID 37 点名，Akamai 主机）
+DOMAIN,spoprod-a.akamaihd.net
