@@ -1,5 +1,7 @@
 # AI 服务
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-05）
+# v1.1 查漏：Google DoH 重核全部 80 个域名，剔除 1 条 NXDOMAIN（api.deepmind.com，
+#   经 Google + Cloudflare 复核确认；deepmind.com 后缀仍在清单内，该主机仍走 AI 服务组）。现 79 条。
 # 用途：替代 aeiaou7 引用的四条 blackmatrix7 远程规则——OpenAI、Claude、Gemini、Copilot；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=AI服务（或节点选择等 AI 策略组）。
 # 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
@@ -9,7 +11,7 @@
 #   api.openai.com / chat.openai.com / auth.openai.com / platform.openai.com）；第三方服务商的域名
 #   只收与该 AI 服务直接相关的精确主机（DOMAIN），避免把共享服务整个划给 AI 组。
 # - 不用 DOMAIN-KEYWORD（关键词易误伤）与 IP-CIDR / IP-ASN（IP 段不属于域名清单，另行处理）。
-# - 全部 80 个域名已做 DNS 解析验证（2026-12-05 实测可解析）。
+# - 全部 79 个域名已做 Google DoH 验证（2026-12-05，Status 0 保留）。
 # 来源：
 # - OpenAI：OpenAI 帮助中心《Network recommendations for ChatGPT errors on web and apps》
 #   （域名放行清单；经 code-velocity 全文转载与 kilobat 独立核对交叉印证）。
@@ -136,7 +138,6 @@ DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,waa-pa.clients6.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,cloudaicompanion.googleapis.com
-DOMAIN,api.deepmind.com
 DOMAIN,developerprofiles-pa.googleapis.com
 DOMAIN,subscriptionsfirstparty-pa.googleapis.com
 
