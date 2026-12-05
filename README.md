@@ -15,10 +15,10 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | 文件 | 用途 | 状态 |
 | --- | --- | --- |
 | rules/Speedtest.list | 测速网站（speedtest.net / fast.com / Cloudflare 测速等） | 种子版 |
-| rules/DomesticDirect.list | 国内直连：微信 / 腾讯 / 微博 / 百度 / 阿里巴巴（87 条 DOMAIN-SUFFIX） | v1.0 |
-| rules/AdBlock.list | 去广告 / 隐私拦截：国际广告平台、统计归因、国内广告平台与埋点、Apple 遥测（285 条，DOMAIN-SUFFIX 173 + DOMAIN 112） | v1.0 |
-| rules/AIServices.list | AI 服务：OpenAI / ChatGPT、Claude、Google Gemini / AI Studio、Microsoft Copilot / GitHub Copilot（80 条，DOMAIN-SUFFIX 49 + DOMAIN 31） | v1.0 |
-| rules/GoogleServices.list | 谷歌服务：搜索、Gmail、Drive / Docs、Meet、地图、Play / Android、开发者与云（108 条，DOMAIN-SUFFIX 107 + DOMAIN 1） | v1.0 |
+| rules/DomesticDirect.list | 国内直连：微信 / 腾讯 / 微博 / 百度 / 阿里巴巴（85 条 DOMAIN-SUFFIX） | v1.1 |
+| rules/AdBlock.list | 去广告 / 隐私拦截：国际广告平台、统计归因、国内广告平台与埋点、Apple 遥测（273 条，DOMAIN-SUFFIX 166 + DOMAIN 107） | v1.1 |
+| rules/AIServices.list | AI 服务：OpenAI / ChatGPT、Claude、Google Gemini / AI Studio、Microsoft Copilot / GitHub Copilot（79 条，DOMAIN-SUFFIX 49 + DOMAIN 30） | v1.1 |
+| rules/GoogleServices.list | 谷歌服务：搜索、Gmail、Drive / Docs、Meet、地图、Play / Android、开发者与云（108 条，DOMAIN-SUFFIX 107 + DOMAIN 1） | v1.1 |
 | rules/YouTube.list | YouTube：主站、短链、视频分发、Kids / Gaming / 教育版（50 条 DOMAIN-SUFFIX） | v1.0 |
 | rules/StreamingServices.list | 流媒体：Netflix、Spotify、Twitch、HBO / Max、Amazon Prime Video、TikTok（117 条，DOMAIN-SUFFIX 84 + DOMAIN 33） | v1.0 |
 | rules/SocialMedia.list | 社交媒体：X / Twitter、Facebook / Meta、Threads、Instagram、WhatsApp、Discord、Reddit、LINE、Pinterest、Wikipedia（110 条，DOMAIN-SUFFIX 109 + DOMAIN 1） | v1.0 |
