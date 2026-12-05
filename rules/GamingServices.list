@@ -1,0 +1,191 @@
+# 游戏服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 Steam 远程规则
+#   （rule/Loon/Steam/Steam.list，aeiaou7.conf 第 109 行），同时覆盖
+#   Xbox、Epic Games、PlayStation、Nintendo、Battle.net、Riot、EA、
+#   Ubisoft、Rockstar 九个平台；第 11 课已定 Xbox / Minecraft / Bethesda
+#   归游戏类，不归 MicrosoftServices.list。
+#   在主配置的 [Remote Rule] 里引用时指定 policy=游戏专用（与 aeiaou7
+#   现状一致：游戏专用组 = select，自动优选，手动选择，故障转移，DIRECT）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN-SUFFIX / DOMAIN，不带 policy
+#   （policy 由主配置引用时指定）。
+# 整理方式：
+# - 厂商自有域名用 DOMAIN-SUFFIX；共享父域（akamaihd.net / akamaized.net）
+#   下带厂商名的分发主机用精确 DOMAIN（Steam 的 11 个 Akamai 主机与
+#   Riot 的 3 个 Akamai 主机）。
+# - 不用 DOMAIN-KEYWORD（易误伤；bm7 Steam 的 steambroadcast / steamstore /
+#   steamuserimages 三条 KEYWORD 一律不收）与 IP-CIDR / IP-ASN（不属域名
+#   清单；bm7 Steam 的 12 段 Valve 地址段不收，见下）。
+# - 全部域名已做 DNS 验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
+#   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
+#   无法作为验证依据——见第 7 课学习笔记）。归属不明的域名另查 SOA：
+#   steam-api.com / valve.net / steam-chat.com / steamconnecttest.com 的
+#   SOA 均为 ns1.valvesoftware.com；xboxab.com / xboxone.com /
+#   xboxgamepass.com 的 SOA 为微软 Azure DNS；playstation.org 的 SOA 为
+#   ns00.playstation.net；rockstar.com 实测 301 跳转到 rockstargames.com；
+#   easports.com 的 SOA 为 hostmaster.ea.com。
+# 重要说明（替换时请一并告知用户）：
+# - 域名规则只覆盖启动器、商店、补丁下载与账号服务等域名面；游戏内的
+#   UDP 直连（对局服务器、语音）不走 DNS，命中不了域名规则，改由漏网之鱼 /
+#   FINAL 兜底——与第 9 课 Telegram 的 MTProto 直连是同一道理。
+# - Steam 大文件下载除 steamcontent.com / steamcdn-a.akamaihd.net 等自有
+#   面外，还会命中各地区的通用 CDN 边缘主机，落到漏网之鱼仍走代理，
+#   不会直连失败；bm7 里的第三方镜像域名（网宿 / 白山云 / 8686c 等）
+#   一律不收。
+# - 中国区专属面不收：Steam 中国（蒸汽平台）的 content.steamchina.com
+#   系列、战网国服 bnet.163.com / battlenet.com.cn / blizzardgames.cn、
+#   Switch 国行 nintendoswitch.com.cn / .cn，均为国内服务，由主配置的
+#   GEOIP,CN / 国内直连兜底。
+# - 排序要求：本文件须排在 AdBlock.list 之后（AdBlock 的 REJECT 在前才
+#   生效）；aeiaou7 现状第 109 行已在 AdBlock（第 75–77 行）之后，
+#   一对一替换即可、无需移位。
+# 来源：
+# - Steam：webfilteringdatabase《How to Block Steam on Your Network》
+#   （官方域名分段表）与 bm7 Loon 原版 Steam.list（69 行）核对覆盖面；
+#   另查 Valve 域名 SOA 确认归属。
+# - Xbox：微软官方 Microsoft Game Development Kit《Configuring development
+#   network access》（learn.microsoft.com，Required domains for Xbox
+#   services：*.xboxlive.com、*.xbox.com、*.bing.com、*.microsoft.com、
+#   *.akamai.net；bing / microsoft 已在 MicrosoftServices.list，不重复）。
+# - Epic：Epic 开发者社区 EOS 防火墙放行知识库（api.epicgames.dev 为
+#   Epic Online Services 主端点）与 webfilteringdatabase《How to Block
+#   Fortnite on Your Network》（已核验域名表）。
+# - PlayStation：Sophos 社区 Master List（playstation.com / .net /
+#   .org）与 PS3 开发者 wiki Online Connections（*.playstation.net
+#   域名表）交叉印证。
+# - Nintendo：Switch Brew《Network》页（nintendo.net 下的 CDN 与服务
+#   域名格式 *.hac.*.nintendo.net、*.srv.nintendo.net）与 90DNS 主机表
+#   交叉印证；区域域名只收常用。
+# - Battle.net：Sophos 社区 Master List（blizzard.com、battle.net）与
+#   i1ve Game.list（Blizzard 段）核对覆盖面。
+# - Riot：Riot 官方支持《Configure your Firewall》与 PlayVS 赛事白名单
+#   （lol.riotgames.com、riotgamespatcher-a.akamaihd.net 等放行表）；
+#   riotcdn.net 见于 riotgames.com 证书 SAN（*.dyn.riotcdn.net）。
+# - EA / Ubisoft / Rockstar：EA 帮助（EA app 不支持代理，须放行
+#   ea.com / origin.com）与 Sophos 社区 Ubisoft Connect 例外表
+#   （ubi.com、ubisoft.com 及 upc / ubiservices 主机）；Rockstar 官方
+#   支持《Rockstar Games Launcher Connection Troubleshooting》。
+# 未收录（有意排除）：
+# - bm7 Steam 里的第三方商店与盗版站：fanatical.com、humblebundle.com、
+#   steamunlocked.net；第三方状态站 steamstat.us；第三方镜像与 CDN：
+#   dl.steam.clngaa.com、dl.steam.ksyna.com、st.dl.*、steam.cdn.*、
+#   steam.*.qtlglb.com、steampowered.com.8686c.com、steamstatic.com.8686c.com、
+#   edge.steam-dns.top.comcast.net、f3b7q2p3.ssl.hwcdn.net、
+#   steamcontent.tnkjmec.com；中国区：cdn-*.content.steamchina.com、
+#   csgo.wmsj.cn、dota2.wmsj.cn、wmsjsteam.com。
+# - bm7 Steam 的 3 条 DOMAIN-KEYWORD 与 12 段 IP-CIDR（Valve 地址段）。
+# - 各平台的通用云分发（*.akamaihd.net、*.akamaized.net 整后缀、
+#   *.amazonaws.com 等）只收带厂商名的精确主机，不整后缀收。
+# - 游戏直播与社区另有归属：Twitch 在 StreamingServices.list，
+#   Discord 在 SocialMedia.list，本文件不重复。
+
+# == Steam / Valve ==
+DOMAIN-SUFFIX,steampowered.com
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamstatic.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN-SUFFIX,steamserver.net
+DOMAIN-SUFFIX,steamgames.com
+DOMAIN-SUFFIX,steamdeck.com
+DOMAIN-SUFFIX,steam.tv
+DOMAIN-SUFFIX,s.team
+DOMAIN-SUFFIX,valvesoftware.com
+DOMAIN-SUFFIX,valve.net
+DOMAIN-SUFFIX,steam-chat.com
+DOMAIN-SUFFIX,steam-api.com
+DOMAIN-SUFFIX,dota2.com
+DOMAIN-SUFFIX,playartifact.com
+DOMAIN-SUFFIX,underlords.com
+DOMAIN-SUFFIX,steamconnecttest.com
+DOMAIN,steamcdn-a.akamaihd.net
+DOMAIN,steambroadcast.akamaized.net
+DOMAIN,steamcommunity-a.akamaihd.net
+DOMAIN,steampipe.akamaized.net
+DOMAIN,steampipe-kr.akamaized.net
+DOMAIN,steampipe-partner.akamaized.net
+DOMAIN,steamstore-a.akamaihd.net
+DOMAIN,steamuserimages-a.akamaihd.net
+DOMAIN,steamusercontent-a.akamaihd.net
+DOMAIN,steamvideo-a.akamaihd.net
+DOMAIN,steammobile.akamaized.net
+
+# == Xbox / 微软游戏 ==
+DOMAIN-SUFFIX,xbox.com
+DOMAIN-SUFFIX,xboxlive.com
+DOMAIN-SUFFIX,xboxone.com
+DOMAIN-SUFFIX,xboxab.com
+DOMAIN-SUFFIX,xboxgamepass.com
+DOMAIN-SUFFIX,playfab.com
+DOMAIN-SUFFIX,minecraft.net
+DOMAIN-SUFFIX,mojang.com
+DOMAIN-SUFFIX,bethesda.net
+
+# == Epic Games ==
+DOMAIN-SUFFIX,epicgames.com
+DOMAIN-SUFFIX,epicgames.dev
+DOMAIN-SUFFIX,unrealengine.com
+DOMAIN-SUFFIX,fortnite.com
+DOMAIN-SUFFIX,rocketleague.com
+DOMAIN-SUFFIX,fallguys.com
+DOMAIN-SUFFIX,psyonix.com
+DOMAIN-SUFFIX,easyanticheat.net
+
+# == PlayStation / Sony 游戏 ==
+DOMAIN-SUFFIX,playstation.com
+DOMAIN-SUFFIX,playstation.net
+DOMAIN-SUFFIX,playstationnetwork.com
+DOMAIN-SUFFIX,sonyentertainmentnetwork.com
+DOMAIN-SUFFIX,playstation.org
+
+# == Nintendo ==
+DOMAIN-SUFFIX,nintendo.com
+DOMAIN-SUFFIX,nintendo.net
+DOMAIN-SUFFIX,nintendo.co.jp
+DOMAIN-SUFFIX,nintendo-europe.com
+DOMAIN-SUFFIX,nintendo.co.kr
+DOMAIN-SUFFIX,nintendo.co.uk
+DOMAIN-SUFFIX,nintendo.com.hk
+DOMAIN-SUFFIX,nintendo.com.au
+DOMAIN-SUFFIX,nintendo.co.nz
+DOMAIN-SUFFIX,nintendo.jp
+DOMAIN-SUFFIX,nintendo.tw
+DOMAIN-SUFFIX,nintendowifi.net
+DOMAIN-SUFFIX,nintendoswitch.com
+
+# == Battle.net / Blizzard ==
+DOMAIN-SUFFIX,battle.net
+DOMAIN-SUFFIX,blizzard.com
+DOMAIN-SUFFIX,blz-contentstack.com
+DOMAIN-SUFFIX,worldofwarcraft.com
+DOMAIN-SUFFIX,warcraft.com
+DOMAIN-SUFFIX,diablo.com
+DOMAIN-SUFFIX,starcraft.com
+DOMAIN-SUFFIX,playoverwatch.com
+DOMAIN-SUFFIX,hearthstone.com
+
+# == Riot Games ==
+DOMAIN-SUFFIX,riotgames.com
+DOMAIN-SUFFIX,leagueoflegends.com
+DOMAIN-SUFFIX,playvalorant.com
+DOMAIN-SUFFIX,riotcdn.net
+DOMAIN-SUFFIX,lolesports.com
+DOMAIN-SUFFIX,2xko.com
+DOMAIN,riotgamespatcher-a.akamaihd.net
+DOMAIN,lolstatic-a.akamaihd.net
+DOMAIN,lolstore-a.akamaihd.net
+
+# == EA ==
+DOMAIN-SUFFIX,ea.com
+DOMAIN-SUFFIX,origin.com
+DOMAIN-SUFFIX,easports.com
+
+# == Ubisoft ==
+DOMAIN-SUFFIX,ubisoft.com
+DOMAIN-SUFFIX,ubi.com
+DOMAIN-SUFFIX,uplay.com
+DOMAIN-SUFFIX,ubisoftconnect.com
+
+# == Rockstar Games ==
+DOMAIN-SUFFIX,rockstargames.com
+DOMAIN-SUFFIX,rockstar.com
