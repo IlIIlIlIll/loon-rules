@@ -1,5 +1,6 @@
 # 微软服务
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-05 查漏补缺 7：补入 M365 端点集遗漏的 3 条
+#   精确主机；端点版本复查仍为 2026113000，62 集 / 179 URL 无变化）
 # 用途：替代 aeiaou7 引用的 blackmatrix7 Microsoft 远程规则
 #   （rule/Loon/Microsoft/Microsoft.list，aeiaou7.conf 第 114 行）；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=漏网之鱼（与 aeiaou7 现状一致：
@@ -18,7 +19,8 @@
 #   覆盖 Graph、登录、Teams、Office 客户端、激活、证书吊销、Defender、安全
 #   中心等全部 microsoft.com 下主机，不再逐条罗列子域。
 # - 其余微软自有域名按服务各立后缀；共享父域下的个别主机用精确 DOMAIN
-#   （本文件仅一条：SharePoint 的 Akamai 分发主机）。
+#   （本文件四条：SharePoint 的 Akamai 分发主机 + 查漏补缺 7 补入的 3 条
+#   M365 端点集精确主机，见第十三段）。
 # - 不用 DOMAIN-KEYWORD（易误伤；bm7 的 microsoft / 1drv / onedrive /
 #   skydrive 四条 KEYWORD 一律不收）与 IP-CIDR / IP-ASN（不属域名清单；见下）。
 # - 全部域名已做 DNS 验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
@@ -65,7 +67,13 @@
 #   替换试用时需验证 Teams 通话是否正常。
 # 有意排除（核对后未收录）：
 # - vscode-webview.net：Google DoH 与 Cloudflare DNS 均返回 SERVFAIL
-#   （权威服务器不可达），2026-12-05 暂不收录，日后恢复解析再评估。
+#   （权威服务器不可达），2026-12-05 暂不收录，日后恢复解析再评估；
+#   2026-12-05 21:35 查漏补缺 7 复核仍为 SERVFAIL。
+# - login.windows-ppe.net：M365 端点集 ID 96（Outlook 移动端认证）点名，
+#   但属 PPE 预发布测试环境（解析到 privatelink.msidentity.com），
+#   生产用户无需收录；2026-12-05 查漏补缺 7 核对后排除。
+# - mx.microsoft：M365 端点数据中出现，但 Google DoH 返回 Status 0 且
+#   无 A 记录（不可用主机），不收录；2026-12-05 查漏补缺 7 核对后排除。
 # - 单标签后缀：bm7 的 microsoft、windows、bing、skype、office、hotmail
 #   不是合法公共后缀，不收录。
 # - 仿冒 / 防御性注册与已停用产品域名：bing123.com、bing135.com、bibg.com、
@@ -194,3 +202,13 @@ DOMAIN-SUFFIX,assets-yammer.com
 # 十三、精确主机（共享父域）
 # SharePoint 内容分发（M365 端点集 ID 37 点名，Akamai 主机）
 DOMAIN,spoprod-a.akamaihd.net
+# Azure AD 无缝 SSO 自动登录端点（M365 端点集 ID 56，Common；2026-12-05
+#   查漏补缺 7 补入：第 11 课按端点集整理时遗漏，Google DoH Status 0，
+#   解析到微软自有地址段 20.190.151.0/24）
+DOMAIN,autologon.microsoftazuread-sso.com
+# OpenTelemetry 规则采集端点（M365 端点集 ID 92，Common；查漏补缺 7 补入，
+#   Google DoH Status 0，CNAME 到 Azure Front Door）
+DOMAIN,otelrules.azureedge.net
+# 微软产品密钥合作伙伴服务端点（M365 端点集 ID 114，Office Mobile URLs；
+#   查漏补缺 7 补入，Google DoH Status 0，CNAME 到 Azure Front Door）
+DOMAIN,partnerservices.getmicrosoftkey.com
