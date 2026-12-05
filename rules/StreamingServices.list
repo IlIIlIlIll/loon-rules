@@ -1,0 +1,198 @@
+# 流媒体服务
+# 自研规则集 · v1.0（2026-12-05）
+# 用途：替代 aeiaou7 引用的 blackmatrix7 六条流媒体远程规则（rule/Loon/Netflix、
+#   Spotify、Twitch、HBO、Amazon、TikTok）；在主配置的 [Remote Rule] 里引用时指定
+#   policy=流媒体（与 aeiaou7 现状一致，六个服务都走流媒体组）。
+# 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 整理方式：
+# - 厂商自有域名用 DOMAIN-SUFFIX（一个后缀覆盖该服务全部子域）；共享 CDN（Akamai、
+#   Fastly、CloudFront、Brightcove、Limelight、Edgecast）下带服务名的精确主机用 DOMAIN，
+#   不收整个共享 CDN 后缀，避免误伤无关网站。
+# - 不用 DOMAIN-KEYWORD（易误伤）与 IP-CIDR / IP-CIDR6（不属域名清单）。
+# - 全部域名已做 DNS 解析验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
+#   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
+#   无法作为验证依据——这也是本次发现的环境问题，见学习笔记）。
+# 排序要求（替换进 aeiaou7 时注意）：
+# - 本文件须排在 AdBlock.list 之后：AdBlock.list 已收 DOMAIN,analytics.tiktok.com，
+#   AdBlock 在前时该统计主机仍被 REJECT；若顺序反了，DOMAIN-SUFFIX,tiktok.com 会先
+#   命中本文件，统计流量改走流媒体组（不断连，但失去拦截）。
+# - 本文件与 GoogleServices.list、YouTube.list 无重叠；fast.com 虽是 Netflix 旗下，
+#   已在 Speedtest.list，本文件不收。
+# 来源：
+# - Netflix：多家网络设备商的放行清单交叉印证（Sophos 社区、webfilteringdatabase、
+#   clashsetup），核心六域 netflix.com / netflix.net / nflxvideo.net / nflximg.net /
+#   nflximg.com / nflxext.com / nflxso.net / nflxsearch.net 在各份清单中一致。
+# - Spotify：Spotify 社区官方求助帖与 webfilteringdatabase 交叉印证（spotify.com /
+#   scdn.co / spotifycdn.com / spotifycdn.net / pscdn.co / spoti.fi 及三个
+#   *-ak-spotify-com.akamaized.net 音频主机）。
+# - Twitch：webfilteringdatabase 与 CIPA 指南交叉印证（twitch.tv / ttvnw.net /
+#   jtvnw.net / twitchcdn.net / twitchsvc.net / ext-twitch.tv）。
+# - HBO/Max：HBO Max 官方帮助中心（help.hbomax.com，确认产品域名 max.com /
+#   hbomax.com / hbo.com）；分发与计费主机以 blackmatrix7 HBO 列表作覆盖面核对，
+#   仅收录其中经 DoH 验证且确属 HBO 的条目。
+# - Amazon Prime Video：SmartDNS 流媒体配置与 Proxymedia 列表交叉印证（primevideo.com /
+#   amazonvideo.com / aiv-cdn.net / aiv-delivery.net / pv-cdn.net / atv-ps / atv-ext
+#   系列主机 / 五个 CloudFront 分发主机）；amazon.com 本身不收（购物走漏网之鱼）。
+# - TikTok：Fortinet 社区 FQDN 清单与多份独立配置交叉印证（tiktok.com / tiktokv.com /
+#   tiktokcdn.com 区域变体 / tiktokd.net / tiktokd.org / ttlivecdn.com 等）。
+# - 六份 blackmatrix7 原版列表（Loon 版）只用来核对覆盖面，未整表复制。
+# 有意排除（不在本文件内，原因见下）：
+# - fast.com：Netflix 旗下测速站，已在 Speedtest.list。
+# - netflixdnstest0-10.com、h-netflix.online-metrix.net、cookielaw.org、onetrust.com：
+#   前者是 Netflix 自用连通性测试域名，后三者是通用 consent/反欺诈服务，非播放必需。
+# - netflixinvestor.com、netflixstudios.com、netflixtechblog.com：Netflix 企业/招聘/
+#   技术博客站，非流媒体服务面。
+# - cdn-spotify-experiments.conductrics.com：第三方 A/B 测试服务，非播放必需。
+# - spotifyforbrands.com、spotifyjobs.com、spotify.design、spotifynewsroom.jp、
+#   spotify-everywhere.com：Spotify 广告主/招聘/设计/新闻站点，非播放必需。
+# - now.com、now-tv.com、nowe.com、nowe.hk、now-ashare.com：Sky NOW 与香港 Now TV，
+#   是独立服务商（虽有 HBO 内容），不是 HBO 自有域名。
+# - players.brightcove.net：Brightcove 通用播放器，多家网站共用，不收整个后缀。
+# - execute-api.*.amazonaws.com：AWS API Gateway 区域端点，共享基础设施，不收。
+# - forthethrone.com、hbolb.onwardsmg.com、youboranqs01.com：前者是剧集营销站，后两者
+#   归属无法验证（负载均衡/未知域名），不收。
+# - amazon.com、amazonaws.com、cloudfront.net、a2z.com（整个后缀）：购物/AWS/通用 CDN，
+#   不是 Prime Video 专属；只收 video.a2z.com 等精确主机。
+# - amazonprimevideo.cn、amazonprimevideo.com.cn、primevideo.cc/.info/.org/.tv、
+#   amazonvideo.cc、amazonprimevideos.com、amzn.com、amzn.asia、amznl.com：
+#   中国区变体与疑似仿冒/防御性注册域名，未确认归属，不收。
+# - capcut.com、trae.ai、marscode.com：CapCut 剪辑与字节跳动开发工具，不是 TikTok 服务面。
+# - pstatp.com（整个后缀）：字节跳动国内 CDN，与抖音/Toutiao 共用；收了会把国内流量
+#   抢到流媒体组。只收海外变体 ipstatp.com、sgpstatp.com。
+# - bytedapm.com、bytegecko-i18n.com：字节跳动 APM/性能遥测，列为 AdBlock v1.1 候选补充。
+# - tiktok.in：TikTok 印度区域名，该服务在印度已停运，不收。
+# - 2026-12-05 经 DoH 复核为 NXDOMAIN、已从原版列表剔除的失效主机：
+#   spotify.map.fastlylb.net、hbomaxdash.s.llnwi.net、hbo.com.c.footprint.net、
+#   hbogeo.cust.footprint.net、hbounify-prod.evergent.com。
+# ---------- 一、Netflix ----------
+DOMAIN-SUFFIX,netflix.com
+DOMAIN-SUFFIX,netflix.net
+DOMAIN-SUFFIX,netflix.ca
+DOMAIN-SUFFIX,netflix.com.au
+DOMAIN-SUFFIX,nflxvideo.net
+DOMAIN-SUFFIX,nflximg.net
+DOMAIN-SUFFIX,nflximg.com
+DOMAIN-SUFFIX,nflxext.com
+DOMAIN-SUFFIX,nflxso.net
+DOMAIN-SUFFIX,nflxsearch.net
+# Netflix 网站的 Akamai 边缘主机（精确主机，edgesuite.net 是共享 CDN，不收后缀）。
+DOMAIN,netflix.com.edgesuite.net
+# ---------- 二、Spotify ----------
+DOMAIN-SUFFIX,spotify.com
+DOMAIN-SUFFIX,scdn.co
+DOMAIN-SUFFIX,spotifycdn.com
+DOMAIN-SUFFIX,spotifycdn.net
+DOMAIN-SUFFIX,pscdn.co
+DOMAIN-SUFFIX,spoti.fi
+DOMAIN-SUFFIX,spotify.app.link
+DOMAIN-SUFFIX,byspotify.com
+DOMAIN-SUFFIX,spotifycharts.com
+DOMAIN-SUFFIX,spotifycodes.com
+DOMAIN-SUFFIX,spotilocal.com
+DOMAIN-SUFFIX,tospotify.com
+# Spotify 音频分发主机（精确主机，akamaized.net / edgesuite.net / fastly.net 均为共享 CDN，不收后缀）。
+DOMAIN,audio-ak-spotify-com.akamaized.net
+DOMAIN,audio4-ak-spotify-com.akamaized.net
+DOMAIN,heads-ak-spotify-com.akamaized.net
+DOMAIN,heads4-ak-spotify-com.akamaized.net
+DOMAIN,spotify.com.edgesuite.net
+DOMAIN,spotify.map.fastly.net
+# ---------- 三、Twitch ----------
+DOMAIN-SUFFIX,twitch.tv
+DOMAIN-SUFFIX,ttvnw.net
+DOMAIN-SUFFIX,jtvnw.net
+DOMAIN-SUFFIX,twitchcdn.net
+DOMAIN-SUFFIX,twitchsvc.net
+DOMAIN-SUFFIX,ext-twitch.tv
+DOMAIN-SUFFIX,twitch-ext.rootonline.de
+# live-video.net 是 Amazon IVS 直播基础设施（Twitch 直播用），多家直播服务共用，
+# 但均为直播视频流量，收后缀无误伤。
+DOMAIN-SUFFIX,live-video.net
+# ---------- 四、HBO / Max ----------
+DOMAIN-SUFFIX,max.com
+DOMAIN-SUFFIX,hbomax.com
+DOMAIN-SUFFIX,hbo.com
+DOMAIN-SUFFIX,hbonow.com
+DOMAIN-SUFFIX,hbogo.com
+DOMAIN-SUFFIX,hbogo.eu
+DOMAIN-SUFFIX,hbogo.co.th
+DOMAIN-SUFFIX,hbomaxcdn.com
+DOMAIN-SUFFIX,cinemax.com
+DOMAIN-SUFFIX,hboasia.com
+DOMAIN-SUFFIX,hbogoasia.com
+DOMAIN-SUFFIX,hbogoasia.hk
+DOMAIN-SUFFIX,hbogoasia.id
+DOMAIN-SUFFIX,hbogoasia.ph
+DOMAIN-SUFFIX,hbogoasia.sg
+DOMAIN-SUFFIX,hbogoasia.tw
+DOMAIN-SUFFIX,maxgo.com
+DOMAIN-SUFFIX,warnermediacdn.com
+# HBO 分发主机（精确主机，akamaihd.net / akamaized.net / boltdns.net / edgesuite.net /
+# fastly.net 均为共享 CDN，不收后缀）。
+DOMAIN,bcbolthboa-a.akamaihd.net
+DOMAIN,hboasia1-i.akamaihd.net
+DOMAIN,hboasia2-i.akamaihd.net
+DOMAIN,hboasia3-i.akamaihd.net
+DOMAIN,hboasia4-i.akamaihd.net
+DOMAIN,hboasia5-i.akamaihd.net
+DOMAIN,hboasialive.akamaized.net
+DOMAIN,hbogoprod-vod.akamaized.net
+DOMAIN,hbo.com.edgesuite.net
+DOMAIN,hbo.map.fastly.net
+DOMAIN,cf-images.ap-southeast-1.prod.boltdns.net
+DOMAIN,manifest.prod.boltdns.net
+# ---------- 五、Amazon Prime Video ----------
+DOMAIN-SUFFIX,primevideo.com
+DOMAIN-SUFFIX,amazonvideo.com
+DOMAIN-SUFFIX,aiv-cdn.net
+DOMAIN-SUFFIX,aiv-delivery.net
+DOMAIN-SUFFIX,pv-cdn.net
+DOMAIN-SUFFIX,prime-video.com
+DOMAIN-SUFFIX,amazonvideodirect.com
+DOMAIN-SUFFIX,media-amazon.com
+DOMAIN-SUFFIX,amzn.to
+# Prime Video API 与播放服务端点（精确主机，amazon.com / amazon.co.uk / amazon.co.jp
+# 是购物主域，不收后缀；a2z.com 是亚马逊内网域，只收 video.a2z.com）。
+DOMAIN,atv-ps.amazon.com
+DOMAIN,atv-ps-eu.amazon.com
+DOMAIN,atv-ps-fe.amazon.com
+DOMAIN,atv-ps-eu.amazon.co.uk
+DOMAIN,atv-ps-fe.amazon.co.jp
+DOMAIN,atv-ext.amazon.com
+DOMAIN,atv-ext-eu.amazon.com
+DOMAIN,atv-ext-fe.amazon.com
+DOMAIN,video.a2z.com
+# Prime Video 的 CloudFront 分发主机（精确主机，cloudfront.net 是共享 CDN，不收后缀）。
+DOMAIN,d1v5ir2lpwr8os.cloudfront.net
+DOMAIN,d22qjgkvxw22r6.cloudfront.net
+DOMAIN,d25xi40x97liuc.cloudfront.net
+DOMAIN,d27xxe7juh1us6.cloudfront.net
+DOMAIN,dmqdd6hw24ucf.cloudfront.net
+# ---------- 六、TikTok ----------
+DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokcdn.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
+DOMAIN-SUFFIX,tiktokcdn-eu.com
+DOMAIN-SUFFIX,tiktokcdn-in.com
+DOMAIN-SUFFIX,musical.ly
+DOMAIN-SUFFIX,muscdn.com
+DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokmusic.app
+DOMAIN-SUFFIX,ttwebview.com
+DOMAIN-SUFFIX,tik-tokapi.com
+DOMAIN-SUFFIX,tiktokd.net
+DOMAIN-SUFFIX,tiktokd.org
+DOMAIN-SUFFIX,tiktokw.us
+DOMAIN-SUFFIX,ttwstatic.com
+DOMAIN-SUFFIX,tlivecdn.com
+DOMAIN-SUFFIX,ttlivecdn.com
+DOMAIN-SUFFIX,tiktok.net
+DOMAIN-SUFFIX,byteoversea.com
+DOMAIN-SUFFIX,ibytedtos.com
+DOMAIN-SUFFIX,ibyteimg.com
+DOMAIN-SUFFIX,ipstatp.com
+DOMAIN-SUFFIX,sgpstatp.com
+DOMAIN-SUFFIX,isnssdk.com
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,byteintlapi.com
