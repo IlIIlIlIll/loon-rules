@@ -1,0 +1,7 @@
+# Speedtest 测速
+# 自研规则集 · 测速类（种子版，域名经 2026-12-03 实测核对）
+DOMAIN-SUFFIX,speedtest.net
+DOMAIN-SUFFIX,fast.com
+DOMAIN-SUFFIX,ooklaserver.net
+DOMAIN-SUFFIX,speed.cloudflare.com
+DOMAIN-SUFFIX,speed.dler.io
