@@ -1,19 +1,34 @@
 # 社交媒体服务
-# 自研规则集 · v1.1（2026-12-05）
+# 自研规则集 · v1.2（2026-12-07）
+# v1.2 补入（2026-12-07，用户要求）：以第三方插件「Muse 全家桶」（xxzhil/loon，
+#   2026-12-02 版）公开规则作覆盖面比对，补入本文件此前缺失的 Meta 系覆盖——
+#   Facebook 主站补充 12 条、Instagram 补充 5 条、WhatsApp 补充 5 条、Threads
+#   补充 2 条，并新增 Messenger（2 条）、Meta AI / Muse（6 条）、Oculus /
+#   Meta Quest（11 条）、Workplace（3 条）四段，另收该插件第十三部分的 Meta
+#   AS32934 主要 IP 聚合段 23 条（IP-CIDR 21 + IP-CIDR6 2，均带 no-resolve）
+#   作 IP 直连兜底。新增域名逐个经 Google DoH 复核：igcdn.com、igtv.com 为
+#   SERVFAIL，未收（见下有意排除）；插件的 DOMAIN-KEYWORD 兜底（facebook /
+#   instagram / whatsapp / oculus）范围太宽，未收；其开发者/广告、CDN 基础
+#   设施、Meta 开源技术三段不在本次补入范围（其中 fbcdn.net / fbcdn.com 本文件
+#   已有，fna.fbcdn.net 已被 fbcdn.net 后缀覆盖）。现 180 条（DOMAIN-SUFFIX
+#   156 + DOMAIN 1 + IP-CIDR 21 + IP-CIDR6 2）。
 # v1.1 查漏（2026-12-05）：补入第 8 课候选域名 redditinc.com（Reddit 公司站，Google DoH
 #   Status 0），Reddit 段由 6 条增至 7 条；AIServices v1.2 已收 x.ai（Grok API 入口），
-#   grok.com 仍在本文件，两处无重复。现 111 条。
+#   grok.com 仍在本文件，两处无重复。当时 111 条。
 # 用途：替代 aeiaou7 引用的 blackmatrix7 九条社交媒体远程规则（rule/Loon/Twitter、
 #   Facebook、Instagram、Whatsapp、Discord、Reddit、Line、Pinterest、Wikipedia）；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=社交媒体（与 aeiaou7 现状一致，
 #   九个服务都走社交媒体组；Threads 是 Meta 旗下社交应用，一并收在本文件）。
-# 格式：Loon 远程规则 .list，每行一条 DOMAIN 或 DOMAIN-SUFFIX，不带 policy（policy 由主配置引用时指定）。
+# 格式：Loon 远程规则 .list，每行一条规则，不带 policy（policy 由主配置引用时
+#   指定）；主体为 DOMAIN / DOMAIN-SUFFIX，末尾一段为 IP-CIDR / IP-CIDR6。
 # 整理方式：
 # - 厂商自有域名用 DOMAIN-SUFFIX（一个后缀覆盖该服务全部子域）；共享父域下的个别主机
 #   用精确 DOMAIN（如 line.naver.jp，不收整个 naver.jp 后缀，避免把 NAVER 门户也
 #   框进来）。
-# - 不用 DOMAIN-KEYWORD（易误伤）与 IP-CIDR / IP-CIDR6（不属域名清单；blackmatrix7
-#   各列表里的 IP 段是对应厂商的 ASN 地址块，替换后由漏网之鱼的 GEOIP/默认代理覆盖）。
+# - 不用 DOMAIN-KEYWORD（易误伤）。IP-CIDR / IP-CIDR6 原则上不收（blackmatrix7
+#   各列表里的 IP 段是对应厂商的 ASN 地址块，替换后由漏网之鱼的 GEOIP/默认代理
+#   覆盖）；v1.2 起仅 Meta 一家例外：应用户要求收录 AS32934 主要聚合段作兜底，
+#   集中放在文件末尾一段，均带 no-resolve，不需要时可整段删除。
 # - 全部域名已做 DNS 解析验证（2026-12-05 经 Google DoH 复核，Status 0 才收录；
 #   本机默认解析器对任意域名都返回 198.18.x.x 合成地址、连不存在的域名也返回，
 #   无法作为验证依据——见第 7 课学习笔记）。
@@ -36,6 +51,9 @@
 #   以 blackmatrix7 Facebook 列表作覆盖面核对，仅收录核心服务域。
 # - Instagram：instagram.com / cdninstagram.com / instagr.am / ig.me，blackmatrix7
 #   Instagram 列表核对（该列表仅 4 条有效规则）。
+# - Meta 系补全（v1.2）：「Muse 全家桶」插件（xxzhil/loon）的公开规则仅作覆盖面
+#   比对，补入条目均为公开域名事实，逐个经 Google DoH 验证后收录；插件本身不
+#   引用、不订阅。
 # - WhatsApp：Meta 未公布消费者版放行表，以 Checkpoint 社区与 MyWiFi Networks 的
 #   墙内花园清单交叉印证（whatsapp.com / whatsapp.net / wa.me 三组后缀即覆盖全部
 #   服务子域，含 web.whatsapp.com、*.cdn.whatsapp.net 媒体分发）。
@@ -65,13 +83,14 @@
 #   （Twitter 旧广告平台，已停用）、twitterflightschool.com（广告主培训站）、
 #   tweetdeck.com（TweetDeck 已并入 x.com）、x.ai（xAI 公司站，已收入 AIServices.list v1.2）。
 # - Facebook：blackmatrix7 Facebook 列表 544 条后缀大多是仿冒/防御性注册域名（如
-#   faceboook.com 类拼写变体）与已停用产品（Oculus、CrowdTangle、Workplace、Parse、
-#   FriendFeed、Free Basics、facebookhome 等），只收核心服务域；国家域名变体
-#   （facebook.de 等）不收，落到漏网之鱼；oculus.com 等 Quest/VR 域名不收（另立类别
-#   时再议）；atdmt.com（广告追踪，属 AdBlock 范围）；fbcdn-a.akamaihd.net 经 DoH
-#   复核为 NXDOMAIN，不收。
-# - Instagram：igtv.com（IGTV 已停服）；igcdn.com 经 DoH 复核两次均为 SERVFAIL，
-#   不收（图片实际走 cdninstagram.com）。
+#   faceboook.com 类拼写变体）与已停用产品（CrowdTangle、Parse、FriendFeed、
+#   facebookhome 等），只收核心服务域；国家域名变体（facebook.de 等）不收，落到
+#   漏网之鱼；atdmt.com（广告追踪，属 AdBlock 范围）；fbcdn-a.akamaihd.net 经 DoH
+#   复核为 NXDOMAIN，不收。v1.2 起 Oculus / Workplace / Free Basics（freebasics.com、
+#   internet.org）已按「Muse 全家桶」比对结果补入（见各段）；Workplace 虽已宣布
+#   逐步关停，域名仍可解析，保留以防存量账号访问。
+# - Instagram：igtv.com（IGTV 已停服）与 igcdn.com 在 2026-12-07 v1.2 补入时经
+#   Google DoH 复核仍均为 SERVFAIL，不收（图片实际走 cdninstagram.com）。
 # - WhatsApp：bintray.com（blackmatrix7 误收，通用制品托管且已停服）；graph.facebook.com
 #   已由 Facebook 段的 facebook.com 后缀覆盖。
 # - Discord：airhornbot.com / airhorn.solutions / bigbeans.solutions（第三方机器人）、
@@ -102,7 +121,7 @@ DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,twittercommunity.com
 DOMAIN-SUFFIX,twitterstat.us
 #
-# == Facebook / Meta（14 条）==
+# == Facebook / Meta（26 条）==
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,facebook.net
 DOMAIN-SUFFIX,fb.com
@@ -117,21 +136,75 @@ DOMAIN-SUFFIX,fb.gg
 DOMAIN-SUFFIX,fbwat.ch
 DOMAIN-SUFFIX,fburl.com
 DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,facebook.org
+DOMAIN-SUFFIX,fb.watch
+DOMAIN-SUFFIX,thefacebook.com
+DOMAIN-SUFFIX,facebookbrand.com
+DOMAIN-SUFFIX,facebookmail.com
+DOMAIN-SUFFIX,fbworkmail.com
+DOMAIN-SUFFIX,facebookpay.com
+DOMAIN-SUFFIX,facebookportal.com
+DOMAIN-SUFFIX,facebooklive.com
+DOMAIN-SUFFIX,facebookgames.com
+DOMAIN-SUFFIX,freebasics.com
+DOMAIN-SUFFIX,internet.org
 #
-# == Threads（Meta 旗下，1 条）==
+# == Threads（Meta 旗下，3 条）==
 DOMAIN-SUFFIX,threads.net
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,facebookthreads.net
 #
-# == Instagram（4 条）==
+# == Instagram（9 条）==
 DOMAIN-SUFFIX,instagram.com
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,instagr.am
 DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,instagram.net
+DOMAIN-SUFFIX,cdninstagram.net
+DOMAIN-SUFFIX,instagram-brand.com
+DOMAIN-SUFFIX,instagram-press.com
+DOMAIN-SUFFIX,instagram-engineering.com
 #
-# == WhatsApp（4 条）==
+# == WhatsApp（9 条）==
 DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,whatsapp.biz
+DOMAIN-SUFFIX,whatsapp.org
+DOMAIN-SUFFIX,whatsapp.tv
+DOMAIN-SUFFIX,whatsapp.info
+DOMAIN-SUFFIX,whatsapp.cc
+DOMAIN-SUFFIX,whatsappbrand.com
+#
+# == Messenger（2 条；messenger.com、m.me 已在 Facebook 段）==
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,messengerdevelopers.com
+#
+# == Meta AI / Muse（6 条；meta.com 已在 Facebook 段）==
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,atmeta.com
+#
+# == Oculus / Meta Quest（11 条）==
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,ocul.us
+DOMAIN-SUFFIX,oculusvr.com
+DOMAIN-SUFFIX,oculusrift.com
+DOMAIN-SUFFIX,oculusconnect.com
+DOMAIN-SUFFIX,oculusforbusiness.com
+DOMAIN-SUFFIX,buyoculus.com
+DOMAIN-SUFFIX,binoculus.com
+DOMAIN-SUFFIX,oculus3d.com
+DOMAIN-SUFFIX,oculusblog.com
+#
+# == Workplace（3 条）==
+DOMAIN-SUFFIX,workplace.com
+DOMAIN-SUFFIX,facebookwork.com
+DOMAIN-SUFFIX,workplaceusecases.com
 #
 # == Discord（19 条）==
 DOMAIN-SUFFIX,discord.com
@@ -219,3 +292,30 @@ DOMAIN-SUFFIX,wikifunctions.org
 DOMAIN-SUFFIX,w.wiki
 DOMAIN-SUFFIX,wmfusercontent.org
 DOMAIN-SUFFIX,enwp.org
+#
+# == Meta IP 段 / AS32934（23 条，v1.2 补入）==
+# 来源：「Muse 全家桶」插件第十三部分所列 AS32934 主要聚合段（其来源为公开
+#   BGP 数据）。IP 段变化频繁，仅作域名未命中时的兜底；不需要时可整段删除。
+IP-CIDR,31.13.24.0/21,no-resolve
+IP-CIDR,31.13.64.0/18,no-resolve
+IP-CIDR,31.13.96.0/19,no-resolve
+IP-CIDR,45.64.40.0/22,no-resolve
+IP-CIDR,57.144.0.0/14,no-resolve
+IP-CIDR,66.220.144.0/20,no-resolve
+IP-CIDR,69.63.176.0/20,no-resolve
+IP-CIDR,69.171.224.0/19,no-resolve
+IP-CIDR,102.132.96.0/21,no-resolve
+IP-CIDR,103.4.96.0/22,no-resolve
+IP-CIDR,129.134.0.0/17,no-resolve
+IP-CIDR,157.240.0.0/17,no-resolve
+IP-CIDR,157.240.192.0/18,no-resolve
+IP-CIDR,163.70.128.0/17,no-resolve
+IP-CIDR,173.252.64.0/18,no-resolve
+IP-CIDR,173.252.96.0/19,no-resolve
+IP-CIDR,179.60.192.0/22,no-resolve
+IP-CIDR,204.15.20.0/22,no-resolve
+IP-CIDR,74.119.76.0/22,no-resolve
+IP-CIDR,185.89.216.0/23,no-resolve
+IP-CIDR,185.89.218.0/23,no-resolve
+IP-CIDR6,2a03:2880::/32,no-resolve
+IP-CIDR6,2620:0:1c00::/40,no-resolve
