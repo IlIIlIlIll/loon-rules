@@ -1,5 +1,5 @@
 # 去广告 / 隐私拦截
-# 自研规则集 · v1.2（2026-12-05）
+# 自研规则集 · v1.3（2026-12-13）
 # v1.1 查漏：Google DoH 重核全部 285 个域名，剔除 12 条 NXDOMAIN（trackingio.com、
 #   ad.xiaomi.com、a.market.xiaomi.com、ads.heytapmobi.com、ads.oppomobile.com、
 #   g-adnet.hiaiabc.com、m-adnet.hiaiabc.com、union.360.cn、atm.youku.com、
@@ -10,6 +10,15 @@
 #   datadoghq-browser-agent.com + 旧版采集端点 rum-http-intake.logs.datadoghq.com，
 #   来源：Datadog 官方 RUM 文档）、googleadapis.com（谷歌广告 API）、字节 APM / 遥测
 #   bytedapm.com、bytegecko-i18n.com。现 287 条。
+# v1.3（2026-12-13，用户批准）：京东、腾讯视频开屏广告增多（专属插件规则过时、AppAD
+#   停更），在第六段补入两家的广告下发/素材/统计域名 14 条，全部经 Google DoH 验证
+#   Status 0，并与 fmz200 blockAds、blackmatrix7 AdvertisingLite、AWAvenue、anti-AD
+#   交叉核对（splashqqlive.gtimg.com 仅 fmz200 收录，但域名即腾讯视频开屏素材主机，
+#   归属无歧义，故收）。现 301 条。已知限制：京东开屏配置走主接口 api.m.jd.com 的
+#   functionId=start、素材走共享图片 CDN m.360buyimg.com 的特定路径，腾讯视频开屏
+#   配置走播放接口 vv.video.qq.com——同域名路径问题，域名层规则拦不了且不能误拦
+#   主接口，这部分仍靠去广告插件的 MITM 脚本；本段域名层拦截切断的是广告 DSP/
+#   联盟/素材/统计通道。
 # 用途：替代 aeiaou7 引用的三条 REJECT 远程规则——blackmatrix7 广告拦截Lite、
 #   ConnersHua 隐私拦截（Tracking.list）、AWAvenue 秋风广告规则；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=REJECT，置于规则最前（先于国内直连与分流规则）。
@@ -21,7 +30,7 @@
 #   adservice.google.com）用精确 DOMAIN，避免误伤主站。
 # - 与 blackmatrix7 AdvertisingLite 的区别：本文件只用域名规则，不用 DOMAIN-KEYWORD（关键词易误伤，
 #   如 "ad" 会命中 admin/download）与 IP-CIDR（IP 段不属于域名清单，另行处理）。
-# - 全部 287 个域名已做 Google DoH 验证（2026-12-05，Status 0 保留）；厂商身份以公开的广告技术生态为准，
+# - 全部 301 个域名已做 Google DoH 验证（Status 0 保留）；厂商身份以公开的广告技术生态为准，
 #   并与三条第三方列表做过覆盖面核对（仅查漏，未整表复制）。
 # 有意排除（不在本文件内，原因见下）：
 # - 安全服务：safebrowsing.googleapis.com、safebrowsing.urlsec.qq.com、token.safebrowsing.apple
@@ -34,7 +43,8 @@
 #   ads.snapchat.com（广告主操作台，不是广告投放端点）。
 # - Apple 广告：Apple Ads 走 apple.com 主域，无法用域名规则区分，跳过；只收可区分的遥测端点（第五段）。
 # - 各 App 的开屏/信息流广告子域长尾（如小红书 ads-img-*.xhscdn.com、智能电视 hpplay.cn /
-#   hismarttv.com、天气/日历类小众 App 广告）：由 Loon 去广告插件处理，不逐条收入域名清单。
+#   hismarttv.com、天气/日历类小众 App 广告）：由 Loon 去广告插件处理，不逐条收入域名清单
+#   （京东、腾讯视频两家因插件失效于 v1.3 例外补入第六段）。
 # 注意：DOMAIN-SUFFIX,segment.com / amplitude.com / mixpanel.com 等会同时屏蔽这些厂商的官网
 #   （其官网与统计服务共用同一域名），与 ConnersHua 列表的做法一致；如需访问其官网可临时放行。
 
@@ -339,3 +349,26 @@ DOMAIN,securemetrics.apple.com
 DOMAIN,books-analytics-events.apple.com
 DOMAIN,notes-analytics-events.apple.com
 DOMAIN,weather-analytics-events.apple.com
+
+# ---------- 六、京东 / 腾讯视频开屏与广告通道（v1.3 补入） ----------
+# 京东：广告 DSP / 开普勒联盟 / 京准通 / CPS / 广告素材与统计。全部用精确 DOMAIN，
+# 不用后缀，避免误伤 jd.com 下的购物等核心子域。dsp-x.jd.com 已在第三段，不重复。
+# 来源交叉：fmz200 blockAds、blackmatrix7 AdvertisingLite、AWAvenue、anti-AD，
+# 每条至少两个独立来源收录。
+DOMAIN,bdsp.x.jd.com
+DOMAIN,kepler.jd.com
+DOMAIN,keplerapi.jd.com
+DOMAIN,mapi.m.jd.com
+DOMAIN,img-x.jd.com
+DOMAIN,ad.3.cn
+DOMAIN,cps.360buy.com
+DOMAIN,ccc-x.jd.com
+DOMAIN,addata.jd.com
+DOMAIN,jzt.jd.com
+DOMAIN,skdisplay.jd.com
+DOMAIN,xlog.jd.com
+# 腾讯视频：开屏素材主机与广点通广告素材 CDN（gdt.qq.com / gdtimg.com / ugdtimg.com
+# 已在第三段以 DOMAIN-SUFFIX 覆盖）。splashqqlive.gtimg.com 仅 fmz200 收录，
+# 域名归属无歧义；pgdt.gtimg.cn 为 fmz200 / AWAvenue / anti-AD / chxm1023 四方收录。
+DOMAIN,splashqqlive.gtimg.com
+DOMAIN,pgdt.gtimg.cn
