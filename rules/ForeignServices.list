@@ -1,5 +1,6 @@
 # 国外兜底服务
-# 自研规则集 · v1.0（2026-12-05）
+# 自研规则集 · v1.1（2026-12-15 查漏补缺 24：补入 Notion 官方点名的
+#   notion-custom.com 与 PayPal 官方 CSP 点名的 braintree-api.com，99→101 条）
 # 用途：替代 aeiaou7 引用的 blackmatrix7 五条国外服务远程规则
 #   （rule/Loon/GitHub/GitHub.list，aeiaou7.conf 第 108 行；
 #    Notion 第 110 行；Dropbox 第 111 行；LinkedIn 第 112 行；
@@ -58,9 +59,14 @@
 # - Notion：官方帮助《Network control》（notion.com 及其子域）与 API
 #   文档（api.notion.com）为准；notion.new 实测跳到 app.notion.com/new，
 #   makenotion.com 跳到 www.notion.com，notion-status.com 为状态页。
-#   notionusercontent.com / notion-static.com 归属证据只有名称语义与
-#   第三方列表交叉（无官方点名出处、SOA 为通用 Cloudflare DNS），
-#   列为观察项：收录仅为显式记录，即便不收也会经 FINAL 走同一策略组。
+#   notionusercontent.com / notion-static.com 原列观察项；2026-12-15
+#   复查确认 Notion 官方放行清单点名 img.notionusercontent.com 与
+#   secure.notion-static.com，归属就此坐实。v1.1 新增 notion-custom.com：
+#   Notion 官方开发者文档（developers.notion.com/custom-blocks/guides/
+#   security，2026-12-08 更新）明言已部署的 Custom Block 以
+#   <definition-id>.notion-custom.com 为独立源提供服务、受管网络须放行
+#   该域名子域；Google DoH Status 0（顶点无 A、NS/SOA 正常，子域型
+#   服务属预期）。
 # - Dropbox：官方帮助《What official domains does Dropbox use?》
 #   （help.dropbox.com/security/official-domains，全文读完）为准，
 #   Verified domains 清单全数收录；learn / links / cfl / consent /
@@ -77,6 +83,10 @@
 #   api.paypal.com）与 JS SDK CSP 指引（*.paypal.com /
 #   *.paypalobjects.com / *.venmo.com）为准；paypal.me 实测跳到
 #   paypal.com/paypalme；getbraintree.com 的 SOA 为 ppdns.paypal.com；
+#   v1.1 新增 braintree-api.com：PayPal 官方开发者文档 CSP 指引
+#   （Braintree / Fastlane）点名 *.braintree-api.com 为 connect-src，
+#   此前清单只有 braintreegateway.com / braintreepayments.com；
+#   Google DoH Status 0（顶点无 A、NS/SOA 正常）。
 #   beibao.com / beibao.cn / devtools-paypal.com 的 SOA 为品牌保护注册商
 #   MarkMonitor（与 PayPal 官方域名同一注册商）；cardinalcommerce.com
 #   为 PayPal 结账 3D Secure 验证服务商（2021 年起属 Visa，实测跳到
@@ -128,6 +138,7 @@ DOMAIN-SUFFIX,notion-static.com
 DOMAIN-SUFFIX,makenotion.com
 DOMAIN-SUFFIX,notion.new
 DOMAIN-SUFFIX,notion-status.com
+DOMAIN-SUFFIX,notion-custom.com
 # ---------- 三、Dropbox ----------
 DOMAIN-SUFFIX,dropbox.com
 DOMAIN-SUFFIX,dropboxapi.com
@@ -179,6 +190,7 @@ DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,cardinalcommerce.com
 DOMAIN-SUFFIX,devtools-paypal.com
 DOMAIN-SUFFIX,getbraintree.com
+DOMAIN-SUFFIX,braintree-api.com
 # ---------- 六、其他常用国外服务（AliExpress / Amazon 购物） ----------
 DOMAIN-SUFFIX,aliexpress.com
 DOMAIN-SUFFIX,aliexpress.us
