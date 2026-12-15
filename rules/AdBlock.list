@@ -1,5 +1,5 @@
 # 去广告 / 隐私拦截
-# 自研规则集 · v1.3（2026-12-13）
+# 自研规则集 · v1.4（2026-12-15）
 # v1.1 查漏：Google DoH 重核全部 285 个域名，剔除 12 条 NXDOMAIN（trackingio.com、
 #   ad.xiaomi.com、a.market.xiaomi.com、ads.heytapmobi.com、ads.oppomobile.com、
 #   g-adnet.hiaiabc.com、m-adnet.hiaiabc.com、union.360.cn、atm.youku.com、
@@ -19,6 +19,10 @@
 #   配置走播放接口 vv.video.qq.com——同域名路径问题，域名层规则拦不了且不能误拦
 #   主接口，这部分仍靠去广告插件的 MITM 脚本；本段域名层拦截切断的是广告 DSP/
 #   联盟/素材/统计通道。
+# v1.4（2026-12-15，每周上游同步）：Anthropic 官方网络配置文档
+#   （code.claude.com/docs/en/network-config.md）点名的 Datadog 日志采集主机
+#   http-intake.logs.us5.datadoghq.com 此前未覆盖，Google DoH Status 0，
+#   按 Datadog 遥测归本文件的既定模式以精确 DOMAIN 补入。现 302 条。
 # 用途：替代 aeiaou7 引用的三条 REJECT 远程规则——blackmatrix7 广告拦截Lite、
 #   ConnersHua 隐私拦截（Tracking.list）、AWAvenue 秋风广告规则；
 #   在主配置的 [Remote Rule] 里引用时指定 policy=REJECT，置于规则最前（先于国内直连与分流规则）。
@@ -30,7 +34,7 @@
 #   adservice.google.com）用精确 DOMAIN，避免误伤主站。
 # - 与 blackmatrix7 AdvertisingLite 的区别：本文件只用域名规则，不用 DOMAIN-KEYWORD（关键词易误伤，
 #   如 "ad" 会命中 admin/download）与 IP-CIDR（IP 段不属于域名清单，另行处理）。
-# - 全部 301 个域名已做 Google DoH 验证（Status 0 保留）；厂商身份以公开的广告技术生态为准，
+# - 全部 302 个域名已做 Google DoH 验证（Status 0 保留）；厂商身份以公开的广告技术生态为准，
 #   并与三条第三方列表做过覆盖面核对（仅查漏，未整表复制）。
 # 有意排除（不在本文件内，原因见下）：
 # - 安全服务：safebrowsing.googleapis.com、safebrowsing.urlsec.qq.com、token.safebrowsing.apple
@@ -233,6 +237,7 @@ DOMAIN-SUFFIX,browser-intake-ddog-gov.com
 DOMAIN-SUFFIX,browser-intake-us2-ddog-gov.com
 DOMAIN-SUFFIX,datadoghq-browser-agent.com
 DOMAIN,rum-http-intake.logs.datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
 # 字节跳动 APM / 性能遥测（抖音 / TikTok 系应用内遥测；TikTok 域名面仍在 StreamingServices.list）。
 DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,bytegecko-i18n.com
