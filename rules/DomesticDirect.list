@@ -1,5 +1,10 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德）
-# 自研规则集 · v1.2（2026-12-05）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台）
+# 自研规则集 · v1.3（2026-12-18）
+# v1.3 查漏补缺 27：补入国内视频平台 12 条（爱奇艺 / 优酷土豆 / 芒果TV / AcFun / 斗鱼 / 虎牙）。
+#   此前第 3 课将优酷/爱奇艺记为「归流媒体类」，但 StreamingServices 走流媒体（代理）组、
+#   不适合国内站，实际一直未收、靠 GEOIP,CN 兜底；本次归入国内直连。逐个 Google DoH
+#   验证 Status 0，iqiyi/youku/huya 系 NS 为厂商自有域名服务器佐证归属。gitv.tv 为
+#   PCDN/共享分发面不收；AdBlock 的 ad.iqiyi.com 精确 REJECT 排在本文件之前不受影响。现 135 条。
 # v1.1 查漏：Google DoH 重核全部 87 个域名，剔除 2 条失效域名（baiduimg.com NXDOMAIN；
 #   alipaycdn.com 三家解析器均 SERVFAIL，权威 DNS 已坏，待恢复解析后可重新收录）；
 #   baiduimg.com 的实际图片域名 bdimg.com 本已在清单内，无覆盖损失。现 85 条。
@@ -19,7 +24,7 @@
 #   mail.qq.com、music.qq.com、weread.qq.com 等全部微信/QQ 子域，不再单列。
 # - 微信/QQ 的 USER-AGENT 兜底（MicroMessenger 等）暂不收入：USER-AGENT 属 HTTP 规则，需 MITM 才生效，
 #   待 ChinaMax 替代方案确定后再议。
-# - 有意排除：优酷 / 爱奇艺（归流媒体类，后续单独立文件）、AliExpress（跨境电商，归国外兜底）、
+# - 有意排除：AliExpress（跨境电商，归国外兜底）、
 #   sina.com（新浪国际门户，非国内微博体系）。
 
 # ---------- 一、微信 ----------
@@ -178,3 +183,17 @@ DOMAIN-SUFFIX,unionpay.com
 DOMAIN-SUFFIX,95516.com
 DOMAIN-SUFFIX,gaode.com
 # 注：gaode.com 是高德另一域名，与第五段的 amap.com / autonavi.com 同属高德体系。
+
+# ---------- 十七、国内视频平台（爱奇艺 / 优酷土豆 / 芒果TV / AcFun / 斗鱼 / 虎牙） ----------
+DOMAIN-SUFFIX,iqiyi.com
+DOMAIN-SUFFIX,iqiyipic.com
+DOMAIN-SUFFIX,qiyi.com
+DOMAIN-SUFFIX,youku.com
+DOMAIN-SUFFIX,ykimg.com
+DOMAIN-SUFFIX,tudou.com
+DOMAIN-SUFFIX,mgtv.com
+DOMAIN-SUFFIX,hunantv.com
+DOMAIN-SUFFIX,acfun.cn
+DOMAIN-SUFFIX,douyu.com
+DOMAIN-SUFFIX,huya.com
+DOMAIN-SUFFIX,msstatic.com
