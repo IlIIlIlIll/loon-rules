@@ -1,5 +1,11 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台）
-# 自研规则集 · v1.3（2026-12-18）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行）
+# 自研规则集 · v1.4（2026-12-19）
+# v1.4 查漏补缺 28：补入国内生活/出行 10 条（饿了么 ele.me、携程 ctrip.com/c-ctrip.com、
+#   去哪儿 qunar.com/qunarzz.com、途牛 tuniu.com、同程 ly.com、马蜂窝 mafengwo.cn/.net、
+#   飞猪旧域 alitrip.com）。逐个 Google DoH Status 0 且有 A 记录；ctrip/qunar 系 NS 为厂商
+#   自有域名服务器、ele.me NS 为 alibabadns、alitrip.com NS 为 taobao.com、mafengwo.net
+#   回源 mafengwo.cn 佐证归属。trip.com 为携程国际品牌，按 AliExpress 既定原则不收；
+#   mafengwo.com 仅别名跳转未收。现 145 条。
 # v1.3 查漏补缺 27：补入国内视频平台 12 条（爱奇艺 / 优酷土豆 / 芒果TV / AcFun / 斗鱼 / 虎牙）。
 #   此前第 3 课将优酷/爱奇艺记为「归流媒体类」，但 StreamingServices 走流媒体（代理）组、
 #   不适合国内站，实际一直未收、靠 GEOIP,CN 兜底；本次归入国内直连。逐个 Google DoH
@@ -197,3 +203,15 @@ DOMAIN-SUFFIX,acfun.cn
 DOMAIN-SUFFIX,douyu.com
 DOMAIN-SUFFIX,huya.com
 DOMAIN-SUFFIX,msstatic.com
+
+# ---------- 十八、国内生活 / 出行（饿了么 / 携程 / 去哪儿 / 途牛 / 同程 / 马蜂窝 / 飞猪旧域） ----------
+DOMAIN-SUFFIX,ele.me
+DOMAIN-SUFFIX,ctrip.com
+DOMAIN-SUFFIX,c-ctrip.com
+DOMAIN-SUFFIX,qunar.com
+DOMAIN-SUFFIX,qunarzz.com
+DOMAIN-SUFFIX,tuniu.com
+DOMAIN-SUFFIX,ly.com
+DOMAIN-SUFFIX,mafengwo.cn
+DOMAIN-SUFFIX,mafengwo.net
+DOMAIN-SUFFIX,alitrip.com
