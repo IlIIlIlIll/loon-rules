@@ -1,5 +1,13 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行）
-# 自研规则集 · v1.4（2026-12-19）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商）
+# 自研规则集 · v1.5（2026-12-20）
+# v1.5 查漏补缺 29：补入国内房产/快递/运营商/本地出行 17 条（58同城 58.com、安居客
+#   anjuke.com/ajkimg.com、链家 lianjia.com、贝壳 ke.com/ljcdn.com、自如 ziroom.com、
+#   顺丰 sf-express.com、中通 zto.com、圆通 yto.net.cn、申通 sto.cn、韵达 yundaex.com、
+#   移动 10086.cn、联通 10010.com、电信 189.cn、哈啰 hellobike.com、货拉拉 huolala.cn）。
+#   逐个 Google DoH Status 0（sf-express/yto 顶点无 A、www 子域有 A，属子域型服务）；
+#   贝壳隐私政策明文点名 ke.com/lianjia.com 且文件托管于 ljcdn.com，上海政府英文站快递
+#   名单点名五家快递官网，芜湖政府站电信名单点名三大运营商网上营业厅。AdBlock 的
+#   track/tracklog.58.com 精确 REJECT 排在本文件之前，不受新后缀影响。现 162 条。
 # v1.4 查漏补缺 28：补入国内生活/出行 10 条（饿了么 ele.me、携程 ctrip.com/c-ctrip.com、
 #   去哪儿 qunar.com/qunarzz.com、途牛 tuniu.com、同程 ly.com、马蜂窝 mafengwo.cn/.net、
 #   飞猪旧域 alitrip.com）。逐个 Google DoH Status 0 且有 A 记录；ctrip/qunar 系 NS 为厂商
@@ -215,3 +223,22 @@ DOMAIN-SUFFIX,ly.com
 DOMAIN-SUFFIX,mafengwo.cn
 DOMAIN-SUFFIX,mafengwo.net
 DOMAIN-SUFFIX,alitrip.com
+
+# ---------- 十九、国内房产 / 快递 / 运营商 / 本地出行 ----------
+DOMAIN-SUFFIX,58.com
+DOMAIN-SUFFIX,anjuke.com
+DOMAIN-SUFFIX,ajkimg.com
+DOMAIN-SUFFIX,lianjia.com
+DOMAIN-SUFFIX,ke.com
+DOMAIN-SUFFIX,ljcdn.com
+DOMAIN-SUFFIX,ziroom.com
+DOMAIN-SUFFIX,sf-express.com
+DOMAIN-SUFFIX,zto.com
+DOMAIN-SUFFIX,yto.net.cn
+DOMAIN-SUFFIX,sto.cn
+DOMAIN-SUFFIX,yundaex.com
+DOMAIN-SUFFIX,10086.cn
+DOMAIN-SUFFIX,10010.com
+DOMAIN-SUFFIX,189.cn
+DOMAIN-SUFFIX,hellobike.com
+DOMAIN-SUFFIX,huolala.cn
