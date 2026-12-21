@@ -1,5 +1,15 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商）
-# 自研规则集 · v1.5（2026-12-20）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务）
+# 自研规则集 · v1.6（2026-12-21）
+# v1.6 查漏补缺 30：补入国内银行/金融 17 条 + 新闻门户/政务 7 条（工行 icbc.com.cn、
+#   建行 ccb.com、农行 abchina.com、中行 boc.cn、交行 bankcomm.com、邮储 psbc.com/psbc.cn、
+#   招行 cmbchina.com、中信 ecitic.com/citicbank.com、浦发 spdb.com.cn、民生 cmbc.com.cn、
+#   光大 cebbank.com、兴业 cib.com.cn、华夏 hxb.com.cn、平安 pingan.com/pingan.cn；
+#   人民网 people.com.cn、新华网 xinhuanet.com/news.cn、央视网 cctv.com/cntv.cn、
+#   中新网 chinanews.com.cn、政务 gov.cn）。逐个 Google DoH Status 0（部分顶点无 A、
+#   www 子域有 A）；巨潮资讯基金公告点名各行官网，邮储 2026-10-21 公告启用新官网
+#   psbc.cn 且 psbc.com 不变，网信办互联网新闻许可名单点名人民网/新华网/央视网域名。
+#   gov.cn 为 .cn 下政务二级域、仅中国政务机构注册，整段直连。AdBlock 的 ad.cctv.com
+#   精确 REJECT 排在本文件之前，不受新 cctv.com 后缀影响。现 186 条。
 # v1.5 查漏补缺 29：补入国内房产/快递/运营商/本地出行 17 条（58同城 58.com、安居客
 #   anjuke.com/ajkimg.com、链家 lianjia.com、贝壳 ke.com/ljcdn.com、自如 ziroom.com、
 #   顺丰 sf-express.com、中通 zto.com、圆通 yto.net.cn、申通 sto.cn、韵达 yundaex.com、
@@ -242,3 +252,31 @@ DOMAIN-SUFFIX,10010.com
 DOMAIN-SUFFIX,189.cn
 DOMAIN-SUFFIX,hellobike.com
 DOMAIN-SUFFIX,huolala.cn
+
+# ---------- 二十、国内银行 / 金融 ----------
+DOMAIN-SUFFIX,icbc.com.cn
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,abchina.com
+DOMAIN-SUFFIX,boc.cn
+DOMAIN-SUFFIX,bankcomm.com
+DOMAIN-SUFFIX,psbc.com
+DOMAIN-SUFFIX,psbc.cn
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,ecitic.com
+DOMAIN-SUFFIX,citicbank.com
+DOMAIN-SUFFIX,spdb.com.cn
+DOMAIN-SUFFIX,cmbc.com.cn
+DOMAIN-SUFFIX,cebbank.com
+DOMAIN-SUFFIX,cib.com.cn
+DOMAIN-SUFFIX,hxb.com.cn
+DOMAIN-SUFFIX,pingan.com
+DOMAIN-SUFFIX,pingan.cn
+
+# ---------- 二十一、新闻门户 / 政务 ----------
+DOMAIN-SUFFIX,people.com.cn
+DOMAIN-SUFFIX,xinhuanet.com
+DOMAIN-SUFFIX,news.cn
+DOMAIN-SUFFIX,cctv.com
+DOMAIN-SUFFIX,cntv.cn
+DOMAIN-SUFFIX,chinanews.com.cn
+DOMAIN-SUFFIX,gov.cn
