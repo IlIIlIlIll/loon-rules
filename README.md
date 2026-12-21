@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/IlIIlIlIll/loon-rules/main/rules/<文件名>, 
 | 文件 | 用途 | 状态 |
 | --- | --- | --- |
 | rules/Speedtest.list | 测速网站（speedtest.net / fast.com / Cloudflare 测速等） | 种子版 |
-| rules/DomesticDirect.list | 国内直连：微信 / 腾讯 / 微博 / 百度 / 阿里巴巴 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商（162 条 DOMAIN-SUFFIX） | v1.5 |
+| rules/DomesticDirect.list | 国内直连：微信 / 腾讯 / 微博 / 百度 / 阿里巴巴 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务（186 条 DOMAIN-SUFFIX） | v1.6 |
 | rules/AdBlock.list | 去广告 / 隐私拦截：国际广告平台、统计归因、国内广告平台与埋点、Apple 遥测、京东/腾讯视频开屏与广告通道（302 条，DOMAIN-SUFFIX 179 + DOMAIN 123） | v1.4 |
 | rules/AIServices.list | AI 服务：OpenAI / ChatGPT、Claude、Google Gemini / AI Studio、Microsoft Copilot / GitHub Copilot、xAI / Grok（80 条，DOMAIN-SUFFIX 50 + DOMAIN 30） | v1.2 |
 | rules/GoogleServices.list | 谷歌服务：搜索、Gmail、Drive / Docs、Meet、地图、Play / Android、开发者与云（109 条，DOMAIN-SUFFIX 108 + DOMAIN 1） | v1.2 |
