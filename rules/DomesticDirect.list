@@ -1,5 +1,12 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务）
-# 自研规则集 · v1.6（2026-12-21）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台）
+# 自研规则集 · v1.7（2026-12-22）
+# v1.7 查漏补缺 31：补入国内汽车平台 10 条（汽车之家 autohome.com.cn/autoimg.cn、
+#   二手车之家 che168.com、懂车帝 dongchedi.com/dcdapp.com、易车 yiche.com/bitauto.com、
+#   瓜子 guazi.com、太平洋汽车 pcauto.com.cn、爱卡 xcar.com.cn）。逐个 Google DoH
+#   Status 0 且有 A 记录；autoimg.cn 与 autohome.com.cn 同 IP 同 NS（汽车之家图片域），
+#   dongchedi/dcdapp 同 NS 且 www 回源字节 bytedns，pcauto NS 为 pc.com.cn 自有域名服务器，
+#   瓜子官网明文点名 www.guazi.com。dcar.net 为懂车帝泰国国际版，按国际品牌既定原则不收。
+#   现 196 条。
 # v1.6 查漏补缺 30：补入国内银行/金融 17 条 + 新闻门户/政务 7 条（工行 icbc.com.cn、
 #   建行 ccb.com、农行 abchina.com、中行 boc.cn、交行 bankcomm.com、邮储 psbc.com/psbc.cn、
 #   招行 cmbchina.com、中信 ecitic.com/citicbank.com、浦发 spdb.com.cn、民生 cmbc.com.cn、
@@ -280,3 +287,15 @@ DOMAIN-SUFFIX,cctv.com
 DOMAIN-SUFFIX,cntv.cn
 DOMAIN-SUFFIX,chinanews.com.cn
 DOMAIN-SUFFIX,gov.cn
+
+# ---------- 二十二、国内汽车平台（汽车之家 / 懂车帝 / 易车 / 瓜子 / 太平洋汽车 / 爱卡） ----------
+DOMAIN-SUFFIX,autohome.com.cn
+DOMAIN-SUFFIX,autoimg.cn
+DOMAIN-SUFFIX,che168.com
+DOMAIN-SUFFIX,dongchedi.com
+DOMAIN-SUFFIX,dcdapp.com
+DOMAIN-SUFFIX,yiche.com
+DOMAIN-SUFFIX,bitauto.com
+DOMAIN-SUFFIX,guazi.com
+DOMAIN-SUFFIX,pcauto.com.cn
+DOMAIN-SUFFIX,xcar.com.cn
