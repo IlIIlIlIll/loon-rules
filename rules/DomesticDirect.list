@@ -1,5 +1,12 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台）
-# 自研规则集 · v1.7（2026-12-22）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育）
+# 自研规则集 · v1.8（2026-12-23）
+# v1.8 查漏补缺 32：补入国内招聘 7 条 + 国内教育 12 条（BOSS直聘 zhipin.com/bosszhipin.com、
+#   智联 zhaopin.com、前程无忧 51job.com、猎聘 liepin.com、拉勾 lagou.com、脉脉 maimai.cn；
+#   新东方 xdf.cn/koolearn.com、高途 gaotu.cn、猿辅导 yuanfudao.com、作业帮 zuoyebang.com、
+#   学而思 xueersi.com、好未来 tal.com、有道 youdao.com、学信网 chsi.com.cn、
+#   中国大学MOOC icourse163.org、中公 offcn.com、华图 huatu.com）。逐个 Google DoH
+#   Status 0（tal.com 顶点无 A、www 有 A）；bosszhipin 与 zhipin 同 NS，51job NS 为自有
+#   域名服务器，youdao/icourse163 NS 为网易系。gaotu.com SERVFAIL 不收。现 215 条。
 # v1.7 查漏补缺 31：补入国内汽车平台 10 条（汽车之家 autohome.com.cn/autoimg.cn、
 #   二手车之家 che168.com、懂车帝 dongchedi.com/dcdapp.com、易车 yiche.com/bitauto.com、
 #   瓜子 guazi.com、太平洋汽车 pcauto.com.cn、爱卡 xcar.com.cn）。逐个 Google DoH
@@ -299,3 +306,26 @@ DOMAIN-SUFFIX,bitauto.com
 DOMAIN-SUFFIX,guazi.com
 DOMAIN-SUFFIX,pcauto.com.cn
 DOMAIN-SUFFIX,xcar.com.cn
+
+# ---------- 二十三、国内招聘（BOSS直聘 / 智联 / 前程无忧 / 猎聘 / 拉勾 / 脉脉） ----------
+DOMAIN-SUFFIX,zhipin.com
+DOMAIN-SUFFIX,bosszhipin.com
+DOMAIN-SUFFIX,zhaopin.com
+DOMAIN-SUFFIX,51job.com
+DOMAIN-SUFFIX,liepin.com
+DOMAIN-SUFFIX,lagou.com
+DOMAIN-SUFFIX,maimai.cn
+
+# ---------- 二十四、国内教育（新东方 / 高途 / 猿辅导 / 作业帮 / 学而思好未来 / 有道 / 学信网 / MOOC / 中公华图） ----------
+DOMAIN-SUFFIX,xdf.cn
+DOMAIN-SUFFIX,koolearn.com
+DOMAIN-SUFFIX,gaotu.cn
+DOMAIN-SUFFIX,yuanfudao.com
+DOMAIN-SUFFIX,zuoyebang.com
+DOMAIN-SUFFIX,xueersi.com
+DOMAIN-SUFFIX,tal.com
+DOMAIN-SUFFIX,youdao.com
+DOMAIN-SUFFIX,chsi.com.cn
+DOMAIN-SUFFIX,icourse163.org
+DOMAIN-SUFFIX,offcn.com
+DOMAIN-SUFFIX,huatu.com
