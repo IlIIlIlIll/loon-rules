@@ -1,5 +1,14 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育）
-# 自研规则集 · v1.8（2026-12-23）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经）
+# 自研规则集 · v1.9（2026-12-24）
+# v1.9 查漏补缺 33：补入国内工具/健康 8 条 + 国内社区/财经 13 条（WPS wps.cn、
+#   金山 kingsoft.com、360 360.cn、搜狗 sogou.com、科大讯飞 iflytek.com、
+#   Keep gotokeep.com/keep.com、丁香园 dxy.cn；豆瓣 douban.com/doubanio.com、
+#   CSDN csdn.net、博客园 cnblogs.com、简书 jianshu.com、东方财富 eastmoney.com/
+#   dfcfw.com、同花顺 10jqka.com.cn、雪球 xueqiu.com、巨潮 cninfo.com.cn、
+#   上交所 sse.com.cn、深交所 szse.cn、财联社 cls.cn）。逐个 Google DoH Status 0
+#   （doubanio/cninfo 顶点无 A、NS 正常）；eastmoney/dfcfw 同 IP、gotokeep/keep
+#   同 IP 佐证归属。AdBlock 的 commercial.shouji.360.cn、ad.iot.360.cn、
+#   union.sogou.com 精确 REJECT 排在本文件之前，不受新后缀影响。现 236 条。
 # v1.8 查漏补缺 32：补入国内招聘 7 条 + 国内教育 12 条（BOSS直聘 zhipin.com/bosszhipin.com、
 #   智联 zhaopin.com、前程无忧 51job.com、猎聘 liepin.com、拉勾 lagou.com、脉脉 maimai.cn；
 #   新东方 xdf.cn/koolearn.com、高途 gaotu.cn、猿辅导 yuanfudao.com、作业帮 zuoyebang.com、
@@ -329,3 +338,28 @@ DOMAIN-SUFFIX,chsi.com.cn
 DOMAIN-SUFFIX,icourse163.org
 DOMAIN-SUFFIX,offcn.com
 DOMAIN-SUFFIX,huatu.com
+
+# ---------- 二十五、国内工具 / 健康（WPS金山 / 360 / 搜狗 / 科大讯飞 / Keep / 丁香园） ----------
+DOMAIN-SUFFIX,wps.cn
+DOMAIN-SUFFIX,kingsoft.com
+DOMAIN-SUFFIX,360.cn
+DOMAIN-SUFFIX,sogou.com
+DOMAIN-SUFFIX,iflytek.com
+DOMAIN-SUFFIX,gotokeep.com
+DOMAIN-SUFFIX,keep.com
+DOMAIN-SUFFIX,dxy.cn
+
+# ---------- 二十六、国内社区 / 财经（豆瓣 / CSDN / 博客园 / 简书 / 东方财富 / 同花顺 / 雪球 / 巨潮 / 交易所 / 财联社） ----------
+DOMAIN-SUFFIX,douban.com
+DOMAIN-SUFFIX,doubanio.com
+DOMAIN-SUFFIX,csdn.net
+DOMAIN-SUFFIX,cnblogs.com
+DOMAIN-SUFFIX,jianshu.com
+DOMAIN-SUFFIX,eastmoney.com
+DOMAIN-SUFFIX,dfcfw.com
+DOMAIN-SUFFIX,10jqka.com.cn
+DOMAIN-SUFFIX,xueqiu.com
+DOMAIN-SUFFIX,cninfo.com.cn
+DOMAIN-SUFFIX,sse.com.cn
+DOMAIN-SUFFIX,szse.cn
+DOMAIN-SUFFIX,cls.cn
