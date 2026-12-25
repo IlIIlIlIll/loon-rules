@@ -1,5 +1,17 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经）
-# 自研规则集 · v1.9（2026-12-24）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏）
+# 自研规则集 · v2.0（2026-12-25）
+# v2.0 查漏补缺 34：补入国内阅读 9 条 + 国内音乐/音频 6 条 + 国内游戏 11 条
+#   （起点 qidian.com、阅文 yuewen.com、起点女生 qdmm.com、晋江 jjwxc.net、
+#   番茄 fanqienovel.com、七猫 qimao.com、掌阅 zhangyue.com、红袖 hongxiu.com、
+#   潇湘 xxsy.net；酷狗 kugou.com、酷我 kuwo.cn、咪咕 migu.cn、喜马拉雅
+#   ximalaya.com、荔枝 lizhi.fm、蜻蜓 qingting.fm；米哈游 mihoyo.com、原神
+#   yuanshen.com、4399 4399.com、7k7k 7k7k.com、完美世界 wanmei.com、盛趣
+#   sdo.com、巨人 ztgame.com、三七 37.com、游族 youzu.com、TapTap taptap.cn、
+#   机核 gcores.com）。逐个 Google DoH Status 0 且有 A 记录；qidian/yuewen/qdmm/
+#   hongxiu/xxsy 同回源腾讯云佐证阅文系归属，fanqienovel 回源 bytedns 佐证字节系。
+#   排除：lanren.com、ireader.com 归属证据不足，taptap.com、pwrd.com 为国际面。
+#   AdBlock 的 ad.ximalaya.com、ads.service.kugou.com、mobilead.kuwo.cn 精确
+#   REJECT 排在本文件之前，不受新后缀影响。现 262 条。
 # v1.9 查漏补缺 33：补入国内工具/健康 8 条 + 国内社区/财经 13 条（WPS wps.cn、
 #   金山 kingsoft.com、360 360.cn、搜狗 sogou.com、科大讯飞 iflytek.com、
 #   Keep gotokeep.com/keep.com、丁香园 dxy.cn；豆瓣 douban.com/doubanio.com、
@@ -363,3 +375,35 @@ DOMAIN-SUFFIX,cninfo.com.cn
 DOMAIN-SUFFIX,sse.com.cn
 DOMAIN-SUFFIX,szse.cn
 DOMAIN-SUFFIX,cls.cn
+
+# ---------- 二十七、国内阅读（起点阅文 / 晋江 / 番茄 / 七猫 / 掌阅） ----------
+DOMAIN-SUFFIX,qidian.com
+DOMAIN-SUFFIX,yuewen.com
+DOMAIN-SUFFIX,qdmm.com
+DOMAIN-SUFFIX,jjwxc.net
+DOMAIN-SUFFIX,fanqienovel.com
+DOMAIN-SUFFIX,qimao.com
+DOMAIN-SUFFIX,zhangyue.com
+DOMAIN-SUFFIX,hongxiu.com
+DOMAIN-SUFFIX,xxsy.net
+
+# ---------- 二十八、国内音乐 / 音频（酷狗 / 酷我 / 咪咕 / 喜马拉雅 / 荔枝 / 蜻蜓） ----------
+DOMAIN-SUFFIX,kugou.com
+DOMAIN-SUFFIX,kuwo.cn
+DOMAIN-SUFFIX,migu.cn
+DOMAIN-SUFFIX,ximalaya.com
+DOMAIN-SUFFIX,lizhi.fm
+DOMAIN-SUFFIX,qingting.fm
+
+# ---------- 二十九、国内游戏（米哈游 / 4399 / 完美世界 / 盛趣 / 巨人 / 三七 / 游族 / TapTap / 机核） ----------
+DOMAIN-SUFFIX,mihoyo.com
+DOMAIN-SUFFIX,yuanshen.com
+DOMAIN-SUFFIX,4399.com
+DOMAIN-SUFFIX,7k7k.com
+DOMAIN-SUFFIX,wanmei.com
+DOMAIN-SUFFIX,sdo.com
+DOMAIN-SUFFIX,ztgame.com
+DOMAIN-SUFFIX,37.com
+DOMAIN-SUFFIX,youzu.com
+DOMAIN-SUFFIX,taptap.cn
+DOMAIN-SUFFIX,gcores.com
