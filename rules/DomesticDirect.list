@@ -1,5 +1,15 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏）
-# 自研规则集 · v2.0（2026-12-25）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车）
+# 自研规则集 · v2.1（2026-12-26）
+# v2.1 查漏补缺 35：补入国内购物/二手/生鲜本地 12 条 + 国内医疗/出行租车 8 条
+#   （唯品会 vip.com/vipstatic.com、苏宁 suning.com、国美 gome.com.cn、当当
+#   dangdang.com、闲鱼 goofish.com、转转 zhuanzhuan.com、爱回收 aihuishou.com、
+#   盒马 freshhema.com、叮咚买菜 100.me、朴朴 pupumall.com、闪送 ishansong.com；
+#   好大夫 haodf.com、微医挂号 guahao.com、艺龙 elong.com、神州租车 zuche.com、
+#   一嗨 1hai.cn、T3出行 t3go.cn、曹操 caocao.com.cn、嘀嗒 didapinche.com）。
+#   逐个 Google DoH Status 0（freshhema/haodf/1hai 顶点无 A、www 有 A）；
+#   www.freshhema.com 回源阿里 wagbridge、vip/vipstatic 同 IP、caocao.com.cn
+#   与 caocaokeji.cn 同 IP 佐证归属。排除：dingdongmaicai.com（非官方站、
+#   回源 AWS）、weiyi.com SERVFAIL、vipshop.com/suning.cn 仅别名跳转未收。现 282 条。
 # v2.0 查漏补缺 34：补入国内阅读 9 条 + 国内音乐/音频 6 条 + 国内游戏 11 条
 #   （起点 qidian.com、阅文 yuewen.com、起点女生 qdmm.com、晋江 jjwxc.net、
 #   番茄 fanqienovel.com、七猫 qimao.com、掌阅 zhangyue.com、红袖 hongxiu.com、
@@ -407,3 +417,27 @@ DOMAIN-SUFFIX,37.com
 DOMAIN-SUFFIX,youzu.com
 DOMAIN-SUFFIX,taptap.cn
 DOMAIN-SUFFIX,gcores.com
+
+# ---------- 三十、国内购物 / 二手 / 生鲜本地（唯品会 / 苏宁 / 国美 / 当当 / 闲鱼转转 / 盒马叮咚朴朴 / 闪送） ----------
+DOMAIN-SUFFIX,vip.com
+DOMAIN-SUFFIX,vipstatic.com
+DOMAIN-SUFFIX,suning.com
+DOMAIN-SUFFIX,gome.com.cn
+DOMAIN-SUFFIX,dangdang.com
+DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,zhuanzhuan.com
+DOMAIN-SUFFIX,aihuishou.com
+DOMAIN-SUFFIX,freshhema.com
+DOMAIN-SUFFIX,100.me
+DOMAIN-SUFFIX,pupumall.com
+DOMAIN-SUFFIX,ishansong.com
+
+# ---------- 三十一、国内医疗 / 出行租车（好大夫 / 微医挂号 / 艺龙 / 神州一嗨 / T3曹操嘀嗒） ----------
+DOMAIN-SUFFIX,haodf.com
+DOMAIN-SUFFIX,guahao.com
+DOMAIN-SUFFIX,elong.com
+DOMAIN-SUFFIX,zuche.com
+DOMAIN-SUFFIX,1hai.cn
+DOMAIN-SUFFIX,t3go.cn
+DOMAIN-SUFFIX,caocao.com.cn
+DOMAIN-SUFFIX,didapinche.com
