@@ -1,5 +1,17 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车）
-# 自研规则集 · v2.1（2026-12-26）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作）
+# 自研规则集 · v2.2（2026-12-27）
+# v2.2 查漏补缺 36：补入国内品牌官网 10 条 + 国内云服务 7 条 + 国内开发者/协作 7 条
+#   （华为 huawei.com/vmall.com、小米 mi.com、OPPO oppo.com、vivo vivo.com.cn、
+#   荣耀 honor.com、联想 lenovo.com.cn、海尔 haier.com、美的 midea.com、格力
+#   gree.com；华为云 huaweicloud.com、火山引擎 volcengine.com、金山云 ksyun.com、
+#   UCloud ucloud.cn、七牛云 qiniu.com、又拍云 upyun.com、天翼云 ctyun.cn；
+#   Gitee gitee.com、开源中国 oschina.net、掘金 juejin.cn、思否 segmentfault.com、
+#   语雀 yuque.com、飞书 feishu.cn、石墨 shimo.im）。逐个 Google DoH Status 0
+#   且有 A 记录；huawei.com NS 为华为自有域名服务器、mi.com 回源 xiaomi.com、
+#   midea.com NS 为 midea.com.cn、yuque.com NS 为 alipay.com、ctyun.cn 回源
+#   自有 WAF 域名佐证归属。排除国际面：xiaomi.com、vivo.com、hihonor.com。
+#   AdBlock 的 ad.mi.com、ads.huawei.com 后缀与 vivo.com.cn 下精确 REJECT
+#   排在本文件之前，不受新后缀影响。现 306 条。
 # v2.1 查漏补缺 35：补入国内购物/二手/生鲜本地 12 条 + 国内医疗/出行租车 8 条
 #   （唯品会 vip.com/vipstatic.com、苏宁 suning.com、国美 gome.com.cn、当当
 #   dangdang.com、闲鱼 goofish.com、转转 zhuanzhuan.com、爱回收 aihuishou.com、
@@ -441,3 +453,33 @@ DOMAIN-SUFFIX,1hai.cn
 DOMAIN-SUFFIX,t3go.cn
 DOMAIN-SUFFIX,caocao.com.cn
 DOMAIN-SUFFIX,didapinche.com
+
+# ---------- 三十二、国内品牌官网（华为 / 小米 / OPPO / vivo / 荣耀 / 联想 / 海尔美的格力） ----------
+DOMAIN-SUFFIX,huawei.com
+DOMAIN-SUFFIX,vmall.com
+DOMAIN-SUFFIX,mi.com
+DOMAIN-SUFFIX,oppo.com
+DOMAIN-SUFFIX,vivo.com.cn
+DOMAIN-SUFFIX,honor.com
+DOMAIN-SUFFIX,lenovo.com.cn
+DOMAIN-SUFFIX,haier.com
+DOMAIN-SUFFIX,midea.com
+DOMAIN-SUFFIX,gree.com
+
+# ---------- 三十三、国内云服务（华为云 / 火山引擎 / 金山云 / UCloud / 七牛又拍 / 天翼云） ----------
+DOMAIN-SUFFIX,huaweicloud.com
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,ksyun.com
+DOMAIN-SUFFIX,ucloud.cn
+DOMAIN-SUFFIX,qiniu.com
+DOMAIN-SUFFIX,upyun.com
+DOMAIN-SUFFIX,ctyun.cn
+
+# ---------- 三十四、国内开发者 / 协作（Gitee / 开源中国 / 掘金思否 / 语雀飞书石墨） ----------
+DOMAIN-SUFFIX,gitee.com
+DOMAIN-SUFFIX,oschina.net
+DOMAIN-SUFFIX,juejin.cn
+DOMAIN-SUFFIX,segmentfault.com
+DOMAIN-SUFFIX,yuque.com
+DOMAIN-SUFFIX,feishu.cn
+DOMAIN-SUFFIX,shimo.im
