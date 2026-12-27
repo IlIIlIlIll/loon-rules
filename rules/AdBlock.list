@@ -1,5 +1,5 @@
 # 去广告 / 隐私拦截
-# 自研规则集 · v1.4（2026-12-15）
+# 自研规则集 · v1.5（2026-12-27）
 # v1.1 查漏：Google DoH 重核全部 285 个域名，剔除 12 条 NXDOMAIN（trackingio.com、
 #   ad.xiaomi.com、a.market.xiaomi.com、ads.heytapmobi.com、ads.oppomobile.com、
 #   g-adnet.hiaiabc.com、m-adnet.hiaiabc.com、union.360.cn、atm.youku.com、
@@ -377,3 +377,117 @@ DOMAIN,xlog.jd.com
 # 域名归属无歧义；pgdt.gtimg.cn 为 fmz200 / AWAvenue / anti-AD / chxm1023 四方收录。
 DOMAIN,splashqqlive.gtimg.com
 DOMAIN,pgdt.gtimg.cn
+
+# v1.5 段（2026-12-27）：EasyInternet 完整配置「应用净化」组差集筛选补入 108 条。
+# 原表 991 条中 572 条已被自研规则覆盖；余 419 条经语义筛选（排除 Adobe 激活/授权、
+# 内容 CDN、下载更新、推送通道、核心功能、语义不明整站等 233 条）与 Google DoH
+# 验证（剔除 NXDOMAIN/SERVFAIL/NODATA 78 条）后收录 108 条。精确子域用 DOMAIN，
+# 厂商整域（doubleclick.com、alipaylog.com、tellapart.com、service.urchin.com）用 DOMAIN-SUFFIX。
+DOMAIN,iadmatvideo.nosdn.127.net
+DOMAIN,cvda.17173.com
+DOMAIN,log1.17173.com
+DOMAIN,vda.17173.com
+DOMAIN,stat.360safe.com
+DOMAIN,imp.xgo.com.cn
+DOMAIN,stat.xgo.com.cn
+DOMAIN-SUFFIX,alipaylog.com
+DOMAIN,ad.duapps.com
+DOMAIN,adx.xiaodutv.com
+DOMAIN,click.qianqian.com
+DOMAIN,log.nuomi.com
+DOMAIN,ut2.shuqistat.com
+DOMAIN,click1n.soufun.com
+DOMAIN,clickm.fang.com
+DOMAIN,clickn.fang.com
+DOMAIN,countpvn.light.fang.com
+DOMAIN,countubn.light.soufun.com
+DOMAIN,mshow.fang.com
+DOMAIN,tongji.home.soufun.com
+DOMAIN,ads.gmodules.com
+DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,service.urchin.com
+DOMAIN,t-flow.flyme.cn
+DOMAIN,tongji-res1.meizu.com
+DOMAIN,tongji.meizu.com
+DOMAIN,umid.orion.meizu.com
+DOMAIN,adui.tg.meitu.com
+DOMAIN,dc.meitustat.com
+DOMAIN,gg.meitu.com
+DOMAIN,mdc.meitustat.com
+DOMAIN,rabbit.meitustat.com
+DOMAIN,rabbit.tg.meitu.com
+DOMAIN,tuiguang.meitu.com
+DOMAIN,stat.pandora.xiaomi.com
+DOMAIN,ad.api.moji.com
+DOMAIN,stat.moji.com
+DOMAIN-SUFFIX,tellapart.com
+DOMAIN,huichuan.sm.cn
+DOMAIN,track.uc.cn
+DOMAIN,adm.zookingsoft.com
+DOMAIN,logic.cpm.cm.kankan.com
+DOMAIN,analytics.query.yahoo.com
+DOMAIN,analytics.yahoo.com
+DOMAIN,ard.yahoo.co.jp
+DOMAIN,beap-bc.yahoo.com
+DOMAIN,js-apac-ss.ysm.yahoo.com
+DOMAIN,partnerads.ysm.yahoo.com
+DOMAIN,shrek.6.cn
+DOMAIN,simba.6.cn
+DOMAIN,union.6.cn
+DOMAIN,xs.houyi.baofeng.net
+DOMAIN,dotcounter.douyutv.com
+DOMAIN,api.newad.ifeng.com
+DOMAIN,iis3g.deliver.ifeng.com
+DOMAIN,mfp.deliver.ifeng.com
+DOMAIN,stadig.ifeng.com
+DOMAIN,adm.funshion.com
+DOMAIN,pub.funshion.com
+DOMAIN,pv.funshion.com
+DOMAIN,stat.funshion.com
+DOMAIN,ark.letv.com
+DOMAIN,dc.letv.com
+DOMAIN,n.mark.letv.com
+DOMAIN,ads.sohu.com
+DOMAIN,click2.hd.sohu.com
+DOMAIN,ctr.hd.sohu.com
+DOMAIN,hui.sohu.com
+DOMAIN,lm.tv.sohu.com
+DOMAIN,pb.hd.sohu.com
+DOMAIN,pv.hd.sohu.com
+DOMAIN,pv.sohu.com
+DOMAIN,wl.hd.sohu.com
+DOMAIN,app.aplus.pptv.com
+DOMAIN,as.aplus.pptv.com
+DOMAIN,asimgs.pplive.cn
+DOMAIN,de.as.pptv.com
+DOMAIN,jp.as.pptv.com
+DOMAIN,ads.cdn.tvb.com
+DOMAIN,c.algovid.com
+DOMAIN,logstat.t.sfht.com
+DOMAIN,match.rtbidder.net
+DOMAIN,pop.uusee.com
+DOMAIN,ad-channel.wikawika.xyz
+DOMAIN,ad-display.wikawika.xyz
+DOMAIN,ad.caiyunapp.com
+DOMAIN,ad.ganji.com
+DOMAIN,ad.house365.com
+DOMAIN,ad.unimhk.com
+DOMAIN,ads.genieessp.com
+DOMAIN,ads.house365.com
+DOMAIN,adshownew.it168.com
+DOMAIN,advert.api.thejoyrun.com
+DOMAIN,analytics.ganji.com
+DOMAIN,click.cheshi.com
+DOMAIN,click.ganji.com
+DOMAIN,ganjituiguang.ganji.com
+DOMAIN,image.gentags.com
+DOMAIN,media.cheshi-img.com
+DOMAIN,media.cheshi.com
+DOMAIN,pixel.wp.com
+DOMAIN,pv.cheshi.com
+DOMAIN,sta.ganji.com
+DOMAIN,stat.it168.com
+DOMAIN,stats.chinaz.com
+DOMAIN,stats.developingperspective.com
+DOMAIN,track.hujiang.com
+DOMAIN,tralog.ganji.com
