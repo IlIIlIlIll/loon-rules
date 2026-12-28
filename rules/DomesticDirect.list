@@ -1,5 +1,21 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作）
-# 自研规则集 · v2.2（2026-12-27）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN）
+# 自研规则集 · v2.3（2026-12-28）
+# v2.3 查漏补缺 37：补入新能源汽车品牌 12 条 + 家电/智能家居 11 条 + 字节系国内 CDN 5 条
+#   （比亚迪 bydauto.com.cn、小鹏 xiaopeng.com、理想 lixiang.com、蔚来 nio.cn、
+#   极氪 zeekrlife.com、问界 aito.auto、零跑 leapmotor.com、岚图 voyah.com.cn、
+#   深蓝 deepal.com.cn、阿维塔 avatr.com、特斯拉中国 tesla.cn、长安 changan.com.cn；
+#   TCL tcl.com、海信 hisense.com、长虹 changhong.com、创维 skyworth.com、
+#   苏泊尔 supor.com、九阳 joyoung.com、方太 fotile.com、老板 robam.com、
+#   科沃斯 ecovacs.com、石头 roborock.com、绿米 aqara.cn；pstatp.com、byteimg.com、
+#   douyinvod.com、zjcdn.com、bytecdn.cn）。逐个 Google DoH Status 0
+#   （supor/joyoung 与字节 CDN 顶点无 A、www 子域或 NS 正常，属子域型服务）；
+#   bydauto 与 byd.com.cn 同 IP 且 NS 为比亚迪自有域名服务器、lixiang 回源
+#   chehejia.com（理想母公司车和家）、changhong/joyoung NS 为自有域名服务器、
+#   字节 CDN 与 bytedance.com 同为 alidns 佐证归属。排除国际面 xpeng.com、
+#   nio.com、zeekr.com、aqara.com 与字节全球企业域 bytedance.com；
+#   byd.com.cn 与 bydauto.com.cn 同站只收其一，deepalauto.com NXDOMAIN 不收。
+#   pstatp.com 此前因与抖音共用国内 CDN 未进流媒体清单，现归国内直连。
+#   AdBlock 无新后缀下的精确 REJECT 冲突。现 334 条。
 # v2.2 查漏补缺 36：补入国内品牌官网 10 条 + 国内云服务 7 条 + 国内开发者/协作 7 条
 #   （华为 huawei.com/vmall.com、小米 mi.com、OPPO oppo.com、vivo vivo.com.cn、
 #   荣耀 honor.com、联想 lenovo.com.cn、海尔 haier.com、美的 midea.com、格力
@@ -483,3 +499,37 @@ DOMAIN-SUFFIX,segmentfault.com
 DOMAIN-SUFFIX,yuque.com
 DOMAIN-SUFFIX,feishu.cn
 DOMAIN-SUFFIX,shimo.im
+
+# ---------- 三十五、新能源汽车品牌（比亚迪 / 小鹏理想蔚来 / 极氪问界 / 零跑岚图深蓝阿维塔 / 特斯拉中国 / 长安） ----------
+DOMAIN-SUFFIX,bydauto.com.cn
+DOMAIN-SUFFIX,xiaopeng.com
+DOMAIN-SUFFIX,lixiang.com
+DOMAIN-SUFFIX,nio.cn
+DOMAIN-SUFFIX,zeekrlife.com
+DOMAIN-SUFFIX,aito.auto
+DOMAIN-SUFFIX,leapmotor.com
+DOMAIN-SUFFIX,voyah.com.cn
+DOMAIN-SUFFIX,deepal.com.cn
+DOMAIN-SUFFIX,avatr.com
+DOMAIN-SUFFIX,tesla.cn
+DOMAIN-SUFFIX,changan.com.cn
+
+# ---------- 三十六、家电 / 智能家居（TCL海信长虹创维 / 苏泊尔九阳 / 方太老板 / 科沃斯石头 / 绿米） ----------
+DOMAIN-SUFFIX,tcl.com
+DOMAIN-SUFFIX,hisense.com
+DOMAIN-SUFFIX,changhong.com
+DOMAIN-SUFFIX,skyworth.com
+DOMAIN-SUFFIX,supor.com
+DOMAIN-SUFFIX,joyoung.com
+DOMAIN-SUFFIX,fotile.com
+DOMAIN-SUFFIX,robam.com
+DOMAIN-SUFFIX,ecovacs.com
+DOMAIN-SUFFIX,roborock.com
+DOMAIN-SUFFIX,aqara.cn
+
+# ---------- 三十七、字节系国内 CDN（抖音/头条图片视频与静态资源） ----------
+DOMAIN-SUFFIX,pstatp.com
+DOMAIN-SUFFIX,byteimg.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,zjcdn.com
+DOMAIN-SUFFIX,bytecdn.cn
