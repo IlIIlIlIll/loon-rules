@@ -1,5 +1,17 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN）
-# 自研规则集 · v2.3（2026-12-28）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行）
+# 自研规则集 · v2.4（2026-12-29）
+# v2.4 查漏补缺 38：补入传统车企 16 条 + 航空出行 10 条
+#   （上汽 saicmotor.com、一汽 faw.com.cn、东风 dfmc.com.cn、广汽 gac.com.cn/gagc.com.cn、
+#   吉利 geely.com、长城 gwm.com.cn、奇瑞 chery.cn、北汽 baicgroup.com.cn/baicmotor.com、
+#   江淮 jac.com.cn、上汽通用五菱 sgmw.com.cn、广汽传祺 gacmotor.com、广汽埃安 aion.com.cn、
+#   哈弗 haval.com.cn、领克 lynkco.com.cn；南航 csair.com、国航 airchina.com.cn、
+#   东航 ceair.com、海航 hnair.com、厦航 xiamenair.com、深航 shenzhenair.com、
+#   川航 sichuanair.com、春秋 ch.com、航旅纵横 umetrip.com、飞常准 variflight.com）。
+#   逐个 Google DoH Status 0（saicmotor/faw/dfmc/aion/airchina/xiamenair/sichuanair/umetrip
+#   顶点无 A、www 子域有 A，属子域型服务）；csair/ceair/hnair/shenzhenair NS 为航司自有
+#   域名服务器、faw.com.cn 与 faw.com www 同 IP 佐证归属。排除 faw-hongqi.com
+#   （回源 kututu.cc、NS 非一汽系，归属证据不足）、gwm-global.com 等国际面。
+#   AdBlock 无新后缀下的精确 REJECT 冲突。现 360 条。
 # v2.3 查漏补缺 37：补入新能源汽车品牌 12 条 + 家电/智能家居 11 条 + 字节系国内 CDN 5 条
 #   （比亚迪 bydauto.com.cn、小鹏 xiaopeng.com、理想 lixiang.com、蔚来 nio.cn、
 #   极氪 zeekrlife.com、问界 aito.auto、零跑 leapmotor.com、岚图 voyah.com.cn、
@@ -533,3 +545,33 @@ DOMAIN-SUFFIX,byteimg.com
 DOMAIN-SUFFIX,douyinvod.com
 DOMAIN-SUFFIX,zjcdn.com
 DOMAIN-SUFFIX,bytecdn.cn
+
+# ---------- 三十八、传统车企（上汽一汽东风广汽 / 吉利长城奇瑞北汽 / 江淮五菱传祺埃安哈弗领克） ----------
+DOMAIN-SUFFIX,saicmotor.com
+DOMAIN-SUFFIX,faw.com.cn
+DOMAIN-SUFFIX,dfmc.com.cn
+DOMAIN-SUFFIX,gac.com.cn
+DOMAIN-SUFFIX,gagc.com.cn
+DOMAIN-SUFFIX,geely.com
+DOMAIN-SUFFIX,gwm.com.cn
+DOMAIN-SUFFIX,chery.cn
+DOMAIN-SUFFIX,baicgroup.com.cn
+DOMAIN-SUFFIX,baicmotor.com
+DOMAIN-SUFFIX,jac.com.cn
+DOMAIN-SUFFIX,sgmw.com.cn
+DOMAIN-SUFFIX,gacmotor.com
+DOMAIN-SUFFIX,aion.com.cn
+DOMAIN-SUFFIX,haval.com.cn
+DOMAIN-SUFFIX,lynkco.com.cn
+
+# ---------- 三十九、航空出行（南航国航东航海航 / 厦航深航川航春秋 / 航旅纵横飞常准） ----------
+DOMAIN-SUFFIX,csair.com
+DOMAIN-SUFFIX,airchina.com.cn
+DOMAIN-SUFFIX,ceair.com
+DOMAIN-SUFFIX,hnair.com
+DOMAIN-SUFFIX,xiamenair.com
+DOMAIN-SUFFIX,shenzhenair.com
+DOMAIN-SUFFIX,sichuanair.com
+DOMAIN-SUFFIX,ch.com
+DOMAIN-SUFFIX,umetrip.com
+DOMAIN-SUFFIX,variflight.com
