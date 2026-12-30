@@ -1,5 +1,15 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行）
-# 自研规则集 · v2.4（2026-12-29）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余）
+# 自研规则集 · v2.5（2026-12-30）
+# v2.5 查漏补缺 39：补入票务/本地生活/旅游住宿 9 条 + 房产门户/快递剩余 5 条
+#   （猫眼 maoyan.com、淘票票 taopiaopiao.com、秀动 showstart.com、途家 tujia.com、
+#   小猪短租 xiaozhu.com、穷游 qyer.com、赶集 ganji.com、百姓网 baixing.com、
+#   口碑 koubei.com；房天下 fang.com/soufun.com、德邦 deppon.com、
+#   极兔 jtexpress.com.cn/jtexpress.cn）。逐个 Google DoH Status 0
+#   （koubei/deppon 顶点无 A、www 子域有 A）；taopiaopiao/koubei NS 为 taobao.com、
+#   fang NS 为 soufun.com 自有域名服务器佐证归属。猫眼/淘票票 App Store 页点名
+#   官方网站，穷游/赶集/房天下有百科或披露文件点名官网域名。排除 lvmama.com
+#   （驴妈妈，DoH SERVFAIL 且 2024 年已报道线上业务停摆）。AdBlock 的
+#   ad.maoyan.com、ganji/fang/soufun 下精确 REJECT 排在本文件之前，不受影响。现 374 条。
 # v2.4 查漏补缺 38：补入传统车企 16 条 + 航空出行 10 条
 #   （上汽 saicmotor.com、一汽 faw.com.cn、东风 dfmc.com.cn、广汽 gac.com.cn/gagc.com.cn、
 #   吉利 geely.com、长城 gwm.com.cn、奇瑞 chery.cn、北汽 baicgroup.com.cn/baicmotor.com、
@@ -575,3 +585,21 @@ DOMAIN-SUFFIX,sichuanair.com
 DOMAIN-SUFFIX,ch.com
 DOMAIN-SUFFIX,umetrip.com
 DOMAIN-SUFFIX,variflight.com
+
+# ---------- 四十、票务 / 本地生活 / 旅游住宿（猫眼淘票票秀动 / 途家小猪穷游 / 赶集百姓口碑） ----------
+DOMAIN-SUFFIX,maoyan.com
+DOMAIN-SUFFIX,taopiaopiao.com
+DOMAIN-SUFFIX,showstart.com
+DOMAIN-SUFFIX,tujia.com
+DOMAIN-SUFFIX,xiaozhu.com
+DOMAIN-SUFFIX,qyer.com
+DOMAIN-SUFFIX,ganji.com
+DOMAIN-SUFFIX,baixing.com
+DOMAIN-SUFFIX,koubei.com
+
+# ---------- 四十一、房产门户 / 快递剩余（房天下 / 德邦极兔） ----------
+DOMAIN-SUFFIX,fang.com
+DOMAIN-SUFFIX,soufun.com
+DOMAIN-SUFFIX,deppon.com
+DOMAIN-SUFFIX,jtexpress.com.cn
+DOMAIN-SUFFIX,jtexpress.cn
