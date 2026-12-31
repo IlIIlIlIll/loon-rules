@@ -1,5 +1,17 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余）
-# 自研规则集 · v2.5（2026-12-30）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余 / 家居装修 / 母婴宠物 / 运动户外）
+# 自研规则集 · v2.6（2026-12-31）
+# v2.6 查漏补缺 40：补入家居装修 8 条 + 母婴宠物 5 条 + 运动户外 11 条
+#   （土巴兔 tubatu.com/to8to.com、齐家 jia.com、居然之家 juran.com.cn、
+#   红星美凯龙 chinaredstar.com、宜家中国 ikea.cn、欧派 oppein.com、顾家 kukahome.com；
+#   宝宝树 babytree.com、妈妈网 mama.cn、孩子王 haiziwang.com、波奇 boqii.com、E宠 epet.com；
+#   安踏 anta.com、李宁 li-ning.com/lining.com、特步 xtep.com/xtep.com.cn、
+#   迪卡侬中国 decathlon.com.cn、虎扑 hupu.com、咕咚 codoon.com、探路者 toread.com.cn、
+#   鸿星尔克 erke.com、乔丹 qiaodan.com）。逐个 Google DoH Status 0
+#   （juran/chinaredstar/haiziwang/epet/li-ning/erke 顶点无 A、www 子域有 A）。
+#   土巴兔 App Store 页点名官方网站 tubatu.com，宝宝树披露文件点名 babytree.com，
+#   运动品牌官网对照点名 anta/li-ning/xtep/decathlon.com.cn。排除 macalline.com
+#   （回源 ename 停放面）、peaks.com/361degrees.com（回源境外、归属证据不足）。
+#   AdBlock 无新后缀下的精确 REJECT 冲突。现 398 条。
 # v2.5 查漏补缺 39：补入票务/本地生活/旅游住宿 9 条 + 房产门户/快递剩余 5 条
 #   （猫眼 maoyan.com、淘票票 taopiaopiao.com、秀动 showstart.com、途家 tujia.com、
 #   小猪短租 xiaozhu.com、穷游 qyer.com、赶集 ganji.com、百姓网 baixing.com、
@@ -603,3 +615,33 @@ DOMAIN-SUFFIX,soufun.com
 DOMAIN-SUFFIX,deppon.com
 DOMAIN-SUFFIX,jtexpress.com.cn
 DOMAIN-SUFFIX,jtexpress.cn
+
+# ---------- 四十二、家居装修（土巴兔齐家居然之家 / 红星美凯龙宜家 / 欧派顾家） ----------
+DOMAIN-SUFFIX,tubatu.com
+DOMAIN-SUFFIX,to8to.com
+DOMAIN-SUFFIX,jia.com
+DOMAIN-SUFFIX,juran.com.cn
+DOMAIN-SUFFIX,chinaredstar.com
+DOMAIN-SUFFIX,ikea.cn
+DOMAIN-SUFFIX,oppein.com
+DOMAIN-SUFFIX,kukahome.com
+
+# ---------- 四十三、母婴宠物（宝宝树妈妈网孩子王 / 波奇E宠） ----------
+DOMAIN-SUFFIX,babytree.com
+DOMAIN-SUFFIX,mama.cn
+DOMAIN-SUFFIX,haiziwang.com
+DOMAIN-SUFFIX,boqii.com
+DOMAIN-SUFFIX,epet.com
+
+# ---------- 四十四、运动户外（安踏李宁特步 / 迪卡侬虎扑咕咚 / 探路者尔克乔丹） ----------
+DOMAIN-SUFFIX,anta.com
+DOMAIN-SUFFIX,li-ning.com
+DOMAIN-SUFFIX,lining.com
+DOMAIN-SUFFIX,xtep.com
+DOMAIN-SUFFIX,xtep.com.cn
+DOMAIN-SUFFIX,decathlon.com.cn
+DOMAIN-SUFFIX,hupu.com
+DOMAIN-SUFFIX,codoon.com
+DOMAIN-SUFFIX,toread.com.cn
+DOMAIN-SUFFIX,erke.com
+DOMAIN-SUFFIX,qiaodan.com
