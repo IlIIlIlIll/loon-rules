@@ -1,5 +1,20 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余 / 家居装修 / 母婴宠物 / 运动户外）
-# 自研规则集 · v2.6（2026-12-31）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余 / 家居装修 / 母婴宠物 / 运动户外 / 美妆个护 / 食品饮料 / 服装时尚）
+# 自研规则集 · v2.7（2027-01-01）
+# v2.7 查漏补缺 41：补入美妆个护 6 条 + 食品饮料 12 条 + 服装时尚 6 条
+#   （珀莱雅 proya.com、上海家化 jahwa.com.cn、丸美 marubi.cn、欧诗漫 osm.com.cn、
+#   御泥坊 yunifang.com、百雀羚 pechoin.com；农夫山泉 nongfuspring.com、伊利 yili.com、
+#   蒙牛 mengniu.com.cn、康师傅 masterkong.com.cn、海天 haitian-food.com、
+#   三只松鼠 3songshu.com、良品铺子 lppz.com、海底捞 haidilao.com、蜜雪冰城 mxbc.com、
+#   瑞幸 luckincoffee.com、喜茶 heytea.com、奈雪 naixue.com；森马 semir.com、
+#   海澜之家 heilan.com.cn、太平鸟 peacebird.com、波司登 bosideng.com、
+#   雅戈尔 youngor.com、优衣库中国 uniqlo.cn）。逐个 Google DoH Status 0
+#   （yili/mengniu/naixue/pechoin 顶点无 A、www 子域有 A，属子域型服务）。
+#   珀莱雅/上海家化/伊利/蒙牛/瑞幸官网域名有百科或披露/官网页点名，服装品牌官网
+#   对照点名 semir/peacebird/bosideng/youngor。排除：proya.com.cn（回源 overdue.aliyun.com
+#   过期面）、winona.com/perfectdiary.com/florasis.com（境外 Shopify/Cloudflare 国际面）、
+#   chando.com（NS 为 taiwandns、归属证据不足）、unichina.com.cn/hlanz.com（NXDOMAIN）、
+#   florasis.com.cn（www NXDOMAIN）、starbucks.com.cn/zara.cn/hm.com.cn/fila.cn/skechers.cn
+#   （国际品牌中国站，本次先不收，待统一口径）。AdBlock 无新后缀下的精确 REJECT 冲突。现 422 条。
 # v2.6 查漏补缺 40：补入家居装修 8 条 + 母婴宠物 5 条 + 运动户外 11 条
 #   （土巴兔 tubatu.com/to8to.com、齐家 jia.com、居然之家 juran.com.cn、
 #   红星美凯龙 chinaredstar.com、宜家中国 ikea.cn、欧派 oppein.com、顾家 kukahome.com；
@@ -645,3 +660,33 @@ DOMAIN-SUFFIX,codoon.com
 DOMAIN-SUFFIX,toread.com.cn
 DOMAIN-SUFFIX,erke.com
 DOMAIN-SUFFIX,qiaodan.com
+
+# ---------- 四十五、美妆个护（珀莱雅上海家化丸美 / 欧诗漫御泥坊百雀羚） ----------
+DOMAIN-SUFFIX,proya.com
+DOMAIN-SUFFIX,jahwa.com.cn
+DOMAIN-SUFFIX,marubi.cn
+DOMAIN-SUFFIX,osm.com.cn
+DOMAIN-SUFFIX,yunifang.com
+DOMAIN-SUFFIX,pechoin.com
+
+# ---------- 四十六、食品饮料（农夫山泉伊利蒙牛 / 康师傅海天 / 三只松鼠良品铺子 / 海底捞蜜雪瑞幸喜茶奈雪） ----------
+DOMAIN-SUFFIX,nongfuspring.com
+DOMAIN-SUFFIX,yili.com
+DOMAIN-SUFFIX,mengniu.com.cn
+DOMAIN-SUFFIX,masterkong.com.cn
+DOMAIN-SUFFIX,haitian-food.com
+DOMAIN-SUFFIX,3songshu.com
+DOMAIN-SUFFIX,lppz.com
+DOMAIN-SUFFIX,haidilao.com
+DOMAIN-SUFFIX,mxbc.com
+DOMAIN-SUFFIX,luckincoffee.com
+DOMAIN-SUFFIX,heytea.com
+DOMAIN-SUFFIX,naixue.com
+
+# ---------- 四十七、服装时尚（森马海澜之家太平鸟 / 波司登雅戈尔 / 优衣库中国） ----------
+DOMAIN-SUFFIX,semir.com
+DOMAIN-SUFFIX,heilan.com.cn
+DOMAIN-SUFFIX,peacebird.com
+DOMAIN-SUFFIX,bosideng.com
+DOMAIN-SUFFIX,youngor.com
+DOMAIN-SUFFIX,uniqlo.cn
