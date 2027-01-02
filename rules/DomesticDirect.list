@@ -1,5 +1,21 @@
-# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余 / 家居装修 / 母婴宠物 / 运动户外 / 美妆个护 / 食品饮料 / 服装时尚）
-# 自研规则集 · v2.7（2027-01-01）
+# 国内直连（微信 / 腾讯 / 微博 / 百度 / 阿里 / 京东 / B站 / 网易 / 抖音系 / 小红书 / 知乎 / 美团 / 滴滴 / 拼多多 / 快手 / 12306 / 银联 / 高德 / 国内视频平台 / 国内生活出行 / 国内房产快递运营商 / 国内银行金融 / 新闻门户政务 / 国内汽车平台 / 国内招聘教育 / 国内工具社区财经 / 国内阅读音乐游戏 / 国内购物二手生鲜 / 国内医疗出行租车 / 国内品牌官网 / 国内云服务 / 国内开发者协作 / 新能源汽车品牌 / 家电智能家居 / 字节系国内 CDN / 传统车企 / 航空出行 / 票务本地生活旅游住宿 / 房产门户快递剩余 / 家居装修 / 母婴宠物 / 运动户外 / 美妆个护 / 食品饮料 / 服装时尚 / 商超零售 / 珠宝钟表 / 酒茶）
+# 自研规则集 · v2.8（2027-01-02）
+# v2.8 查漏补缺 42：补入商超零售 10 条 + 珠宝钟表 6 条 + 酒茶 11 条
+#   （永辉 yonghui.com.cn、大润发 rt-mart.com.cn、华润万家 crv.com.cn、物美 wumart.com、
+#   联华 lianhua.com.cn、沃尔玛中国 walmart.cn、山姆 samsclub.cn、天虹 tianhong.cn、
+#   银泰 intime.com.cn、万达 wanda.cn；周大福 chowtaifook.com、周生生 chowsangsang.com、
+#   老凤祥 laofengxiang.com、六福 lukfook.com、飞亚达 fiyta.com.cn、海鸥 seagullwatch.com；
+#   茅台 moutaichina.com、五粮液 wuliangye.com.cn、泸州老窖 lzlj.com、洋河 chinayanghe.com、
+#   汾酒 fenjiu.com.cn、青岛啤酒 tsingtao.com.cn、雪花 snowbeer.com.cn、燕京 yanjing.com.cn、
+#   小罐茶 xiaoguancha.com、八马 bamatea.com、天福 tenfu.com）。逐个 Google DoH Status 0
+#   （yonghui/walmart/samsclub/intime/wanda/laofengxiang/fiyta/moutaichina/tsingtao/tenfu/
+#   chinayanghe 顶点无 A、www 子域有 A）。永辉/华润万家/茅台/五粮液/洋河官网域名有百科
+#   或披露文件点名（洋河以披露的 chinayanghe.com 为准，未用 yanghe.com.cn），银泰/山姆
+#   有企业页或官方渠道点名，rainbow.cn 回源 redirect.tianhong.cn 佐证天虹。排除：
+#   carrefour.cn（回源 overdue.aliyun.com 过期面）、wangfujing.com/bailian.com（www NXDOMAIN）、
+#   yanghe.com/tobacco.gov.cn（SERVFAIL）、chjchina.com（www 回源香港 CDN、归属证据不足）、
+#   ebohr.com（境外 IP、归属证据不足）、metro.cn（顶点境外 IP，未用）。AdBlock 无新后缀
+#   下的精确 REJECT 冲突。现 449 条。
 # v2.7 查漏补缺 41：补入美妆个护 6 条 + 食品饮料 12 条 + 服装时尚 6 条
 #   （珀莱雅 proya.com、上海家化 jahwa.com.cn、丸美 marubi.cn、欧诗漫 osm.com.cn、
 #   御泥坊 yunifang.com、百雀羚 pechoin.com；农夫山泉 nongfuspring.com、伊利 yili.com、
@@ -690,3 +706,36 @@ DOMAIN-SUFFIX,peacebird.com
 DOMAIN-SUFFIX,bosideng.com
 DOMAIN-SUFFIX,youngor.com
 DOMAIN-SUFFIX,uniqlo.cn
+
+# ---------- 四十八、商超零售（永辉大润发华润万家物美联华 / 沃尔玛山姆天虹银泰万达） ----------
+DOMAIN-SUFFIX,yonghui.com.cn
+DOMAIN-SUFFIX,rt-mart.com.cn
+DOMAIN-SUFFIX,crv.com.cn
+DOMAIN-SUFFIX,wumart.com
+DOMAIN-SUFFIX,lianhua.com.cn
+DOMAIN-SUFFIX,walmart.cn
+DOMAIN-SUFFIX,samsclub.cn
+DOMAIN-SUFFIX,tianhong.cn
+DOMAIN-SUFFIX,intime.com.cn
+DOMAIN-SUFFIX,wanda.cn
+
+# ---------- 四十九、珠宝钟表（周大福周生生老凤祥六福 / 飞亚达海鸥） ----------
+DOMAIN-SUFFIX,chowtaifook.com
+DOMAIN-SUFFIX,chowsangsang.com
+DOMAIN-SUFFIX,laofengxiang.com
+DOMAIN-SUFFIX,lukfook.com
+DOMAIN-SUFFIX,fiyta.com.cn
+DOMAIN-SUFFIX,seagullwatch.com
+
+# ---------- 五十、酒茶（茅台五粮液泸州老窖洋河汾酒 / 青岛雪花燕京 / 小罐茶八马天福） ----------
+DOMAIN-SUFFIX,moutaichina.com
+DOMAIN-SUFFIX,wuliangye.com.cn
+DOMAIN-SUFFIX,lzlj.com
+DOMAIN-SUFFIX,chinayanghe.com
+DOMAIN-SUFFIX,fenjiu.com.cn
+DOMAIN-SUFFIX,tsingtao.com.cn
+DOMAIN-SUFFIX,snowbeer.com.cn
+DOMAIN-SUFFIX,yanjing.com.cn
+DOMAIN-SUFFIX,xiaoguancha.com
+DOMAIN-SUFFIX,bamatea.com
+DOMAIN-SUFFIX,tenfu.com
